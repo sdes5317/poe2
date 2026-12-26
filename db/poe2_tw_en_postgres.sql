@@ -2686,7 +2686,7 @@ INSERT INTO poe2_terms (slug, category, en_name, tw_name, aliases, poe2db_tw_url
 INSERT INTO poe2_terms (slug, category, en_name, tw_name, aliases, poe2db_tw_url) VALUES ('Deadly_Resolve', 'support_gem', 'Deadly Resolve', '致死決意', '', 'https://poe2db.tw/tw/Deadly_Resolve');
 INSERT INTO poe2_terms (slug, category, en_name, tw_name, aliases, poe2db_tw_url) VALUES ('Deatheater', 'support_gem', 'Deatheater', '噬亡者', '', 'https://poe2db.tw/tw/Deatheater');
 INSERT INTO poe2_terms (slug, category, en_name, tw_name, aliases, poe2db_tw_url) VALUES ('Deathmarch', 'support_gem', 'Deathmarch', '死亡行進', '', 'https://poe2db.tw/tw/Deathmarch');
-INSERT INTO poe2_terms (slug, category, en_name, tw_name, aliases, poe2db_tw_url) VALUES ('Decay', 'support_gem', 'Decay', '衰敗', '', 'https://poe2db.tw/tw/Decay');
+INSERT INTO poe2_terms (slug, category, en_name, tw_name, aliases, poe2db_tw_url) VALUES ('Decay', 'support_gem', 'Decay', '衰敗', '腐蝕（台服技能與天賦詞條混譯）', 'https://poe2db.tw/tw/Decay');
 INSERT INTO poe2_terms (slug, category, en_name, tw_name, aliases, poe2db_tw_url) VALUES ('Decaying_Hex', 'support_gem', 'Decaying Hex', '腐朽咒術', '', 'https://poe2db.tw/tw/Decaying_Hex');
 INSERT INTO poe2_terms (slug, category, en_name, tw_name, aliases, poe2db_tw_url) VALUES ('Deep_Cuts_I', 'support_gem', 'Deep Cuts I', '深度切割 I', '', 'https://poe2db.tw/tw/Deep_Cuts_I');
 INSERT INTO poe2_terms (slug, category, en_name, tw_name, aliases, poe2db_tw_url) VALUES ('Deep_Cuts_II', 'support_gem', 'Deep Cuts II', '深度切割 II', '', 'https://poe2db.tw/tw/Deep_Cuts_II');

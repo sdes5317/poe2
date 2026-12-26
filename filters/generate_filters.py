@@ -1,0 +1,1750 @@
+#!/usr/bin/env python3
+"""
+PoE 2 (1.0.0b) Per-Growth-Phase Loot Filter Generator & Safety Verifier
+- 女巫（靈魂吸取＋瘟疫 巫妖 ➔ T14+ 可轉 深淵妖巫 物理植物流）：巫妖深淵靛紫（Purple Hexagon / Star）
+- 女獵人（閃電長矛 ➔ 馴獸 魂靈行者 ➔ T14+ 可轉 純閃電長矛 亞馬遜）：魂靈荒野翡翠（Green Triangle / Star）
+- 雙向跨角色後期神裝提醒（A3）：玩女巫掉女獵人後期核心底材／傳奇亮翡翠綠；玩女獵人掉女巫後期核心底材／傳奇亮深淵紫。
+- 絕對安全鐵律：所有規則嚴格置於 NeverSink 原生高價值層（通貨、S/A階鑲嵌物、T1/T2/特殊傳奇、超品質/超插槽、機會石基底、經濟做裝底、T4-T5未鑑定神裝）之下、隱藏層（Hide Layer）之上，絕不隱藏或降級任何高價物品。
+"""
+import argparse
+import pathlib
+import re
+import shutil
+import sys
+
+# ponytail: stdlib text-anchor transformation + rule-engine simulator verifies all 10 filters in <0.5s with zero third-party packages.
+FILTER_DIR = pathlib.Path(__file__).resolve().parent
+BASE_FILTER_PATH = FILTER_DIR / "_base_neversink_1.0.0b.filter"
+
+# NeverSink 1.0.0b client-validated T1 & T2 base lists (copied verbatim from _base_neversink_1.0.0b.filter)
+T1_GEAR_BASES = [
+    "Adherent Cuffs", "Akoyan Spear", "Alpha Talisman", "Ancestral Sword", "Ancestral Tiara",
+    "Balanced Longsword", "Blacksteel Crest Shield", "Blacksteel Gauntlets", "Blacksteel Sabatons",
+    "Bolting Quarterstaff", "Chiming Staff", "Conjurer Mantle", "Corsair Coat", "Crescent Dagger",
+    "Cryptic Crown", "Cryptic Leggings", "Daggerfoot Shoes", "Dastard Armour", "Death Mail",
+    "Desert Buckler", "Desolate Crossbow", "Drakeskin Boots", "Dueling Wand", "Falconer's Jacket",
+    "Fanatic Greathammer", "Flying Spear", "Freebooter Cap", "Galvanic Wand", "Gemini Bow",
+    "Gladiatorial Helm", "Golden Targe", "Grinning Mask", "Imperial Greathelm", "Imperial Sword",
+    "Jade Talisman", "Maji Talisman", "Marauding Mace", "Massive Greathammer", "Massive Mitts",
+    "Mechanised Trap", "Messer", "Obliterator Bow", "Omen Sceptre", "Paralysing Staff",
+    "Polished Bracers", "Primed Quiver", "Rattling Sceptre", "Razor Quarterstaff", "Ritual Dagger",
+    "Secured Wraps", "Sekhema Sandals", "Siege Crossbow", "Sinister Quarterstaff",
+    "Sirenscale Gloves", "Skullcrusher Quarterstaff", "Sleek Jacket", "Slipstrike Vest",
+    "Soldier Cuirass", "Storm Dagger", "Tasalian Focus", "Tasalian Greaves", "Tawhoan Tower Shield",
+    "Trarthan Cannon", "Tyrant Blade", "Vile Robe", "Voltaic Trap", "Warlord Cuirass",
+    "Warmonger Bow", "Withered Wand", "Wolfskin Mantle",
+]
+
+T2_GEAR_BASES = [
+    "Abyssal Cuirass", "Acrid Wand", "Aegis Quarterstaff", "Akoyan Club", "Ancient Buckler",
+    "Ancient Cuffs", "Apostle Leggings", "Ashbark Talisman", "Attuned Wand", "Austere Garb",
+    "Barbed Bracers", "Baroque Targe", "Cavalry Boots", "Champion Helm", "Charmed Shoes",
+    "Chronal Sceptre", "Cinched Boots", "Cinquedea", "Clasped Sceptre", "Commander Gauntlets",
+    "Cryptic Helm", "Cultist Gauntlets", "Death Mantle", "Desert Cap", "Divine Crown",
+    "Dragonscale Boots", "Dreaming Quarterstaff", "Elegant Crossbow", "Elegant Wraps",
+    "Extravagant Crossbow", "Fanatic Bow", "Fang Talisman", "Faridun Mask", "Feathered Raiment",
+    "Flexed Crossbow", "Flowing Raiment", "Fortified Hammer", "Fortress Sabatons",
+    "Fortress Tower Shield", "Frigid Wand", "Fungal Talisman", "Gemini Crossbow", "Gleaming Cuffs",
+    "Grand Bracers", "Grand Spear", "Guardian Bow", "Heavy Trap", "Holy Longsword", "Hook Trap",
+    "Kamasan Tiara", "Khanda", "Leyline Focus", "Luxurious Slippers", "Masked Greathelm",
+    "Masterwork Trap", "Midnight Dirk", "Molten Shortsword", "Noble Sabatons", "Opulent Gloves",
+    "Ornate Greaves", "Ornate Knife", "Ornate Mitts", "Ornate Plate", "Overclad Armour",
+    "Paragon Greathelm", "Penetrating Quiver", "Quickslip Shoes", "Rambler Jacket",
+    "Reaping Staff", "Rending Staff", "Roaring Staff", "Ruination Maul", "Sacramental Robe",
+    "Sacred Focus", "Saintly Crown", "Sanctified Staff", "Sandsworn Sandals", "Searing Wand",
+    "Seastorm Mantle", "Siphoning Wand", "Soaring Mask", "Soaring Spear", "Soaring Targe",
+    "Sorcerous Tiara", "Spectral Kris", "Spiked Spear", "Stalking Bracers", "Stalking Spear",
+    "Stoic Sceptre", "Strife Pick", "Striking Quarterstaff", "Swiftstalker Coat",
+    "Tawhoan Greatclub", "Temple Spear", "Temporal Blade", "Thane Mail", "Thunder Talisman",
+    "Trapper Hood", "Utzaal Cuirass", "Vaal Crest Shield", "Vaal Gloves", "Vaal Greaves",
+    "Vaal Mitts", "Vaal Tower Shield", "Vaal Wraps", "Vampiric Sword", "Visceral Quiver",
+    "Volant Quiver", "Voltaic Staff", "Warlock Leggings", "Woven Cap", "Wrath Sceptre",
+    "Wyrmscale Coat",
+]
+
+WITCH_TOP_WANDS = ["Withered Wand", "Dueling Wand", "Galvanic Wand", "Acrid Wand", "Siphoning Wand", "Attuned Wand"]
+WITCH_TOP_FOCI = ["Tasalian Focus", "Sacred Focus", "Leyline Focus", "Oracular Focus", "Druidic Focus"]
+WITCH_TOP_STAVES = ["Rending Staff", "Chiming Staff", "Reaping Staff", "Paralysing Staff", "Sanctified Staff"]
+WITCH_UNIQUE_BASES = ["Gold Circlet", "Withered Wand", "Rending Staff", "Chiming Staff", "Wrapped Sandals", "Pearl Ring", "Lazuli Ring"]
+
+HUNTRESS_TOP_SCEPTRES = ["Stoic Sceptre", "Shrine Sceptre", "Rattling Sceptre", "Omen Sceptre"]
+HUNTRESS_TOP_SPEARS = [
+    "Akoyan Spear", "Flying Spear", "Grand Spear", "Soaring Spear", "Spiked Spear",
+    "Stalking Spear", "Temple Spear", "Pronged Spear", "Orichalcum Spear", "Guardian Spear",
+    "Seaglass Spear", "Forked Spear",
+]
+HUNTRESS_AMAZON_SPEARS = ["Seaglass Spear", "Forked Spear", "Pronged Spear", "Akoyan Spear", "Flying Spear"]
+HUNTRESS_UNIQUE_BASES = [
+    "Strider Vest", "Forked Spear", "Seaglass Spear", "Rampart Tower Shield",
+    "Jewelled Gloves", "Solar Amulet",
+]
+
+TWO_CHARM_BELTS = ["Utility Belt", "Double Belt", "Fine Belt", "Heavy Belt", "Plate Belt", "Ornate Belt", "Mail Belt"]
+RES_RINGS_ALL = ["Ruby Ring", "Sapphire Ring", "Topaz Ring", "Prismatic Ring", "Amethyst Ring", "Breach Ring"]
+
+
+def qlist(items):
+    return " ".join(f'"{x}"' for x in items)
+
+
+# ==============================================================================
+# Visual Style Helpers (Explicit 7-property blocks so Continue decorators never leak)
+# ==============================================================================
+def style_witch(tier):
+    """巫妖深淵靛紫 (Eldritch Indigo-Violet) — distinct from 和色 Rose-Pink currencies."""
+    if tier == "unique":
+        return [
+            "SetFontSize 45",
+            "SetTextColor 245 225 255 255",
+            "SetBorderColor 205 120 255 255",
+            "SetBackgroundColor 48 12 110 255",
+            "PlayAlertSound 1 300",
+            "PlayEffect Purple",
+            "MinimapIcon 0 Purple Star",
+        ]
+    if tier == "jackpot":
+        return [
+            "SetFontSize 45",
+            "SetTextColor 245 225 255 255",
+            "SetBorderColor 195 115 255 255",
+            "SetBackgroundColor 42 12 98 250",
+            "PlayAlertSound 2 300",
+            "PlayEffect Purple",
+            "MinimapIcon 0 Purple Hexagon",
+        ]
+    if tier == "rare":
+        return [
+            "SetFontSize 43",
+            "SetTextColor 255 232 140 255",
+            "SetBorderColor 180 105 255 255",
+            "SetBackgroundColor 32 10 78 242",
+            "PlayAlertSound 2 250",
+            "PlayEffect Purple Temp",
+            "MinimapIcon 1 Purple Hexagon",
+        ]
+    if tier == "rare_sub":
+        return [
+            "SetFontSize 41",
+            "SetTextColor 245 222 150 255",
+            "SetBorderColor 155 88 235 230",
+            "SetBackgroundColor 26 8 62 230",
+        ]
+    if tier == "base_key":
+        return [
+            "SetFontSize 42",
+            "SetTextColor 232 210 255 255",
+            "SetBorderColor 185 110 255 255",
+            "SetBackgroundColor 30 10 72 238",
+            "PlayAlertSound 2 220",
+            "PlayEffect Purple Temp",
+            "MinimapIcon 2 Purple Hexagon",
+        ]
+    # tier == "base"
+    return [
+        "SetFontSize 39",
+        "SetTextColor 220 195 255 255",
+        "SetBorderColor 155 88 240 235",
+        "SetBackgroundColor 22 8 54 220",
+    ]
+
+
+def style_huntress(tier):
+    """魂靈荒野翡翠 (Spirit Jade-Emerald) — Green Triangle spearhead / Green Star."""
+    if tier == "unique":
+        return [
+            "SetFontSize 45",
+            "SetTextColor 225 255 235 255",
+            "SetBorderColor 55 250 145 255",
+            "SetBackgroundColor 8 76 46 255",
+            "PlayAlertSound 1 300",
+            "PlayEffect Green",
+            "MinimapIcon 0 Green Star",
+        ]
+    if tier == "jackpot":
+        return [
+            "SetFontSize 45",
+            "SetTextColor 220 255 232 255",
+            "SetBorderColor 50 245 140 255",
+            "SetBackgroundColor 8 68 42 250",
+            "PlayAlertSound 2 300",
+            "PlayEffect Green",
+            "MinimapIcon 0 Green Triangle",
+        ]
+    if tier == "rare":
+        return [
+            "SetFontSize 43",
+            "SetTextColor 255 236 140 255",
+            "SetBorderColor 45 235 135 255",
+            "SetBackgroundColor 8 54 34 242",
+            "PlayAlertSound 2 250",
+            "PlayEffect Green Temp",
+            "MinimapIcon 1 Green Triangle",
+        ]
+    if tier == "rare_sub":
+        return [
+            "SetFontSize 41",
+            "SetTextColor 245 228 150 255",
+            "SetBorderColor 40 200 115 230",
+            "SetBackgroundColor 6 42 26 230",
+        ]
+    if tier == "base_key":
+        return [
+            "SetFontSize 42",
+            "SetTextColor 205 255 225 255",
+            "SetBorderColor 50 235 135 255",
+            "SetBackgroundColor 8 52 32 238",
+            "PlayAlertSound 2 220",
+            "PlayEffect Green Temp",
+            "MinimapIcon 2 Green Triangle",
+        ]
+    # tier == "base"
+    return [
+        "SetFontSize 39",
+        "SetTextColor 190 255 215 255",
+        "SetBorderColor 40 205 118 235",
+        "SetBackgroundColor 6 38 24 220",
+    ]
+
+
+def block(comment, conditions, styles):
+    lines = [f"Show # [CUSTOM] {comment}"]
+    for c in conditions:
+        lines.append(f"\t{c}")
+    for s in styles:
+        lines.append(f"\t{s}")
+    return "\n".join(lines)
+
+
+# ==============================================================================
+# Cross-Character Endgame Keeper Rules (A3: 跨角留後期神裝，雙色提醒收倉)
+# ==============================================================================
+def cross_char_blocks_for_witch_filter():
+    """When playing 女巫, highlight 女獵人 high-tier endgame keepers in 魂靈荒野翡翠."""
+    return {
+        "uniques": [
+            block(
+                "跨角收倉｜女獵人核心傳奇基底 (伊瑞的栽培/縛舌/碎浪/狼蛛/奇多可之流)",
+                [
+                    "Rarity Unique",
+                    f"BaseType == {qlist([b for b in HUNTRESS_UNIQUE_BASES if b != 'Solar Amulet'])}",
+                ],
+                style_huntress("unique"),
+            ),
+        ],
+        "modtier_rares": [
+            block(
+                "跨角收倉｜女獵人 T2-T3 高階未鑑定長矛與權杖",
+                [
+                    "UnidentifiedItemTier >= 2",
+                    "UnidentifiedItemTier <= 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    f"BaseType == {qlist(HUNTRESS_TOP_SPEARS + HUNTRESS_TOP_SCEPTRES)}",
+                ],
+                style_huntress("jackpot"),
+            ),
+            block(
+                "跨角收倉｜女獵人 T3 高階未鑑定 T1 閃避護盾防具",
+                [
+                    "UnidentifiedItemTier == 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    'Class == "Body Armours" "Boots" "Gloves" "Helmets"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion > 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES)}",
+                ],
+                style_huntress("jackpot"),
+            ),
+        ],
+        "endgame_rares": [
+            block(
+                "跨角收倉｜女獵人 iLvl 81+ 頂階稀有長矛/海玻璃長矛/精魂權杖",
+                [
+                    "ItemLevel >= 81",
+                    "Rarity Rare",
+                    f"BaseType == {qlist(['Akoyan Spear', 'Flying Spear', 'Seaglass Spear', 'Pronged Spear'] + HUNTRESS_TOP_SCEPTRES)}",
+                ],
+                style_huntress("rare"),
+            ),
+        ],
+        "endgame_bases": [
+            block(
+                "跨角收倉｜女獵人 iLvl 81+ 頂級白藍做裝底材 (海玻璃長矛/T1長矛/魔道與神殿權杖)",
+                [
+                    "Mirrored False",
+                    "Corrupted False",
+                    "ItemLevel >= 81",
+                    "Rarity Normal Magic",
+                    f"BaseType == {qlist(['Seaglass Spear', 'Akoyan Spear', 'Flying Spear', 'Stoic Sceptre', 'Shrine Sceptre', 'Rattling Sceptre'])}",
+                ],
+                style_huntress("base_key"),
+            ),
+        ],
+    }
+
+
+def cross_char_blocks_for_huntress_filter():
+    """When playing 女獵人, highlight 女巫 high-tier endgame keepers in 巫妖深淵靛紫."""
+    return {
+        "uniques": [
+            block(
+                "跨角收倉｜女巫核心傳奇基底 (阿茲里的蔑視/蛇巢/德瑞的魔具/邪惡羽毛/撕裂與鳴響長杖/烏勒爾之骨)",
+                [
+                    "Rarity Unique",
+                    f"BaseType == {qlist(WITCH_UNIQUE_BASES)}",
+                ],
+                style_witch("unique"),
+            ),
+        ],
+        "modtier_rares": [
+            block(
+                "跨角收倉｜女巫 T2-T3 高階未鑑定法杖/法器/撕裂長杖",
+                [
+                    "UnidentifiedItemTier >= 2",
+                    "UnidentifiedItemTier <= 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    f"BaseType == {qlist(WITCH_TOP_WANDS + WITCH_TOP_FOCI + WITCH_TOP_STAVES)}",
+                ],
+                style_witch("jackpot"),
+            ),
+            block(
+                "跨角收倉｜女巫 T3 高階未鑑定 T1 純能量護盾防具",
+                [
+                    "UnidentifiedItemTier == 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    'Class == "Body Armours" "Boots" "Gloves" "Helmets"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES)}",
+                ],
+                style_witch("jackpot"),
+            ),
+        ],
+        "endgame_rares": [
+            block(
+                "跨角收倉｜女巫 iLvl 81+ 頂階稀有凋零法杖/撕裂長杖/塔薩里奧法器",
+                [
+                    "ItemLevel >= 81",
+                    "Rarity Rare",
+                    f"BaseType == {qlist(['Withered Wand', 'Dueling Wand', 'Galvanic Wand', 'Rending Staff', 'Chiming Staff', 'Tasalian Focus', 'Sacred Focus'])}",
+                ],
+                style_witch("rare"),
+            ),
+            block(
+                "跨角收倉｜女巫 iLvl 82+ 頂級稀有 T1 純能量護盾防具 (Vile Robe / Ancestral Tiara 等)",
+                [
+                    "ItemLevel >= 82",
+                    "Rarity Rare",
+                    'Class == "Body Armours" "Boots" "Gloves" "Helmets"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES)}",
+                ],
+                style_witch("rare"),
+            ),
+        ],
+        "endgame_bases": [
+            block(
+                "跨角收倉｜女巫 iLvl 81+ 頂級白藍做裝底材 (凋零法杖/撕裂長杖/塔薩里奧法器)",
+                [
+                    "Mirrored False",
+                    "Corrupted False",
+                    "ItemLevel >= 81",
+                    "Rarity Normal Magic",
+                    f"BaseType == {qlist(['Withered Wand', 'Dueling Wand', 'Galvanic Wand', 'Rending Staff', 'Chiming Staff', 'Tasalian Focus'])}",
+                ],
+                style_witch("base_key"),
+            ),
+        ],
+    }
+
+
+# ==============================================================================
+# Phase Definitions (5 Witch Phases + 5 Huntress Phases)
+# ==============================================================================
+def build_witch_phase(phase_id):
+    cross = cross_char_blocks_for_witch_filter()
+    sections = {
+        "modtier_rares": [],
+        "endgame_bases": [],
+        "endgame_rares": [],
+        "socketables": [],
+        "jewels": [],
+        "uniques": [
+            block(
+                "女巫核心傳奇基底 (阿茲里的蔑視/蛇巢/德瑞的魔具/邪惡羽毛/撕裂與鳴響長杖/烏勒爾之骨)",
+                ["Rarity Unique", f"BaseType == {qlist(WITCH_UNIQUE_BASES)}"],
+                style_witch("unique"),
+            ),
+            *cross["uniques"],
+        ],
+        "lvl_charms": [],
+        "lvl_rare_jewellery": [],
+        "lvl_rares": [],
+        "lvl_bases": [],
+    }
+
+    if phase_id == "P1":
+        # 第一期 Lv 1–30：第 1–2 章開荒（未點永生，凋零法杖＋法器＋跑速鞋＋冰/電抗戒護符）
+        sections["lvl_charms"] = [
+            block(
+                "女巫 P1｜第1-2章必留保命護符 (解凍/藍玉冰抗/黃玉電抗/防暈岩石)",
+                ["Rarity Normal Magic", 'BaseType == "Thawing Charm" "Sapphire Charm" "Topaz Charm" "Stone Charm"', "AreaLevel <= 64"],
+                style_witch("base_key"),
+            ),
+        ]
+        sections["lvl_rare_jewellery"] = [
+            block(
+                "女巫 P1｜開荒關鍵稀有飾品 (日耀項鍊/藍玉冰抗戒/黃玉電抗戒/雙格腰帶)",
+                ["Rarity Rare", f'BaseType == "Solar Amulet" "Sapphire Ring" "Topaz Ring" "Lapis Amulet" {qlist(TWO_CHARM_BELTS)}', "AreaLevel <= 64"],
+                style_witch("rare"),
+            ),
+        ]
+        sections["lvl_rares"] = [
+            block(
+                "女巫 P1｜開荒核心稀有武器與跑速鞋 (法杖/法器/長杖/鞋子)",
+                ["Rarity Rare", 'Class == "Wands" "Foci" "Staves" "Boots"', "AreaLevel <= 64"],
+                style_witch("rare"),
+            ),
+            block(
+                "女巫 P1｜開荒帶護盾稀有防具過渡",
+                ["Rarity Rare", 'Class == "Body Armours" "Helmets" "Gloves"', "BaseEnergyShield > 0", "AreaLevel <= 64"],
+                style_witch("rare"),
+            ),
+            block(
+                "女巫 P1｜開荒一般血抗稀有防具過渡 (尚未點永生前皆可穿)",
+                ["Rarity Rare", 'Class == "Body Armours" "Helmets" "Gloves"', "AreaLevel <= 35"],
+                style_witch("rare_sub"),
+            ),
+        ]
+        sections["lvl_bases"] = [
+            block(
+                "女巫 P1｜開荒第一神武：凋零法杖 (內建混沌弩箭免切骸骨風暴!)",
+                ["Rarity Normal Magic", 'BaseType == "Withered Wand" "Chiming Staff"', "AreaLevel <= 64"],
+                style_witch("base_key"),
+            ),
+            block(
+                "女巫 P1｜開荒必敲白藍底材：單手法杖/法器/跑速鞋",
+                ["Rarity Normal Magic", 'Class == "Wands" "Foci" "Boots"', "AreaLevel <= 35"],
+                style_witch("base"),
+            ),
+            block(
+                "女巫 P1｜第1章伯爵冰抗 & 第2章賈曼拉電抗白藍戒指/日耀項鍊",
+                ["Rarity Normal Magic", 'BaseType == "Sapphire Ring" "Topaz Ring" "Solar Amulet"', "AreaLevel <= 35"],
+                style_witch("base"),
+            ),
+        ]
+
+    elif phase_id == "P2":
+        # 第二期 Lv 31–45：第 3 章點出「永生」，防具全面轉純能量護盾 (ES>0, AR=0, EV=0)！
+        sections["lvl_charms"] = [
+            block(
+                "女巫 P2｜第3章必留護符 (解凍/防暈岩石/毒蛇王紫晶護符/電火冰抗)",
+                ["Rarity Normal Magic", 'BaseType == "Thawing Charm" "Stone Charm" "Amethyst Charm" "Topaz Charm" "Ruby Charm" "Sapphire Charm"', "AreaLevel <= 64"],
+                style_witch("base_key"),
+            ),
+        ]
+        sections["lvl_rare_jewellery"] = [
+            block(
+                "女巫 P2｜精魂日耀項鍊 & 毒蛇王混抗紫晶戒 & 元素抗戒",
+                ["Rarity Rare", f'BaseType == "Solar Amulet" {qlist(RES_RINGS_ALL)} {qlist(TWO_CHARM_BELTS)}', "AreaLevel <= 64"],
+                style_witch("rare"),
+            ),
+        ]
+        sections["lvl_rares"] = [
+            block(
+                "女巫 P2｜核心稀有武器與副手 (法杖/法器/撕裂與鳴響長杖)",
+                ["Rarity Rare", 'Class == "Wands" "Foci"', "AreaLevel <= 64"],
+                style_witch("rare"),
+            ),
+            block(
+                "女巫 P2｜功能稀有長杖 (撕裂長杖引爆紫光/鳴響長杖咒符之力)",
+                ["Rarity Rare", 'BaseType == "Rending Staff" "Chiming Staff"', "AreaLevel <= 64"],
+                style_witch("rare"),
+            ),
+            block(
+                "女巫 P2｜★永生質變：純能量護盾 (Pure ES) 稀有頭/胸/手/鞋 (非純ES退回暗黃拆解色!)",
+                [
+                    "Rarity Rare",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    "AreaLevel <= 64",
+                ],
+                style_witch("rare"),
+            ),
+        ]
+        sections["lvl_bases"] = [
+            block(
+                "女巫 P2｜必留特殊底材：凋零法杖/撕裂長杖/鳴響長杖/日耀項鍊 (點金石首選!)",
+                ["Rarity Normal Magic", 'BaseType == "Withered Wand" "Rending Staff" "Chiming Staff" "Solar Amulet"', "AreaLevel <= 64"],
+                style_witch("base_key"),
+            ),
+            block(
+                "女巫 P2｜跟上進度的白藍法杖與法器 (DropLevel >= 16)",
+                ["Rarity Normal Magic", 'Class == "Wands" "Foci"', "DropLevel >= 16", "AreaLevel <= 64"],
+                style_witch("base"),
+            ),
+            block(
+                "女巫 P2｜★永生純能量護盾白藍敲裝底材 (配鮮紅皮革熔爐標記/蛻變增幅, DropLevel >= 20)",
+                [
+                    "Rarity Normal Magic",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    "DropLevel >= 20",
+                    "AreaLevel <= 64",
+                ],
+                style_witch("base"),
+            ),
+            block(
+                "女巫 P2｜第3章毒蛇王紫晶戒指與三元素抗性戒底材",
+                ["Rarity Normal Magic", f"BaseType == {qlist(RES_RINGS_ALL)}", "AreaLevel <= 64"],
+                style_witch("base"),
+            ),
+        ]
+
+    elif phase_id == "P3":
+        # 第三期 Lv 46–64：第 4–6 章進異界前全身體檢（湊 135% 三抗＋2500 血盾池＋雙武器組）
+        sections["jewels"] = [
+            block(
+                "女巫 P3｜藍玉珠寶 (預留給巫妖護盾與混沌持續傷)",
+                ["Rarity Magic Rare", 'Class == "Jewels"', 'BaseType == "Sapphire"'],
+                style_witch("rare"),
+            ),
+        ]
+        sections["lvl_charms"] = [
+            block(
+                "女巫 P3｜進異界必備護符 (解凍護符＋防暈岩石護符＋黃金/紫晶護符)",
+                ["Rarity Normal Magic", 'BaseType == "Thawing Charm" "Stone Charm" "Golden Charm" "Amethyst Charm"', "AreaLevel <= 64"],
+                style_witch("base_key"),
+            ),
+        ]
+        sections["lvl_rare_jewellery"] = [
+            block(
+                "女巫 P3｜湊滿 135% 三抗必檢稀有戒指/日耀項鍊/雙格護符腰帶",
+                ["Rarity Rare", f'BaseType == "Solar Amulet" "Lapis Amulet" "Jade Amulet" "Amber Amulet" "Stellar Amulet" {qlist(RES_RINGS_ALL)} {qlist(TWO_CHARM_BELTS)}', "AreaLevel <= 64"],
+                style_witch("rare"),
+            ),
+        ]
+        sections["lvl_rares"] = [
+            block(
+                "女巫 P3｜高階稀有法杖与法器",
+                ["Rarity Rare", 'Class == "Wands" "Foci"', "AreaLevel <= 64"],
+                style_witch("rare"),
+            ),
+            block(
+                "女巫 P3｜武器組 II 稀有撕裂長杖 (靈體撕裂遠程爆紫光) 與鳴響長杖",
+                ["Rarity Rare", 'BaseType == "Rending Staff" "Chiming Staff"', "AreaLevel <= 64"],
+                style_witch("rare"),
+            ),
+            block(
+                "女巫 P3｜進異界體檢：高階純能量護盾稀有頭/胸/手/鞋 (DropLevel >= 26)",
+                [
+                    "Rarity Rare",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    "DropLevel >= 26",
+                    "AreaLevel <= 64",
+                ],
+                style_witch("rare"),
+            ),
+        ]
+        sections["lvl_bases"] = [
+            block(
+                "女巫 P3｜僅留極少數特殊底材：撕裂長杖(武器組II引爆)/鳴響長杖(踩陣)/日耀項鍊(點金) — 普通低物等白藍裝交由Hide層隱藏",
+                ["Rarity Normal Magic", 'BaseType == "Rending Staff" "Chiming Staff" "Solar Amulet"', "ItemLevel >= 45", "AreaLevel <= 64"],
+                style_witch("base_key"),
+            ),
+        ]
+        # Safety fallback if player enters T1 Waystone (AreaLevel >= 65) before switching P3 -> P4
+        sections["endgame_rares"] = [
+            block(
+                "女巫 P3➔P4 緩衝｜異界初期稀有法杖/法器/撕裂長杖/純護盾防具",
+                [
+                    "Rarity Rare",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots" "Foci"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                ],
+                style_witch("rare"),
+            ),
+            block(
+                "女巫 P3➔P4 緩衝｜異界初期稀有法杖與日耀項鍊",
+                ["Rarity Rare", 'Class == "Wands"'],
+                style_witch("rare"),
+            ),
+        ]
+
+    elif phase_id == "P4":
+        # 第四期 Lv 65–84：異界 T1–T13（衝 +3/+4 杖、3500+ ES 胸甲法器合體異能賦予、撕裂長杖武器組 II）
+        sections["jewels"] = [
+            block(
+                "女巫 P4｜藍玉珠寶 (備戰第4昇華「晶化護符」效果翻倍!)",
+                ["Rarity Magic Rare", 'Class == "Jewels"', 'BaseType == "Sapphire"'],
+                style_witch("rare"),
+            ),
+        ]
+        sections["modtier_rares"] = [
+            block(
+                "女巫 P4｜T2-T3 高階未鑑定核心武器/法器/撕裂長杖/飾品",
+                [
+                    "UnidentifiedItemTier >= 2",
+                    "UnidentifiedItemTier <= 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    f'BaseType == {qlist(WITCH_TOP_WANDS + WITCH_TOP_FOCI + ["Rending Staff", "Chiming Staff", "Solar Amulet", "Prismatic Ring", "Amethyst Ring", "Breach Ring"])}',
+                ],
+                style_witch("jackpot"),
+            ),
+            block(
+                "女巫 P4｜T2-T3 高階未鑑定 T1/T2 純能量護盾防具",
+                [
+                    "UnidentifiedItemTier >= 2",
+                    "UnidentifiedItemTier <= 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES + T2_GEAR_BASES)}",
+                ],
+                style_witch("jackpot"),
+            ),
+        ]
+        sections["endgame_rares"] = [
+            block(
+                "女巫 P4｜異界核心稀有法杖/法器/撕裂與鳴響長杖",
+                [
+                    "ItemLevel >= 65",
+                    "Rarity Rare",
+                    f'BaseType == {qlist(WITCH_TOP_WANDS + WITCH_TOP_FOCI + ["Rending Staff", "Chiming Staff"])}',
+                ],
+                style_witch("rare"),
+            ),
+            block(
+                "女巫 P4｜異界核心稀有飾品 (日耀項鍊/三相/紫晶/裂痕/三抗戒/實用腰帶)",
+                [
+                    "ItemLevel >= 65",
+                    "Rarity Rare",
+                    f'BaseType == "Solar Amulet" "Stellar Amulet" "Amber Amulet" "Lapis Amulet" {qlist(RES_RINGS_ALL)} "Utility Belt" "Heavy Belt" "Double Belt"',
+                ],
+                style_witch("rare"),
+            ),
+            block(
+                "女巫 P4｜異界 T1/T2 純能量護盾稀有頭/胸/手/鞋 (衝 3500+ ES 點異能賦予!)",
+                [
+                    "ItemLevel >= 65",
+                    "Rarity Rare",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES + T2_GEAR_BASES)}",
+                ],
+                style_witch("rare"),
+            ),
+        ]
+        sections["endgame_bases"] = [
+            block(
+                "女巫 P4｜iLvl 81+ 頂階白藍法杖/撕裂長杖/法器/日耀項鍊 (可出最高 +4/+5 技能等級，具拍賣與做裝價值!)",
+                [
+                    "Mirrored False",
+                    "Corrupted False",
+                    "ItemLevel >= 81",
+                    "Rarity Normal Magic",
+                    f'BaseType == {qlist(WITCH_TOP_WANDS + ["Tasalian Focus", "Sacred Focus", "Rending Staff", "Chiming Staff", "Solar Amulet"])}',
+                ],
+                style_witch("base_key"),
+            ),
+            block(
+                "女巫 P4｜iLvl 82+ T1 純能量護盾白藍頂級做裝/拍賣底材 (Vile Robe / Ancestral Tiara / Sekhema Sandals 等)",
+                [
+                    "Mirrored False",
+                    "Corrupted False",
+                    "ItemLevel >= 82",
+                    "Rarity Normal Magic",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES)}",
+                ],
+                style_witch("base"),
+            ),
+        ]
+
+    elif phase_id == "P5":
+        # 第五期 Lv 85+：異界 T14+ 巔峰畢業（Lv 30 靈魂吸取 ＋ 深淵妖巫物理植物流 3 件預留倉！）
+        sections["jewels"] = [
+            block(
+                "女巫 P5｜晶化護符翻倍核心：稀有藍玉珠寶",
+                ["Rarity Rare", 'Class == "Jewels"', 'BaseType == "Sapphire"'],
+                style_witch("jackpot"),
+            ),
+            block(
+                "女巫 P5｜魔法藍玉珠寶敲裝底",
+                ["Rarity Normal Magic", 'Class == "Jewels"', 'BaseType == "Sapphire"', "ItemLevel >= 78"],
+                style_witch("base"),
+            ),
+        ]
+        sections["modtier_rares"] = [
+            block(
+                "女巫 P5｜T2-T3 高階未鑑定畢業武器/法器/長杖 (含深淵妖巫 +物理法術等級武器!)",
+                [
+                    "UnidentifiedItemTier >= 2",
+                    "UnidentifiedItemTier <= 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    f"BaseType == {qlist(WITCH_TOP_WANDS + WITCH_TOP_FOCI + WITCH_TOP_STAVES)}",
+                ],
+                style_witch("jackpot"),
+            ),
+            block(
+                "女巫 P5｜T2-T3 高階未鑑定 T1 純能量護盾畢業防具 (衝 6000-10000 ES)",
+                [
+                    "UnidentifiedItemTier >= 2",
+                    "UnidentifiedItemTier <= 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES + ['Kamasan Tiara'])}",
+                ],
+                style_witch("jackpot"),
+            ),
+            block(
+                "女巫 P5｜T2-T3 高階未鑑定畢業飾品 & 深淵妖巫補力量項鍊 (琥珀/血石/日耀)",
+                [
+                    "UnidentifiedItemTier >= 2",
+                    "UnidentifiedItemTier <= 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    'BaseType == "Solar Amulet" "Amber Amulet" "Bloodstone Amulet" "Stellar Amulet" "Prismatic Ring" "Amethyst Ring" "Breach Ring" "Utility Belt" "Heavy Belt"',
+                ],
+                style_witch("jackpot"),
+            ),
+        ]
+        sections["endgame_rares"] = [
+            block(
+                "女巫 P5｜iLvl 81+ 頂階稀有法杖/長杖/T1法器 (ED +4混沌杖 & 深淵妖巫 +4/+5物理植物杖!)",
+                [
+                    "ItemLevel >= 81",
+                    "Rarity Rare",
+                    f'BaseType == {qlist(WITCH_TOP_WANDS + WITCH_TOP_STAVES + ["Tasalian Focus", "Sacred Focus"])}',
+                ],
+                style_witch("rare"),
+            ),
+            block(
+                "女巫 P5｜iLvl 81+ 頂階稀有項鍊與戒指 (含轉深淵妖巫必備補力量琥珀/血石項鍊!)",
+                [
+                    "ItemLevel >= 81",
+                    "Rarity Rare",
+                    'BaseType == "Solar Amulet" "Amber Amulet" "Bloodstone Amulet" "Stellar Amulet" "Prismatic Ring" "Amethyst Ring" "Breach Ring"',
+                ],
+                style_witch("rare"),
+            ),
+            block(
+                "女巫 P5｜iLvl 82+ T1 純能量護盾稀有畢業防具",
+                [
+                    "ItemLevel >= 82",
+                    "Rarity Rare",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES + ['Kamasan Tiara'])}",
+                ],
+                style_witch("rare"),
+            ),
+        ]
+        sections["endgame_bases"] = [
+            block(
+                "女巫 P5｜iLvl 81+ 未腐化頂級白藍武器/法器/補力量項鍊底 (ED畢業 & 深淵妖巫轉職預留!)",
+                [
+                    "Mirrored False",
+                    "Corrupted False",
+                    "ItemLevel >= 81",
+                    "Rarity Normal Magic",
+                    f'BaseType == {qlist(["Withered Wand", "Dueling Wand", "Galvanic Wand", "Rending Staff", "Chiming Staff", "Reaping Staff", "Paralysing Staff", "Tasalian Focus", "Solar Amulet", "Amber Amulet"])}',
+                ],
+                style_witch("base_key"),
+            ),
+            block(
+                "女巫 P5｜iLvl 82+ 未腐化 T1 純能量護盾頂級白藍做裝底 (Vile Robe / Ancestral Tiara / Adherent Cuffs 等)",
+                [
+                    "Mirrored False",
+                    "Corrupted False",
+                    "ItemLevel >= 82",
+                    "Rarity Normal Magic",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES + ['Kamasan Tiara'])}",
+                ],
+                style_witch("base_key"),
+            ),
+        ]
+
+    # Append cross-character Huntress endgame keepers after Witch's own rules
+    sections["modtier_rares"].extend(cross["modtier_rares"])
+    sections["endgame_rares"].extend(cross["endgame_rares"])
+    sections["endgame_bases"].extend(cross["endgame_bases"])
+    return sections
+
+
+def build_huntress_phase(phase_id):
+    cross = cross_char_blocks_for_huntress_filter()
+    sections = {
+        "modtier_rares": [],
+        "endgame_bases": [],
+        "endgame_rares": [],
+        "socketables": [],
+        "jewels": [],
+        "uniques": [
+            block(
+                "女獵人核心傳奇基底 (伊瑞的栽培/縛舌/碎浪/狼蛛/奇多可之流/阿基斯的信標)",
+                ["Rarity Unique", f"BaseType == {qlist(HUNTRESS_UNIQUE_BASES)}"],
+                style_huntress("unique"),
+            ),
+            *cross["uniques"],
+        ],
+        "lvl_charms": [],
+        "lvl_rare_jewellery": [],
+        "lvl_rares": [],
+        "lvl_bases": [],
+    }
+
+    if phase_id == "P1":
+        # 第一期 Lv 1–21：第 1 章～第 2 章前段（閃電長矛＋風暴之槍開荒，高點傷長矛＋過渡輕盾＋手套戒指點傷＋跑速鞋）
+        sections["lvl_charms"] = [
+            block(
+                "女獵人 P1｜第1-2章必留護符 (解凍/藍玉冰抗/黃玉電抗/防暈岩石)",
+                ["Rarity Normal Magic", 'BaseType == "Thawing Charm" "Sapphire Charm" "Topaz Charm" "Stone Charm"', "AreaLevel <= 64"],
+                style_huntress("base_key"),
+            ),
+        ]
+        sections["lvl_rare_jewellery"] = [
+            block(
+                "女獵人 P1｜點傷與抗性稀有戒指/日耀項鍊預留/雙格腰帶",
+                ["Rarity Rare", f'BaseType == "Solar Amulet" "Sapphire Ring" "Topaz Ring" "Iron Ring" "Ruby Ring" "Jade Amulet" {qlist(TWO_CHARM_BELTS)}', "AreaLevel <= 64"],
+                style_huntress("rare"),
+            ),
+        ]
+        sections["lvl_rares"] = [
+            block(
+                "女獵人 P1｜開荒頭號核心：稀有單手長矛與跑速鞋",
+                ["Rarity Rare", 'Class == "Spears" "Boots"', "AreaLevel <= 64"],
+                style_huntress("rare"),
+            ),
+            block(
+                "女獵人 P1｜開荒附加點傷神位：稀有手套 ＋ 過渡血抗輕盾 ＋ 提前收倉稀有權杖",
+                ["Rarity Rare", 'Class == "Gloves" "Bucklers" "Sceptres"', "AreaLevel <= 64"],
+                style_huntress("rare"),
+            ),
+            block(
+                "女獵人 P1｜開荒閃避與閃避護盾稀有頭盔/胸甲",
+                ["Rarity Rare", 'Class == "Body Armours" "Helmets"', "BaseEvasion > 0", "AreaLevel <= 64"],
+                style_huntress("rare_sub"),
+            ),
+        ]
+        sections["lvl_bases"] = [
+            block(
+                "女獵人 P1｜提前收倉第3章轉型寶物：精魂日耀項鍊 & 神殿/魔道/雜響權杖",
+                ["Rarity Normal Magic", f'BaseType == "Solar Amulet" {qlist(HUNTRESS_TOP_SCEPTRES)}', "AreaLevel <= 64"],
+                style_huntress("base_key"),
+            ),
+            block(
+                "女獵人 P1｜開荒必敲白藍底材：單手長矛 (打洞塞鐵符文+20%物傷!) 與跑速鞋",
+                ["Rarity Normal Magic", 'Class == "Spears" "Boots"', "AreaLevel <= 26"],
+                style_huntress("base"),
+            ),
+            block(
+                "女獵人 P1｜第1章伯爵冰抗/第2章賈曼拉電抗/物理點傷鍛鐵戒底材",
+                ["Rarity Normal Magic", 'BaseType == "Sapphire Ring" "Topaz Ring" "Iron Ring"', "AreaLevel <= 26"],
+                style_huntress("base"),
+            ),
+        ]
+
+    elif phase_id == "P2":
+        # 第二期 Lv 22–45：第 2 章尾～第 3 章（★捕獲神威銀拳！刪輕盾改拿 +100 精魂權杖＋轉閃避護盾混合裝＋+召喚頭！）
+        sections["lvl_charms"] = [
+            block(
+                "女獵人 P2｜第2-3章必留護符 (解凍/防暈岩石/毒蛇王紫晶/電火冰抗)",
+                ["Rarity Normal Magic", 'BaseType == "Thawing Charm" "Stone Charm" "Amethyst Charm" "Topaz Charm" "Ruby Charm" "Sapphire Charm"', "AreaLevel <= 64"],
+                style_huntress("base_key"),
+            ),
+        ]
+        sections["lvl_rare_jewellery"] = [
+            block(
+                "女獵人 P2｜精魂日耀項鍊 (點金石首選!) & 抗性戒/雙格腰帶",
+                ["Rarity Rare", f'BaseType == "Solar Amulet" "Lapis Amulet" "Azure Amulet" "Stellar Amulet" {qlist(RES_RINGS_ALL)} {qlist(TWO_CHARM_BELTS)}', "AreaLevel <= 64"],
+                style_huntress("rare"),
+            ),
+        ]
+        sections["lvl_rares"] = [
+            block(
+                "女獵人 P2｜★轉型雙核心武器：高單發物傷稀有長矛 ＋ 副手 +100 精魂稀有權杖 (雙武器組各需1把!)",
+                ["Rarity Rare", 'Class == "Spears" "Sceptres"', "AreaLevel <= 64"],
+                style_huntress("rare"),
+            ),
+            block(
+                "女獵人 P2｜★神威銀拳重大增傷位：稀有頭盔 (找 +1/+2 所有召喚物技能等級!)",
+                ["Rarity Rare", 'Class == "Helmets"', "BaseArmour 0", "AreaLevel <= 64"],
+                style_huntress("rare"),
+            ),
+            block(
+                "女獵人 P2｜★鬼魂之舞雙防轉型：閃避＋能量護盾混合 (EV/ES) 稀有胸甲/手套/跑速鞋 (已刪除輕盾與純護甲高亮!)",
+                [
+                    "Rarity Rare",
+                    'Class == "Body Armours" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion > 0",
+                    "BaseArmour 0",
+                    "AreaLevel <= 64",
+                ],
+                style_huntress("rare"),
+            ),
+            block(
+                "女獵人 P2｜任何純閃避稀有跑速鞋過渡",
+                ["Rarity Rare", 'Class == "Boots"', "BaseEvasion > 0", "BaseArmour 0", "AreaLevel <= 64"],
+                style_huntress("rare_sub"),
+            ),
+        ]
+        sections["lvl_bases"] = [
+            block(
+                "女獵人 P2｜★必撿精魂引擎底材：神殿權杖/魔道權杖/雜響權杖/日耀項鍊",
+                ["Rarity Normal Magic", f'BaseType == "Solar Amulet" {qlist(HUNTRESS_TOP_SCEPTRES)}', "AreaLevel <= 64"],
+                style_huntress("base_key"),
+            ),
+            block(
+                "女獵人 P2｜跟上進度的白藍單手長矛 (DropLevel >= 16, 挑高基礎物理單發點傷)",
+                ["Rarity Normal Magic", 'Class == "Spears"', "DropLevel >= 16", "AreaLevel <= 64"],
+                style_huntress("base"),
+            ),
+            block(
+                "女獵人 P2｜閃避＋能量護盾混合 (EV/ES) 白藍防具與跑速鞋底材 (DropLevel >= 20)",
+                [
+                    "Rarity Normal Magic",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion > 0",
+                    "BaseArmour 0",
+                    "DropLevel >= 20",
+                    "AreaLevel <= 64",
+                ],
+                style_huntress("base"),
+            ),
+            block(
+                "女獵人 P2｜第3章毒蛇王紫晶戒與三元素抗性戒底材",
+                ["Rarity Normal Magic", f"BaseType == {qlist(RES_RINGS_ALL)}", "AreaLevel <= 64"],
+                style_huntress("base"),
+            ),
+        ]
+
+    elif phase_id == "P3":
+        # 第三期 Lv 46–64：第 4–6 章進異界前全身體檢（135% 三抗＋200+ 精魂＋鬼魂之舞 EV/ES＋雙權杖防解散）
+        sections["jewels"] = [
+            block(
+                "女獵人 P3｜翠綠與紅玉珠寶 (盟友傷害/召喚物/閃避護盾)",
+                ["Rarity Magic Rare", 'Class == "Jewels"', 'BaseType == "Emerald" "Ruby"'],
+                style_huntress("rare"),
+            ),
+        ]
+        sections["lvl_charms"] = [
+            block(
+                "女獵人 P3｜進異界保命護符 (解凍護符＋防暈岩石護符＋黃金/紫晶護符)",
+                ["Rarity Normal Magic", 'BaseType == "Thawing Charm" "Stone Charm" "Golden Charm" "Amethyst Charm"', "AreaLevel <= 64"],
+                style_huntress("base_key"),
+            ),
+        ]
+        sections["lvl_rare_jewellery"] = [
+            block(
+                "女獵人 P3｜湊滿 135% 三抗與精魂稀有飾品 (日耀項鍊/補智慧項鍊/抗性戒/雙格腰帶)",
+                ["Rarity Rare", f'BaseType == "Solar Amulet" "Lapis Amulet" "Azure Amulet" "Stellar Amulet" {qlist(RES_RINGS_ALL)} {qlist(TWO_CHARM_BELTS)}', "AreaLevel <= 64"],
+                style_huntress("rare"),
+            ),
+        ]
+        sections["lvl_rares"] = [
+            block(
+                "女獵人 P3｜高階稀有單手長矛 (DropLevel >= 28) 與精魂權杖",
+                ["Rarity Rare", 'Class == "Sceptres"', "AreaLevel <= 64"],
+                style_huntress("rare"),
+            ),
+            block(
+                "女獵人 P3｜高基礎物傷稀有長矛 (DropLevel >= 28)",
+                ["Rarity Rare", 'Class == "Spears"', "DropLevel >= 28", "AreaLevel <= 64"],
+                style_huntress("rare"),
+            ),
+            block(
+                "女獵人 P3｜進異界體檢：高階閃避＋護盾混合 (EV/ES) 稀有頭/胸/手/鞋 (DropLevel >= 26)",
+                [
+                    "Rarity Rare",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion > 0",
+                    "BaseArmour 0",
+                    "DropLevel >= 26",
+                    "AreaLevel <= 64",
+                ],
+                style_huntress("rare"),
+            ),
+            block(
+                "女獵人 P3｜高階純護盾稀有頭盔 (檢查 +2 所有召喚物技能等級!)",
+                [
+                    "Rarity Rare",
+                    'Class == "Helmets"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    "DropLevel >= 28",
+                    "AreaLevel <= 64",
+                ],
+                style_huntress("rare_sub"),
+            ),
+        ]
+        sections["lvl_bases"] = [
+            block(
+                "女獵人 P3｜僅留極少數特殊底材：神殿/魔道/雜響/徵兆權杖、日耀項鍊、海玻璃長矛 — 普通低物等白藍裝交由Hide層隱藏",
+                ["Rarity Normal Magic", f'BaseType == "Solar Amulet" "Seaglass Spear" {qlist(HUNTRESS_TOP_SCEPTRES)}', "ItemLevel >= 45", "AreaLevel <= 64"],
+                style_huntress("base_key"),
+            ),
+        ]
+        sections["endgame_rares"] = [
+            block(
+                "女獵人 P3➔P4 緩衝｜異界初期稀有長矛/權杖/EV+ES混合防具",
+                ["Rarity Rare", 'Class == "Spears" "Sceptres"'],
+                style_huntress("rare"),
+            ),
+            block(
+                "女獵人 P3➔P4 緩衝｜異界初期稀有 EV/ES 混合防具",
+                [
+                    "Rarity Rare",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion > 0",
+                    "BaseArmour 0",
+                ],
+                style_huntress("rare"),
+            ),
+        ]
+
+    elif phase_id == "P4":
+        # 第四期 Lv 65–84：異界 T1–T13（點出莫里根的平衡繼承 60% 主手長矛傷 ＋ 高精魂權杖/林木塑像 ＋ T1/T2 EV/ES）
+        sections["socketables"] = [
+            block(
+                "女獵人 P4｜魔偶/神像收倉 (備戰第4昇華「偶像崇敬」全身魔偶流!)",
+                ['Class == "Augment"', 'BaseType "Idol"'],
+                style_huntress("base_key"),
+            ),
+        ]
+        sections["jewels"] = [
+            block(
+                "女獵人 P4｜翠綠與紅玉珠寶 (盟友增傷/保留效率/閃避護盾)",
+                ["Rarity Magic Rare", 'Class == "Jewels"', 'BaseType == "Emerald" "Ruby"'],
+                style_huntress("rare"),
+            ),
+        ]
+        sections["modtier_rares"] = [
+            block(
+                "女獵人 P4｜T2-T3 高階未鑑定核心長矛/精魂權杖/飾品 (莫里根的平衡 60% 繼承核心!)",
+                [
+                    "UnidentifiedItemTier >= 2",
+                    "UnidentifiedItemTier <= 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    f'BaseType == {qlist(HUNTRESS_TOP_SPEARS + HUNTRESS_TOP_SCEPTRES + ["Solar Amulet", "Prismatic Ring", "Amethyst Ring", "Breach Ring"])}',
+                ],
+                style_huntress("jackpot"),
+            ),
+            block(
+                "女獵人 P4｜T2-T3 高階未鑑定 T1/T2 閃避＋護盾混合防具",
+                [
+                    "UnidentifiedItemTier >= 2",
+                    "UnidentifiedItemTier <= 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion > 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES + T2_GEAR_BASES)}",
+                ],
+                style_huntress("jackpot"),
+            ),
+        ]
+        sections["endgame_rares"] = [
+            block(
+                "女獵人 P4｜異界核心稀有高物傷長矛與精魂權杖 (含轉亞馬遜海玻璃長矛預留)",
+                [
+                    "ItemLevel >= 65",
+                    "Rarity Rare",
+                    f"BaseType == {qlist(HUNTRESS_TOP_SPEARS + HUNTRESS_TOP_SCEPTRES)}",
+                ],
+                style_huntress("rare"),
+            ),
+            block(
+                "女獵人 P4｜異界核心稀有飾品 (日耀項鍊/三相/紫晶/裂痕/三抗戒/實用腰帶)",
+                [
+                    "ItemLevel >= 65",
+                    "Rarity Rare",
+                    f'BaseType == "Solar Amulet" "Stellar Amulet" "Lapis Amulet" "Jade Amulet" {qlist(RES_RINGS_ALL)} "Utility Belt" "Heavy Belt" "Double Belt"',
+                ],
+                style_huntress("rare"),
+            ),
+            block(
+                "女獵人 P4｜異界 T1/T2 閃避＋護盾混合 (EV/ES) 稀有頭/胸/手/鞋",
+                [
+                    "ItemLevel >= 65",
+                    "Rarity Rare",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion > 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES + T2_GEAR_BASES)}",
+                ],
+                style_huntress("rare"),
+            ),
+        ]
+        sections["endgame_bases"] = [
+            block(
+                "女獵人 P4｜iLvl 81+ 頂階白藍長矛/權杖/海玻璃長矛/日耀項鍊 (具拍賣與畢業做裝價值!)",
+                [
+                    "Mirrored False",
+                    "Corrupted False",
+                    "ItemLevel >= 81",
+                    "Rarity Normal Magic",
+                    f'BaseType == {qlist(["Akoyan Spear", "Flying Spear", "Grand Spear", "Spiked Spear", "Seaglass Spear", "Solar Amulet"] + HUNTRESS_TOP_SCEPTRES)}',
+                ],
+                style_huntress("base_key"),
+            ),
+            block(
+                "女獵人 P4｜iLvl 82+ T1 閃避＋護盾混合白藍頂級做裝/拍賣底材 (Sleek Jacket / Freebooter Cap / Sirenscale Gloves 等)",
+                [
+                    "Mirrored False",
+                    "Corrupted False",
+                    "ItemLevel >= 82",
+                    "Rarity Normal Magic",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion > 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES)}",
+                ],
+                style_huntress("base"),
+            ),
+        ]
+
+    elif phase_id == "P5":
+        # 第五期 Lv 85+：異界 T14+ 巔峰王（馴獸大軍偶像崇敬魔偶完全體 ＋ 純閃電長矛亞馬遜 3 件預留倉！）
+        sections["socketables"] = [
+            block(
+                "女獵人 P5｜★第4昇華「偶像崇敬」核心：全魔偶/神像高亮 (塞滿全身免扣抗、白拿+60~80%盟友傷!)",
+                ['Class == "Augment"', 'BaseType "Idol"'],
+                style_huntress("jackpot"),
+            ),
+        ]
+        sections["jewels"] = [
+            block(
+                "女獵人 P5｜終局稀有翠綠與紅玉珠寶",
+                ["Rarity Rare", 'Class == "Jewels"', 'BaseType == "Emerald" "Ruby"'],
+                style_huntress("jackpot"),
+            ),
+            block(
+                "女獵人 P5｜高物等魔法翠綠與紅玉珠寶敲裝底",
+                ["Rarity Normal Magic", 'Class == "Jewels"', 'BaseType == "Emerald" "Ruby"', "ItemLevel >= 78"],
+                style_huntress("base"),
+            ),
+        ]
+        sections["modtier_rares"] = [
+            block(
+                "女獵人 P5｜T2-T3 高階未鑑定畢業長矛/精魂權杖/亞馬遜高暴海玻璃長矛與沙漠輕盾",
+                [
+                    "UnidentifiedItemTier >= 2",
+                    "UnidentifiedItemTier <= 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    f'BaseType == {qlist(HUNTRESS_TOP_SPEARS + HUNTRESS_TOP_SCEPTRES + ["Desert Buckler"])}',
+                ],
+                style_huntress("jackpot"),
+            ),
+            block(
+                "女獵人 P5｜T2-T3 高階未鑑定 T1 閃避＋護盾混合畢業防具 (馴獸與轉亞馬遜 100% 共用!)",
+                [
+                    "UnidentifiedItemTier >= 2",
+                    "UnidentifiedItemTier <= 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion > 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES + ['Falconer\'s Jacket'])}",
+                ],
+                style_huntress("jackpot"),
+            ),
+            block(
+                "女獵人 P5｜T2-T3 高階未鑑定畢業飾品 (日耀項鍊/三相/紫晶/裂痕/實用腰帶)",
+                [
+                    "UnidentifiedItemTier >= 2",
+                    "UnidentifiedItemTier <= 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    'BaseType == "Solar Amulet" "Stellar Amulet" "Jade Amulet" "Prismatic Ring" "Amethyst Ring" "Breach Ring" "Utility Belt" "Heavy Belt"',
+                ],
+                style_huntress("jackpot"),
+            ),
+        ]
+        sections["endgame_rares"] = [
+            block(
+                "女獵人 P5｜iLvl 81+ 頂階稀有物理大傷長矛/精魂權杖 & 轉亞馬遜海玻璃長矛/沙漠輕盾",
+                [
+                    "ItemLevel >= 81",
+                    "Rarity Rare",
+                    f'BaseType == {qlist(["Akoyan Spear", "Flying Spear", "Grand Spear", "Spiked Spear", "Seaglass Spear", "Forked Spear", "Pronged Spear", "Desert Buckler"] + HUNTRESS_TOP_SCEPTRES)}',
+                ],
+                style_huntress("rare"),
+            ),
+            block(
+                "女獵人 P5｜iLvl 81+ 頂階稀有飾品 (日耀項鍊/三相/紫晶/裂痕戒)",
+                [
+                    "ItemLevel >= 81",
+                    "Rarity Rare",
+                    'BaseType == "Solar Amulet" "Stellar Amulet" "Prismatic Ring" "Amethyst Ring" "Breach Ring"',
+                ],
+                style_huntress("rare"),
+            ),
+            block(
+                "女獵人 P5｜iLvl 82+ T1 閃避＋護盾混合稀有畢業防具",
+                [
+                    "ItemLevel >= 82",
+                    "Rarity Rare",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion > 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES + ['Falconer\'s Jacket'])}",
+                ],
+                style_huntress("rare"),
+            ),
+        ]
+        sections["endgame_bases"] = [
+            block(
+                "女獵人 P5｜iLvl 81+ 未腐化頂級白藍長矛/權杖/轉亞馬遜 10% 暴率海玻璃長矛/日耀項鍊",
+                [
+                    "Mirrored False",
+                    "Corrupted False",
+                    "ItemLevel >= 81",
+                    "Rarity Normal Magic",
+                    f'BaseType == {qlist(["Akoyan Spear", "Flying Spear", "Grand Spear", "Seaglass Spear", "Pronged Spear", "Desert Buckler", "Solar Amulet"] + HUNTRESS_TOP_SCEPTRES)}',
+                ],
+                style_huntress("base_key"),
+            ),
+            block(
+                "女獵人 P5｜iLvl 82+ 未腐化 T1 閃避＋護盾混合頂級白藍做裝底 (Sleek Jacket / Grinning Mask / Daggerfoot Shoes 等)",
+                [
+                    "Mirrored False",
+                    "Corrupted False",
+                    "ItemLevel >= 82",
+                    "Rarity Normal Magic",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion > 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES)}",
+                ],
+                style_huntress("base_key"),
+            ),
+        ]
+
+    # Append cross-character Witch endgame keepers after Huntress's own rules
+    sections["modtier_rares"].extend(cross["modtier_rares"])
+    sections["endgame_rares"].extend(cross["endgame_rares"])
+    sections["endgame_bases"].extend(cross["endgame_bases"])
+    return sections
+
+
+FILTER_SPECS = [
+    ("女巫_P1_Lv01-30_初期開荒.filter", "女巫｜第一期 Lv 1–30（第 1–2 章開荒：凋零法杖＋法器＋跑速鞋＋冰電抗）", "witch", "P1"),
+    ("女巫_P2_Lv31-45_永生轉純護盾.filter", "女巫｜第二期 Lv 31–45（第 3 章點出永生：防具全面轉純能量護盾 ES＋日耀項鍊）", "witch", "P2"),
+    ("女巫_P3_Lv46-64_進異界前體檢.filter", "女巫｜第三期 Lv 46–64（第 4–6 章進異界體檢：135% 三抗＋高階純 ES＋撕裂長杖）", "witch", "P3"),
+    ("女巫_P4_Lv65-84_異界買裝成型.filter", "女巫｜第四期 Lv 65–84（異界 T1–T13：T1/T2 純 ES＋高階法杖法器＋藍玉珠寶）", "witch", "P4"),
+    ("女巫_P5_Lv85+_終局與轉深淵妖巫.filter", "女巫｜第五期 Lv 85+（異界 T14+ 畢業 ＆ 深淵妖巫物理植物流預留倉）", "witch", "P5"),
+    ("女獵人_P1_Lv01-21_閃電長矛開荒.filter", "女獵人｜第一期 Lv 1–21（第 1–2 章前段：高點傷長矛＋輕盾過渡＋點傷手戒＋跑速鞋）", "huntress", "P1"),
+    ("女獵人_P2_Lv22-45_馴獸與換權杖.filter", "女獵人｜第二期 Lv 22–45（第 3 章抓神威銀拳：刪輕盾換精魂權杖＋轉閃避護盾＋召喚頭）", "huntress", "P2"),
+    ("女獵人_P3_Lv46-64_進異界前體檢.filter", "女獵人｜第三期 Lv 46–64（第 4–6 章進異界體檢：135% 三抗＋雙權杖＋高階閃避護盾）", "huntress", "P3"),
+    ("女獵人_P4_Lv65-84_異界莫里根成型.filter", "女獵人｜第四期 Lv 65–84（異界 T1–T13：莫里根物理長矛＋林木塑像權杖＋T1/T2 閃避護盾）", "huntress", "P4"),
+    ("女獵人_P5_Lv85+_終局與轉亞馬遜.filter", "女獵人｜第五期 Lv 85+（異界 T14+ 偶像崇敬魔偶完全體 ＆ 純閃電長矛亞馬遜預留倉）", "huntress", "P5"),
+]
+
+
+def clean_foreign_leveling_clutter(base_text):
+    """
+    1. Relocate top-of-file Rarity Normal crafting blocks (Lines 142-240) to [1102] AFTER [[0300]] Exceptional Items
+       & [CUSTOM] endgame_bases, preventing them from swallowing 2/3-socket Exceptional drops and build crafting bases!
+    2. Delete 39 leftover Ranger/Shadow Bow/Crossbow/Dagger red-border leveling rules (First Principles Delete First).
+    """
+    top_craft_start = "# FilterBlade: Conditional Entry\nShow\nSetBackgroundColor 194 68 68 255"
+    top_waystone_start = "# FilterBlade: Conditional Entry\nShow\nSetBackgroundColor 226 226 226 255"
+    assert top_craft_start in base_text and top_waystone_start in base_text, "Top FilterBlade crafting markers not found"
+    tc_s = base_text.index(top_craft_start)
+    tc_e = base_text.index(top_waystone_start)
+    relocated_top_crafts = base_text[tc_s:tc_e].strip()
+    base_text = base_text[:tc_s] + base_text[tc_e:]
+
+    # Re-insert relocated_top_crafts right before [1103] so [[0300]] Exceptional, [[0700]] Economy, and [1102] [CUSTOM] run first!
+    m1103 = "#   [1103] Normal, Magic Crafting: Level 82+"
+    # Second occurrence is the actual section body (first is Table of Contents)
+    pos_toc = base_text.index(m1103)
+    pos_body = base_text.index(m1103, pos_toc + 1)
+    line_start = base_text.rfind("#---", 0, pos_body)
+    base_text = base_text[:line_start] + relocated_top_crafts + "\n\n" + base_text[line_start:]
+
+    start_marker = 'SetTextColor 244 167 185 255\n\n# FilterBlade: Conditional Entry\nShow\nRarity Normal Magic\nSetBorderColor 200 0 0\nSetFontSize 38\nBaseType "Heavy Bow"'
+    end_marker = "#===============================================================================================================\n# [[3300]] Leveling - Salvagable"
+    assert start_marker in base_text and end_marker in base_text, "Clutter boundary markers not found"
+    s_idx = base_text.index('\n# FilterBlade: Conditional Entry\nShow\nRarity Normal Magic\nSetBorderColor 200 0 0\nSetFontSize 38\nBaseType "Heavy Bow"')
+    e_idx = base_text.index(end_marker)
+    cleaned = base_text[:s_idx] + "\n\n" + base_text[e_idx:]
+
+    # Also comment out the 3 leftover AreaLevel <= 10 Bows / Crossbows / Talismans white/blue rules in [3703]
+    for weapon_cls in ["bows", "crossbows", "talismans"]:
+        pat = re.compile(
+            rf"(Show # %D3 \$type->leveling->normalmagic->weapons \$tier->{weapon_cls} !gear_unstyled\n(?:[^\n]+\n)+?)(?=\n)",
+            re.MULTILINE,
+        )
+        assert pat.search(cleaned), f"Expected [3703] {weapon_cls} block not found"
+        cleaned = pat.sub(lambda m: "\n".join("#" + l for l in m.group(1).splitlines()) + "\n", cleaned, count=1)
+
+    # Keep low-tier currencies (Alchemy Shard / Regal Shard / Orb of Transmutation / Orb of Augmentation) visible
+    low_curr_hide = "Hide # %H1 $type->currency $tier->supplieslow !currency_supply4"
+    low_curr_show = "Show # %H1 $type->currency $tier->supplieslow !currency_supply4"
+    assert cleaned.count(low_curr_hide) == 1, "Expected low-tier currency Hide rule not found"
+    cleaned = cleaned.replace(low_curr_hide, low_curr_show, 1)
+    return cleaned
+
+
+def inject_after_line(text, marker_line, blocks):
+    if not blocks:
+        return text
+    assert text.count(marker_line) == 1, f"Anchor must appear exactly once: {marker_line}"
+    payload = "\n\n" + "\n\n".join(blocks) + "\n"
+    return text.replace(marker_line, marker_line + payload, 1)
+
+
+def inject_before_line(text, marker_line, blocks):
+    if not blocks:
+        return text
+    assert text.count(marker_line) == 1, f"Anchor must appear exactly once: {marker_line}"
+    payload = "\n".join(blocks) + "\n\n"
+    return text.replace(marker_line, payload + marker_line, 1)
+
+
+def render_filter(cleaned_base, filename, description, role, phase_id):
+    sections = build_witch_phase(phase_id) if role == "witch" else build_huntress_phase(phase_id)
+    banner = (
+        "#===============================================================================================================\n"
+        f"# [CUSTOM BUILD FILTER] {filename}\n"
+        f"# 適用階段：{description}\n"
+        "# 代表色系：女巫＝巫妖深淵靛紫 (Purple Hexagon/Star) ｜ 女獵人＝魂靈荒野翡翠 (Green Triangle/Star)\n"
+        "# 安全保證：所有規則皆位於 NeverSink 通貨/傳奇/超品質插槽/機會石/T4-T5未鑑定神裝之下、Hide Layer 之上，零高價漏篩。\n"
+        "#===============================================================================================================\n"
+    )
+    txt = banner + cleaned_base
+
+    # 1. Endgame Mod-Tier 2-3 Build Rares (UnidentifiedItemTier 2..3, leaving Tier 4..5 untouched!)
+    txt = inject_after_line(
+        txt,
+        '# !! Waypoint c3.exotic.state.hightier : "Rare items with Mod Tier" : "ModTierRare"',
+        sections["modtier_rares"],
+    )
+    # 2. Endgame Normal & Magic Crafting Bases
+    txt = inject_after_line(
+        txt,
+        '# !! Waypoint c4.gear.crafting.all : "Crafting Bases - Handpicked Magic and Normal Bases" : "Crafting"',
+        sections["endgame_bases"],
+    )
+    # 3. Endgame Untiered Build Rares
+    txt = inject_after_line(
+        txt,
+        '# !! Waypoint c6.rare.jewellery.all : "Rare Endgame Items - Amulets, Rings" : "Rares"',
+        sections["endgame_rares"],
+    )
+    # 4. Socketables (Huntress P4/P5 Idols — placed BELOW S-tier and A-tier socketables, right before B-tier)
+    txt = inject_before_line(
+        txt,
+        "Show # %H7 $type->sockets->general $tier->b !currency_b",
+        sections["socketables"],
+    )
+    # 5. Jewels (placed BELOW Time-Lost / Corrupted-Enchanted / 5-Mod Jewels, right before normal lvlmagic/anyrare)
+    txt = inject_before_line(
+        txt,
+        "Show # %H6 $type->jewels->generic $tier->lvlmagic !gear_jewelmagic",
+        sections["jewels"],
+    )
+    # 6. Key Build T3/T4 Uniques (placed BELOW T1, T2, Twice-Corrupted, Vaal-Mod, Over-Quality/Socket, Multi-Special Uniques)
+    txt = inject_after_line(
+        txt,
+        '# !! Waypoint c11.uniques.low : "Tierlist - Uniques - Low Tier Uniques" : "Uniques"',
+        sections["uniques"],
+    )
+    # 7. Leveling Charms
+    txt = inject_after_line(
+        txt,
+        '# !! Waypoint c21.leveling.gear.all : "Leveling - Gear - All" : "Leveling"',
+        sections["lvl_charms"],
+    )
+    # 8. Leveling Rare Jewellery
+    txt = inject_after_line(
+        txt,
+        '# !! Waypoint c21.leveling.rares.jewellery : "Leveling - Rares - Belts, Rings, Amulets" : "Leveling"',
+        sections["lvl_rare_jewellery"],
+    )
+    # 9. Leveling Rare Armours & Weapons (placed BELOW UnidentifiedItemTier 3..4 universal leveling rares)
+    txt = inject_after_line(
+        txt,
+        '# !! Waypoint c21.leveling.rares.armors : "Leveling - Rares - Armour Pieces" : "Leveling"',
+        sections["lvl_rares"],
+    )
+    # 10. Leveling Normal & Magic Bases
+    txt = inject_after_line(
+        txt,
+        '# !! Waypoint c21.leveling.normalmagic : "Leveling - Remarkable Normal and Magic Gear" : "Leveling"',
+        sections["lvl_bases"],
+    )
+    return txt
+
+
+# ==============================================================================
+# Built-in Parser & First-Match Drop Simulator (Safety Verification Suite)
+# ==============================================================================
+VALID_KEYWORDS = {
+    "Show", "Hide", "Continue", "Rarity", "Class", "BaseType", "ItemLevel", "AreaLevel",
+    "DropLevel", "GemLevel", "Quality", "Sockets", "Width", "Height", "StackSize", "WaystoneTier",
+    "Corrupted", "TwiceCorrupted", "Mirrored", "Identified", "AnyEnchantment",
+    "HasExplicitMod", "HasVaalUniqueMod", "IsVaalUnique", "AlwaysShow",
+    "BaseArmour", "BaseEvasion", "BaseEnergyShield", "UnidentifiedItemTier",
+    "SetFontSize", "SetTextColor", "SetBorderColor", "SetBackgroundColor",
+    "PlayAlertSound", "PlayAlertSoundPositional", "PlayEffect", "MinimapIcon",
+    "DisableDropSound", "CustomAlertSound",
+}
+
+
+def parse_filter_blocks(filter_text, valid_classes, valid_basetypes):
+    blocks = []
+    cur = None
+    for lineno, raw in enumerate(filter_text.splitlines(), 1):
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        tokens = line.split()
+        kw = tokens[0]
+        assert kw in VALID_KEYWORDS, f"Line {lineno}: Invalid PoE2 filter keyword '{kw}' in '{raw}'"
+        assert raw.split("#", 1)[0].count('"') % 2 == 0, f"Line {lineno}: Unbalanced quotes in '{raw}'"
+
+        if kw in ("Show", "Hide"):
+            if cur:
+                blocks.append(cur)
+            cur = {"action": kw, "comment": raw.split("#", 1)[1].strip() if "#" in raw else "", "lines": [], "continue": False}
+        else:
+            assert cur is not None, f"Line {lineno}: Rule line '{line}' outside Show/Hide block"
+            if kw == "Continue":
+                cur["continue"] = True
+            else:
+                cur["lines"].append((kw, line[len(kw):].strip(), lineno, raw))
+                if kw == "Class":
+                    for m in re.findall(r'"([^"]+)"', line):
+                        assert m in valid_classes, f"Line {lineno}: Unverified Class '{m}'"
+                elif kw == "BaseType" and "[CUSTOM]" in cur["comment"]:
+                    for m in re.findall(r'"([^"]+)"', line):
+                        assert m in valid_basetypes, f"Line {lineno}: Unverified BaseType '{m}'"
+                elif kw in ("SetTextColor", "SetBorderColor", "SetBackgroundColor"):
+                    nums = [int(x) for x in tokens[1:]]
+                    assert 3 <= len(nums) <= 4 and all(0 <= n <= 255 for n in nums), f"Line {lineno}: Invalid RGBA {nums}"
+    if cur:
+        blocks.append(cur)
+    return blocks
+
+
+def cmp_num(val, expr):
+    expr = expr.strip()
+    for op in (">=", "<=", "==", ">", "<"):
+        if expr.startswith(op):
+            target = int(expr[len(op):].strip())
+            return (
+                (val >= target) if op == ">=" else
+                (val <= target) if op == "<=" else
+                (val == target) if op == "==" else
+                (val > target) if op == ">" else
+                (val < target)
+            )
+    return val == int(expr)
+
+
+def match_block(blk, item):
+    for kw, rest, _, _ in blk["lines"]:
+        if kw.startswith("Set") or kw.startswith("Play") or kw in ("MinimapIcon", "DisableDropSound", "CustomAlertSound"):
+            continue
+        if kw == "Rarity":
+            clean = rest.lstrip("= ").strip()
+            if item.get("Rarity", "Normal") not in clean.split():
+                return False
+        elif kw in ("Class", "BaseType"):
+            exact = rest.startswith("==")
+            targets = re.findall(r'"([^"]+)"', rest)
+            val = item.get(kw, "")
+            if exact:
+                if val not in targets:
+                    return False
+            else:
+                if not any(t in val for t in targets):
+                    return False
+        elif kw in ("ItemLevel", "AreaLevel", "DropLevel", "GemLevel", "Quality", "Sockets", "Width", "Height",
+                    "StackSize", "WaystoneTier", "BaseArmour", "BaseEvasion", "BaseEnergyShield", "UnidentifiedItemTier"):
+            if not cmp_num(item.get(kw, 0), rest):
+                return False
+        elif kw in ("Corrupted", "TwiceCorrupted", "Mirrored", "Identified", "AnyEnchantment",
+                    "HasVaalUniqueMod", "IsVaalUnique", "AlwaysShow"):
+            expected = rest.strip() == "True"
+            if bool(item.get(kw, False)) != expected:
+                return False
+        elif kw == "HasExplicitMod":
+            mods = item.get("ExplicitMods", [])
+            targets = re.findall(r'"([^"]+)"', rest)
+            req = 1
+            m_num = re.match(r">=(\d+)", rest.strip())
+            if m_num:
+                req = int(m_num.group(1))
+            if sum(1 for t in targets if any(t in mod for mod in mods)) < req:
+                return False
+    return True
+
+
+def simulate_drop(blocks, item):
+    style = {}
+    for blk in blocks:
+        if match_block(blk, item):
+            for kw, rest, _, _ in blk["lines"]:
+                if kw.startswith("Set") or kw.startswith("Play") or kw in ("MinimapIcon", "DisableDropSound"):
+                    style[kw] = rest
+            if not blk["continue"]:
+                return blk["action"], blk["comment"], style
+    return "Show", "FALLBACK", style
+
+
+def run_self_check(generated_map, valid_classes, valid_basetypes):
+    parsed = {name: parse_filter_blocks(txt, valid_classes, valid_basetypes) for name, txt in generated_map.items()}
+
+    # 1. Universal High-Value Safety Invariant across ALL 10 filters!
+    high_value_drops = [
+        ("Mirror of Kalandra", {"Class": "Stackable Currency", "BaseType": "Mirror of Kalandra", "AreaLevel": 80, "ItemLevel": 82, "StackSize": 1}),
+        ("Divine Orb", {"Class": "Stackable Currency", "BaseType": "Divine Orb", "AreaLevel": 80, "ItemLevel": 82, "StackSize": 1}),
+        ("Exalted Orb", {"Class": "Stackable Currency", "BaseType": "Exalted Orb", "AreaLevel": 50, "ItemLevel": 50, "StackSize": 1}),
+        ("Lesser Jeweller's Orb", {"Class": "Stackable Currency", "BaseType": "Lesser Jeweller's Orb", "AreaLevel": 33, "ItemLevel": 33, "StackSize": 1}),
+        ("Perfect Jeweller's Orb", {"Class": "Stackable Currency", "BaseType": "Perfect Jeweller's Orb", "AreaLevel": 80, "ItemLevel": 82, "StackSize": 1}),
+        ("Uncut Skill Gem", {"Class": "Skill Gems", "BaseType": "Uncut Skill Gem", "AreaLevel": 40, "ItemLevel": 40}),
+        ("T15 Waystone", {"Class": "Waystones", "BaseType": "Waystone (Tier 15)", "Rarity": "Normal", "WaystoneTier": 15, "AreaLevel": 80, "ItemLevel": 80}),
+        ("Sylvan's Effigy (T1 Unique Stoic Sceptre)", {"Class": "Sceptres", "BaseType": "Stoic Sceptre", "Rarity": "Unique", "AreaLevel": 78, "ItemLevel": 78}),
+        ("Atziri's Disdain (Unique Gold Circlet)", {"Class": "Helmets", "BaseType": "Gold Circlet", "Rarity": "Unique", "AreaLevel": 78, "ItemLevel": 78}),
+        ("Tangletongue (Unique Forked Spear)", {"Class": "Spears", "BaseType": "Forked Spear", "Rarity": "Unique", "AreaLevel": 78, "ItemLevel": 78}),
+        ("Yriel's Fostering (Unique Strider Vest)", {"Class": "Body Armours", "BaseType": "Strider Vest", "Rarity": "Unique", "AreaLevel": 75, "ItemLevel": 75}),
+        ("Lycosidae (Unique Rampart Tower Shield)", {"Class": "Tower Shields", "BaseType": "Rampart Tower Shield", "Rarity": "Unique", "AreaLevel": 75, "ItemLevel": 75}),
+        ("Chancing Heavy Belt", {"Class": "Belts", "BaseType": "Heavy Belt", "Rarity": "Normal", "AreaLevel": 80, "ItemLevel": 82}),
+        ("Chancing Stellar Amulet", {"Class": "Amulets", "BaseType": "Stellar Amulet", "Rarity": "Normal", "AreaLevel": 80, "ItemLevel": 82}),
+        ("Exceptional 3-Socket Body Armour", {"Class": "Body Armours", "BaseType": "Full Plate", "Rarity": "Normal", "Sockets": 3, "AreaLevel": 80, "ItemLevel": 82, "BaseArmour": 400}),
+        ("Exceptional 3-Socket Gemini Bow (iLvl 79)", {"Class": "Bows", "BaseType": "Gemini Bow", "Rarity": "Normal", "Sockets": 3, "AreaLevel": 79, "ItemLevel": 79}),
+        ("Exceptional 2-Socket Akoyan Spear (iLvl 78)", {"Class": "Spears", "BaseType": "Akoyan Spear", "Rarity": "Normal", "Sockets": 2, "AreaLevel": 78, "ItemLevel": 78}),
+        ("Exceptional 28% Quality Mace", {"Class": "Two Hand Maces", "BaseType": "Massive Greathammer", "Rarity": "Magic", "Quality": 28, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Unidentified Tier 5 Rare Mace", {"Class": "One Hand Maces", "BaseType": "Marauding Mace", "Rarity": "Rare", "UnidentifiedItemTier": 5, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Unidentified Tier 4 Rare Bow", {"Class": "Bows", "BaseType": "Gemini Bow", "Rarity": "Rare", "UnidentifiedItemTier": 4, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Economy iLvl 82 Normal Gemini Bow", {"Class": "Bows", "BaseType": "Gemini Bow", "Rarity": "Normal", "AreaLevel": 80, "ItemLevel": 82}),
+        ("Crucible Forgemark Crimson Iron", {"Class": "Stackable Currency", "BaseType": "Crimson Iron", "AreaLevel": 35, "ItemLevel": 35}),
+        ("Cat Idol", {"Class": "Augment", "BaseType": "Cat Idol", "AreaLevel": 80, "ItemLevel": 80}),
+        ("Idol of Eramir", {"Class": "Augment", "BaseType": "Idol of Eramir", "AreaLevel": 80, "ItemLevel": 80}),
+        ("Breach Ring", {"Class": "Rings", "BaseType": "Breach Ring", "Rarity": "Normal", "AreaLevel": 80, "ItemLevel": 82}),
+        ("Regal Shard", {"Class": "Stackable Currency", "BaseType": "Regal Shard", "AreaLevel": 55, "ItemLevel": 55, "StackSize": 1}),
+        ("Alchemy Shard", {"Class": "Stackable Currency", "BaseType": "Alchemy Shard", "AreaLevel": 55, "ItemLevel": 55, "StackSize": 1}),
+        ("Orb of Transmutation", {"Class": "Stackable Currency", "BaseType": "Orb of Transmutation", "AreaLevel": 55, "ItemLevel": 55, "StackSize": 1}),
+        ("Orb of Augmentation", {"Class": "Stackable Currency", "BaseType": "Orb of Augmentation", "AreaLevel": 55, "ItemLevel": 55, "StackSize": 1}),
+    ]
+
+    for fname, blks in parsed.items():
+        for label, item in high_value_drops:
+            action, comment, _ = simulate_drop(blks, item)
+            assert action == "Show", f"[{fname}] CRITICAL FAILURE: High-value '{label}' was HIDDEN by '{comment}'!"
+        # Verify S-tier / T1 Unique / Tier 5 Rare / Chancing are NOT hijacked by custom rules
+        for apex_label, apex_item in [
+            ("Divine Orb", high_value_drops[1][1]),
+            ("Sylvan's Effigy T1 Unique", high_value_drops[7][1]),
+            ("Chancing Heavy Belt", high_value_drops[12][1]),
+            ("Exceptional 3-Socket", high_value_drops[14][1]),
+            ("Exceptional 3-Socket Gemini Bow", high_value_drops[15][1]),
+            ("Exceptional 2-Socket Akoyan Spear", high_value_drops[16][1]),
+            ("Unid Tier 5 Rare", high_value_drops[18][1]),
+        ]:
+            _, comment, st_apex = simulate_drop(blks, apex_item)
+            assert "[CUSTOM]" not in comment and ("PlayAlertSound" in st_apex or "PlayAlertSoundPositional" in st_apex), (
+                f"[{fname}] Apex item '{apex_label}' lost high-value alert ('{comment}', style={st_apex})!"
+            )
+
+    # 2. Build & Phase-Specific Highlighting Assertions
+    # Witch P2: Pure ES Rare Body Armour glows Witch Purple, while Pure Armour Rare Body Armour stays non-custom yellow
+    act, cmt, st = simulate_drop(
+        parsed["女巫_P2_Lv31-45_永生轉純護盾.filter"],
+        {"Class": "Body Armours", "BaseType": "Silk Robe", "Rarity": "Rare", "BaseEnergyShield": 120, "BaseEvasion": 0, "BaseArmour": 0, "AreaLevel": 38, "ItemLevel": 38, "DropLevel": 32},
+    )
+    assert act == "Show" and "[CUSTOM]" in cmt and "Purple" in st.get("MinimapIcon", ""), f"Witch P2 Pure ES failed: {cmt}"
+
+    act, cmt, _ = simulate_drop(
+        parsed["女巫_P2_Lv31-45_永生轉純護盾.filter"],
+        {"Class": "Body Armours", "BaseType": "Full Plate", "Rarity": "Rare", "BaseEnergyShield": 0, "BaseEvasion": 0, "BaseArmour": 250, "AreaLevel": 38, "ItemLevel": 38, "DropLevel": 32},
+    )
+    assert act == "Show" and "[CUSTOM]" not in cmt, f"Witch P2 should NOT highlight pure armour in Witch color: {cmt}"
+
+    # Huntress P1 vs P2: Buckler is highlighted in P1, deleted from custom highlight in P2, while Shrine Sceptre is highlighted in P2!
+    _, cmt_p1_buckler, _ = simulate_drop(
+        parsed["女獵人_P1_Lv01-21_閃電長矛開荒.filter"],
+        {"Class": "Bucklers", "BaseType": "Leather Buckler", "Rarity": "Rare", "BaseEvasion": 40, "AreaLevel": 15, "ItemLevel": 15},
+    )
+    assert "[CUSTOM]" in cmt_p1_buckler, "Huntress P1 should highlight Rare Buckler"
+
+    _, cmt_p2_buckler, _ = simulate_drop(
+        parsed["女獵人_P2_Lv22-45_馴獸與換權杖.filter"],
+        {"Class": "Bucklers", "BaseType": "Leather Buckler", "Rarity": "Rare", "BaseEvasion": 40, "AreaLevel": 36, "ItemLevel": 36},
+    )
+    assert "[CUSTOM]" not in cmt_p2_buckler, "Huntress P2 must delete Buckler custom highlight after switching to Sceptre"
+
+    _, cmt_p2_sceptre, st_p2_sc = simulate_drop(
+        parsed["女獵人_P2_Lv22-45_馴獸與換權杖.filter"],
+        {"Class": "Sceptres", "BaseType": "Shrine Sceptre", "Rarity": "Normal", "AreaLevel": 36, "ItemLevel": 36},
+    )
+    assert "[CUSTOM]" in cmt_p2_sceptre and "Green" in st_p2_sc.get("MinimapIcon", ""), "Huntress P2 must highlight Shrine Sceptre"
+
+    # Lv46+ (P3 / P4) Trade-League White/Blue Clutter Deletion Checks:
+    # Witch P3 (Act 4-6): ordinary low-iLvl Normal Pure ES armour & Wand must be HIDDEN, while Rending Staff / Solar Amulet still highlight!
+    act_p3_es, cmt_p3_es, _ = simulate_drop(
+        parsed["女巫_P3_Lv46-64_進異界前體檢.filter"],
+        {"Class": "Body Armours", "BaseType": "Silk Robe", "Rarity": "Normal", "BaseEnergyShield": 140, "BaseEvasion": 0, "BaseArmour": 0, "AreaLevel": 50, "ItemLevel": 50, "DropLevel": 42},
+    )
+    assert act_p3_es == "Hide", f"Witch P3 must hide ordinary Normal Pure ES armour, got {act_p3_es} ({cmt_p3_es})"
+
+    act_p3_wand, cmt_p3_wand, _ = simulate_drop(
+        parsed["女巫_P3_Lv46-64_進異界前體檢.filter"],
+        {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Normal", "AreaLevel": 50, "ItemLevel": 50, "DropLevel": 40},
+    )
+    assert act_p3_wand == "Hide", f"Witch P3 must hide ordinary Normal Wand, got {act_p3_wand} ({cmt_p3_wand})"
+
+    act_p3_rend, cmt_p3_rend, st_p3_rend = simulate_drop(
+        parsed["女巫_P3_Lv46-64_進異界前體檢.filter"],
+        {"Class": "Staves", "BaseType": "Rending Staff", "Rarity": "Normal", "AreaLevel": 52, "ItemLevel": 52, "DropLevel": 45},
+    )
+    assert act_p3_rend == "Show" and "[CUSTOM]" in cmt_p3_rend and "Purple" in st_p3_rend.get("MinimapIcon", ""), f"Witch P3 must keep Rending Staff: {cmt_p3_rend}"
+
+    # Witch P4 (Maps T1-T13): sub-81/82 Normal crafting bases must NOT get custom Witch highlight, while iLvl 81 Wand / iLvl 82 T1 Pure ES DO!
+    _, cmt_p4_low_es, _ = simulate_drop(
+        parsed["女巫_P4_Lv65-84_異界買裝成型.filter"],
+        {"Class": "Body Armours", "BaseType": "Vile Robe", "Rarity": "Normal", "BaseEnergyShield": 200, "BaseEvasion": 0, "BaseArmour": 0, "AreaLevel": 78, "ItemLevel": 78},
+    )
+    assert "[CUSTOM]" not in cmt_p4_low_es, f"Witch P4 should NOT custom-highlight iLvl 78 Normal Vile Robe: {cmt_p4_low_es}"
+
+    # Vile Robe iLvl 82 is an Economy Crafting Base jackpot (Show), while T1 Pure ES like Adherent Cuffs iLvl 82 hits [CUSTOM]!
+    act_p4_vile82, cmt_p4_vile82, _ = simulate_drop(
+        parsed["女巫_P4_Lv65-84_異界買裝成型.filter"],
+        {"Class": "Body Armours", "BaseType": "Vile Robe", "Rarity": "Normal", "BaseEnergyShield": 200, "BaseEvasion": 0, "BaseArmour": 0, "AreaLevel": 80, "ItemLevel": 82},
+    )
+    assert act_p4_vile82 == "Show", f"Witch P4 must show iLvl 82 Normal Vile Robe: {cmt_p4_vile82}"
+
+    act_p4_top_es, cmt_p4_top_es, _ = simulate_drop(
+        parsed["女巫_P4_Lv65-84_異界買裝成型.filter"],
+        {"Class": "Gloves", "BaseType": "Adherent Cuffs", "Rarity": "Normal", "BaseEnergyShield": 90, "BaseEvasion": 0, "BaseArmour": 0, "AreaLevel": 80, "ItemLevel": 82},
+    )
+    assert act_p4_top_es == "Show" and "[CUSTOM]" in cmt_p4_top_es, f"Witch P4 must custom-highlight iLvl 82 Normal Adherent Cuffs: {cmt_p4_top_es}"
+
+    _, cmt_p4_low_w, _ = simulate_drop(
+        parsed["女巫_P4_Lv65-84_異界買裝成型.filter"],
+        {"Class": "Wands", "BaseType": "Withered Wand", "Rarity": "Normal", "AreaLevel": 75, "ItemLevel": 75},
+    )
+    assert "[CUSTOM]" not in cmt_p4_low_w, f"Witch P4 should NOT custom-highlight iLvl 75 Normal Withered Wand: {cmt_p4_low_w}"
+
+    # Cross-Character A3 Check:
+    # Playing Witch P4 and dropping Huntress's Tangletongue (Unique Forked Spear) or iLvl 82 Rare Seaglass Spear -> glows Green!
+    _, cmt_wx_u, st_wx_u = simulate_drop(
+        parsed["女巫_P4_Lv65-84_異界買裝成型.filter"],
+        {"Class": "Spears", "BaseType": "Forked Spear", "Rarity": "Unique", "AreaLevel": 78, "ItemLevel": 78},
+    )
+    assert "跨角收倉" in cmt_wx_u and "Green" in st_wx_u.get("MinimapIcon", ""), f"Witch cross-char Huntress Unique failed: {cmt_wx_u}"
+
+    _, cmt_wx_r, st_wx_r = simulate_drop(
+        parsed["女巫_P4_Lv65-84_異界買裝成型.filter"],
+        {"Class": "Spears", "BaseType": "Seaglass Spear", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 82, "UnidentifiedItemTier": 1},
+    )
+    assert "跨角收倉" in cmt_wx_r and "Green" in st_wx_r.get("MinimapIcon", ""), f"Witch cross-char Seaglass Spear failed: {cmt_wx_r}"
+
+    # Playing Huntress P4 and dropping Witch's Atziri's Disdain (Unique Gold Circlet) or iLvl 81 Rare Rending Staff -> glows Purple!
+    _, cmt_hx_u, st_hx_u = simulate_drop(
+        parsed["女獵人_P4_Lv65-84_異界莫里根成型.filter"],
+        {"Class": "Helmets", "BaseType": "Gold Circlet", "Rarity": "Unique", "AreaLevel": 78, "ItemLevel": 78},
+    )
+    assert "跨角收倉" in cmt_hx_u and "Purple" in st_hx_u.get("MinimapIcon", ""), f"Huntress cross-char Witch Unique failed: {cmt_hx_u}"
+
+    _, cmt_hx_r, st_hx_r = simulate_drop(
+        parsed["女獵人_P4_Lv65-84_異界莫里根成型.filter"],
+        {"Class": "Staves", "BaseType": "Rending Staff", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 81, "UnidentifiedItemTier": 1},
+    )
+    assert "跨角收倉" in cmt_hx_r and "Purple" in st_hx_r.get("MinimapIcon", ""), f"Huntress cross-char Rending Staff failed: {cmt_hx_r}"
+
+    print(f"SELF-CHECK PASSED: {len(parsed)} filters parsed, 0 syntax/BaseType errors, {len(high_value_drops)}x{len(parsed)} high-value non-hiding invariants verified!")
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description="Generate PoE 2 1.0 Witch & Huntress per-growth-phase loot filters")
+    ap.add_argument("--deploy-dir", help="Optional PoE 2 game directory to also copy generated .filter files into")
+    ap.add_argument("--self-check", action="store_true", help="Run syntax, BaseType, and high-value safety simulations")
+    args = ap.parse_args()
+
+    raw_base = BASE_FILTER_PATH.read_text(encoding="utf-8")
+    valid_classes = {m for l in raw_base.splitlines() if l.strip().startswith("Class") for m in re.findall(r'"([^"]+)"', l)}
+    valid_basetypes = {m for l in raw_base.splitlines() if l.strip().startswith("BaseType") for m in re.findall(r'"([^"]+)"', l)}
+
+    cleaned_base = clean_foreign_leveling_clutter(raw_base)
+
+    out_witch = FILTER_DIR / "女巫"
+    out_huntress = FILTER_DIR / "女獵人"
+    out_witch.mkdir(parents=True, exist_ok=True)
+    out_huntress.mkdir(parents=True, exist_ok=True)
+
+    generated = {}
+    for fname, desc, role, phase_id in FILTER_SPECS:
+        content = render_filter(cleaned_base, fname, desc, role, phase_id)
+        generated[fname] = content
+        sub = out_witch if role == "witch" else out_huntress
+        target = sub / fname
+        target.write_text(content, encoding="utf-8")
+        if args.deploy_dir:
+            shutil.copy2(target, pathlib.Path(args.deploy_dir) / fname)
+
+    run_self_check(generated, valid_classes, valid_basetypes)
+    for fname in generated:
+        role_dir = "女巫" if fname.startswith("女巫") else "女獵人"
+        print(f"  Generated: filters/{role_dir}/{fname}")
+
+
+if __name__ == "__main__":
+    main()
