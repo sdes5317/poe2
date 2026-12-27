@@ -145,261 +145,6 @@ BaseType == "Orb of Augmentation" "Orb of Transmutation"
 AreaLevel <= 64
 SetTextColor 132 220 184
 
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel <= 66
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 1
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel == 67
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 2
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel == 68
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 3
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel == 69
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 4
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel == 70
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 5
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel == 71
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 6
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel == 72
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 7
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel == 73
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 8
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel == 74
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 9
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel == 75
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 10
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel == 76
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 11
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel == 77
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 12
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel == 78
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 13
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel == 79
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 14
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 226 226 226 255
-SetBorderColor 56 0 12 255
-SetFontSize 45
-AreaLevel >= 80
-Rarity Normal Magic Rare
-Class == "Waystones"
-Corrupted False
-AnyEnchantment False
-WaystoneTier >= 15
-WaystoneTier <= 15
-SetTextColor 0 0 0 255
-PlayAlertSound 5 300
-PlayEffect Yellow
-MinimapIcon 1 Red Square
-
 #===============================================================================================================
 # [[0100]] Gold
 #===============================================================================================================
@@ -1237,7 +982,7 @@ Show # [CUSTOM] 女獵人 P4｜T2-T3 高階未鑑定核心長矛/精魂權杖/�
 	UnidentifiedItemTier <= 3
 	Rarity Rare
 	AreaLevel >= 65
-	BaseType == "Akoyan Spear" "Flying Spear" "Grand Spear" "Soaring Spear" "Spiked Spear" "Stalking Spear" "Temple Spear" "Pronged Spear" "Orichalcum Spear" "Guardian Spear" "Seaglass Spear" "Forked Spear" "Stoic Sceptre" "Shrine Sceptre" "Rattling Sceptre" "Omen Sceptre" "Solar Amulet" "Prismatic Ring" "Amethyst Ring" "Breach Ring"
+	BaseType == "Akoyan Spear" "Flying Spear" "Grand Spear" "Soaring Spear" "Spiked Spear" "Stalking Spear" "Temple Spear" "Pronged Spear" "Orichalcum Spear" "Guardian Spear" "Seaglass Spear" "Forked Spear" "Omen Sceptre" "Rattling Sceptre" "Stoic Sceptre" "Shrine Sceptre" "Solar Amulet" "Prismatic Ring" "Amethyst Ring" "Breach Ring"
 	SetFontSize 45
 	SetTextColor 220 255 232 255
 	SetBorderColor 50 245 140 255
@@ -2138,15 +1883,6 @@ Show # $type->endgame->normalcraft->decorator $tier->normaldecoratorjwlry !gear_
 	AreaLevel >= 65
 	Continue
 
-# FilterBlade: Conditional Entry
-Show
-SetBorderColor 200 0 0
-SetBackgroundColor 60 0 0
-SetFontSize 40
-ItemLevel >= 65
-Rarity Rare Normal Magic
-BaseType == "Gemini Bow" "Crescent Dagger" "Ritual Dagger" "Storm Dagger" "Ancestral Sword" "Balanced Longsword" "Tyrant Blade" "Mechanised Trap" "Voltaic Trap" "Obliterator Bow" "Warmonger Bow" "Desolate Crossbow" "Siege Crossbow" "Imperial Sword" "Messer" "Tawhoan Tower Shield"
-
 #------------------------------------
 #   [1102] Additional High Value Rules
 #------------------------------------
@@ -2157,7 +1893,7 @@ Show # [CUSTOM] 女獵人 P4｜iLvl 81+ 頂階白藍長矛/權杖/海玻璃長�
 	Corrupted False
 	ItemLevel >= 81
 	Rarity Normal Magic
-	BaseType == "Akoyan Spear" "Flying Spear" "Grand Spear" "Spiked Spear" "Seaglass Spear" "Solar Amulet" "Stoic Sceptre" "Shrine Sceptre" "Rattling Sceptre" "Omen Sceptre"
+	BaseType == "Akoyan Spear" "Flying Spear" "Grand Spear" "Spiked Spear" "Seaglass Spear" "Solar Amulet" "Omen Sceptre" "Rattling Sceptre" "Stoic Sceptre" "Shrine Sceptre"
 	SetFontSize 42
 	SetTextColor 205 255 225 255
 	SetBorderColor 50 235 135 255
@@ -2206,105 +1942,6 @@ Show # %D3 $type->endgame->normalcraft->extra $tier->wands !itemproperty_topleve
 SetTextColor 10 10 10 255
 SetBackgroundColor 220 220 220 150
 SetFontSize 40
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 194 68 68 255
-SetBorderColor 255 127 127 255
-SetFontSize 45
-AreaLevel >= 65
-Rarity Normal
-BaseType == "Massive Greathammer" "Slipstrike Vest" "Tasalian Greaves" "Prismatic Ring" "Ancestral Tiara" "Sleek Jacket"
-Corrupted False
-Quality <= 20
-ItemLevel >= 82
-SetTextColor 255 255 255 255
-PlayAlertSound 1 300
-PlayEffect Red
-MinimapIcon 0 Red Diamond
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 167 57 25 196
-SetBorderColor 255 127 127 98
-SetFontSize 40
-AreaLevel >= 65
-Rarity Normal
-Corrupted False
-Quality <= 20
-ItemLevel >= 82
-PlayAlertSound 3 300
-PlayEffect Yellow
-MinimapIcon 1 Yellow Diamond
-SetTextColor 228 228 228 255
-BaseType == "Spectral Kris" "Ancestral Sword" "Sirenscale Gloves" "Massive Mitts" "Tasalian Focus" "Blacksteel Sabatons" "Corsair Coat" "Jade Talisman" "Conjurer Mantle" "Secured Wraps" "Fanatic Greathammer" "Gemini Bow" "Obliterator Bow" "Warmonger Bow" "Desolate Crossbow" "Siege Crossbow" "Crescent Dagger" "Storm Dagger" "Balanced Longsword" "Tyrant Blade" "Imperial Sword" "Messer" "Mechanised Trap" "Voltaic Trap" "Tawhoan Tower Shield"
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 60 0 0 255
-SetBorderColor 200 0 0 255
-SetFontSize 38
-AreaLevel >= 65
-Rarity Normal
-BaseType == "Akoyan Spear" "Alpha Talisman" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Cryptic Leggings" "Desert Buckler" "Flying Spear" "Freebooter Cap" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Lunar Quarterstaff" "Paralysing Staff" "Polished Bracers" "Razor Quarterstaff" "Skullcrusher Quarterstaff" "Striking Quarterstaff" "Trarthan Cannon"
-Corrupted False
-Quality <= 20
-ItemLevel >= 82
-SetTextColor 255 255 255 255
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 60 0 0 255
-SetBorderColor 200 0 0 255
-SetFontSize 38
-AreaLevel >= 65
-Rarity Normal
-BaseType == "Massive Greathammer" "Slipstrike Vest" "Tasalian Greaves" "Ancestral Tiara" "Sleek Jacket"
-Corrupted False
-Quality <= 20
-ItemLevel >= 65
-SetTextColor 255 255 255 255
-ItemLevel <= 80
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 32 27 27 194
-SetFontSize 36
-AreaLevel >= 65
-Rarity Normal
-BaseType == "Spectral Kris" "Ancestral Sword" "Sirenscale Gloves" "Massive Mitts" "Tasalian Focus" "Blacksteel Sabatons" "Corsair Coat" "Jade Talisman" "Conjurer Mantle" "Secured Wraps" "Fanatic Greathammer" "Gemini Bow" "Obliterator Bow" "Warmonger Bow" "Desolate Crossbow" "Siege Crossbow" "Crescent Dagger" "Storm Dagger" "Balanced Longsword" "Tyrant Blade" "Imperial Sword" "Messer" "Mechanised Trap" "Voltaic Trap" "Tawhoan Tower Shield"
-Corrupted False
-Quality <= 20
-ItemLevel >= 65
-ItemLevel <= 81
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 27 27 27 63
-SetBorderColor 200 0 0 0
-SetFontSize 34
-AreaLevel >= 65
-Rarity Normal
-BaseType == "Akoyan Spear" "Alpha Talisman" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Cryptic Leggings" "Desert Buckler" "Flying Spear" "Freebooter Cap" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Lunar Quarterstaff" "Paralysing Staff" "Polished Bracers" "Razor Quarterstaff" "Skullcrusher Quarterstaff" "Striking Quarterstaff" "Trarthan Cannon"
-Corrupted False
-Quality <= 20
-ItemLevel >= 65
-
-# FilterBlade: Conditional Entry
-Show
-SetBackgroundColor 111 34 34 255
-SetBorderColor 255 127 127 255
-SetFontSize 45
-AreaLevel >= 65
-SetTextColor 255 255 255 255
-BaseType == "Massive Greathammer" "Slipstrike Vest" "Tasalian Greaves" "Ancestral Tiara" "Sleek Jacket"
-Rarity Normal
-ItemLevel >= 81
-Quality <= 20
-Corrupted False
-PlayAlertSound 1 300
-MinimapIcon 0 Red Diamond
-PlayEffect Red
 
 #------------------------------------
 #   [1103] Normal, Magic Crafting: Level 82+
@@ -2687,7 +2324,7 @@ Hide # $type->hidelayer $tier->normalmagicendgame
 Show # [CUSTOM] 女獵人 P4｜異界核心稀有高物傷長矛與精魂權杖 (含轉亞馬遜海玻璃長矛預留)
 	ItemLevel >= 65
 	Rarity Rare
-	BaseType == "Akoyan Spear" "Flying Spear" "Grand Spear" "Soaring Spear" "Spiked Spear" "Stalking Spear" "Temple Spear" "Pronged Spear" "Orichalcum Spear" "Guardian Spear" "Seaglass Spear" "Forked Spear" "Stoic Sceptre" "Shrine Sceptre" "Rattling Sceptre" "Omen Sceptre"
+	BaseType == "Akoyan Spear" "Flying Spear" "Grand Spear" "Soaring Spear" "Spiked Spear" "Stalking Spear" "Temple Spear" "Pronged Spear" "Orichalcum Spear" "Guardian Spear" "Seaglass Spear" "Forked Spear" "Omen Sceptre" "Rattling Sceptre" "Stoic Sceptre" "Shrine Sceptre"
 	SetFontSize 43
 	SetTextColor 255 236 140 255
 	SetBorderColor 45 235 135 255
@@ -4138,64 +3775,64 @@ MinimapIcon 1 Red Square
 PlayEffect Yellow
 SetFontSize 38
 
-Show  # $type->waystones $tier->decomap1overleveled !maps_decooverlevel
-WaystoneTier >= 1
-WaystoneTier <= 3
-Class == "Waystones"
-AreaLevel >= 51
-SetFontSize 40
-SetBorderColor 56 0 12 255
-Continue
-SetTextColor 0 0 0 255
-SetBackgroundColor 226 226 226 255
-PlayAlertSound 5 300
-MinimapIcon 1 Red Square
-PlayEffect Yellow
-AreaLevel <= 69
+#Show  # $type->waystones $tier->decomap1overleveled !maps_decooverlevel
+#WaystoneTier >= 1
+#WaystoneTier <= 3
+#Class == "Waystones"
+#AreaLevel >= 51
+#SetFontSize 40
+#SetBorderColor 56 0 12 255
+#Continue
+#SetTextColor 0 0 0 255
+#SetBackgroundColor 226 226 226 255
+#PlayAlertSound 5 300
+#MinimapIcon 1 Red Square
+#PlayEffect Yellow
+#AreaLevel <= 69
 
-Show  # $type->waystones $tier->decomap2overleveled !maps_decooverlevel
-WaystoneTier >= 4
-WaystoneTier <= 7
-Class == "Waystones"
-AreaLevel >= 68
-SetFontSize 40
-SetBorderColor 56 0 12 255
-Continue
-SetTextColor 0 0 0 255
-SetBackgroundColor 226 226 226 255
-PlayAlertSound 5 300
-MinimapIcon 1 Red Square
-PlayEffect Yellow
-AreaLevel <= 73
+#Show  # $type->waystones $tier->decomap2overleveled !maps_decooverlevel
+#WaystoneTier >= 4
+#WaystoneTier <= 7
+#Class == "Waystones"
+#AreaLevel >= 68
+#SetFontSize 40
+#SetBorderColor 56 0 12 255
+#Continue
+#SetTextColor 0 0 0 255
+#SetBackgroundColor 226 226 226 255
+#PlayAlertSound 5 300
+#MinimapIcon 1 Red Square
+#PlayEffect Yellow
+#AreaLevel <= 73
 
-Show  # $type->waystones $tier->decomap3overleveled !maps_decooverlevel
-WaystoneTier >= 8
-WaystoneTier <= 11
-Class == "Waystones"
-AreaLevel >= 72
-SetFontSize 40
-SetBorderColor 56 0 12 255
-Continue
-SetTextColor 0 0 0 255
-SetBackgroundColor 226 226 226 255
-PlayAlertSound 5 300
-MinimapIcon 1 Red Square
-PlayEffect Yellow
-AreaLevel <= 77
+#Show  # $type->waystones $tier->decomap3overleveled !maps_decooverlevel
+#WaystoneTier >= 8
+#WaystoneTier <= 11
+#Class == "Waystones"
+#AreaLevel >= 72
+#SetFontSize 40
+#SetBorderColor 56 0 12 255
+#Continue
+#SetTextColor 0 0 0 255
+#SetBackgroundColor 226 226 226 255
+#PlayAlertSound 5 300
+#MinimapIcon 1 Red Square
+#PlayEffect Yellow
+#AreaLevel <= 77
 
-Show  # $type->waystones $tier->decomap4overleveled !maps_decooverlevel
-WaystoneTier >= 1
-WaystoneTier <= 3
-Class == "Waystones"
-AreaLevel >= 65
-SetFontSize 40
-SetBorderColor 56 0 12 255
-Continue
-SetTextColor 0 0 0 255
-SetBackgroundColor 226 226 226 255
-PlayAlertSound 5 300
-MinimapIcon 1 Red Square
-PlayEffect Yellow
+#Show  # $type->waystones $tier->decomap4overleveled !maps_decooverlevel
+#WaystoneTier >= 1
+#WaystoneTier <= 3
+#Class == "Waystones"
+#AreaLevel >= 65
+#SetFontSize 40
+#SetBorderColor 56 0 12 255
+#Continue
+#SetTextColor 0 0 0 255
+#SetBackgroundColor 226 226 226 255
+#PlayAlertSound 5 300
+#MinimapIcon 1 Red Square
+#PlayEffect Yellow
 
 # semi-strict, currently: t14 map, find: t1 map, shown based on t1
 
@@ -4283,6 +3920,261 @@ SetFontSize 40
 #   [2403] Waystone progression
 #------------------------------------
 # !! Waypoint c9.waystone.generic.t16 : "Waystones - t15-t16" : "Maps"
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel <= 66
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 1
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel == 67
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 2
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel == 68
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 3
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel == 69
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 4
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel == 70
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 5
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel == 71
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 6
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel == 72
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 7
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel == 73
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 8
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel == 74
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 9
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel == 75
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 10
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel == 76
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 11
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel == 77
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 12
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel == 78
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 13
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel == 79
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 14
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
+
+# FilterBlade: Conditional Entry
+Show
+SetBackgroundColor 226 226 226 255
+SetBorderColor 56 0 12 255
+SetFontSize 45
+AreaLevel >= 80
+Rarity Normal Magic Rare
+Class == "Waystones"
+Corrupted False
+AnyEnchantment False
+WaystoneTier >= 15
+WaystoneTier <= 15
+SetTextColor 0 0 0 255
+PlayAlertSound 5 300
+PlayEffect Yellow
+MinimapIcon 1 Red Square
 
 Show # $type->waystones $tier->waystone_t16 !maps_specialb
 	WaystoneTier >= 16
@@ -4521,7 +4413,7 @@ SetFontSize 30
 SetBackgroundColor 0 0 0 150
 DisableDropSound True
 Class == "Incubators" "Stackable Currency"
-BaseType == "Transmutation Shard" "Scroll of Wisdom"
+BaseType == "Scroll of Wisdom"
 
 Show # $type->currency $tier->s !apex_stier
 	Class == "Incubators" "Stackable Currency"
@@ -4597,7 +4489,7 @@ BaseType == "Artificer's Shard"
 
 Show # %H1 $type->currency $tier->supplieslow !currency_supply4
 Class == "Incubators" "Stackable Currency"
-BaseType == "Alchemy Shard" "Regal Shard" "Orb of Transmutation" "Orb of Augmentation"
+BaseType == "Alchemy Shard" "Regal Shard" "Transmutation Shard" "Orb of Transmutation" "Orb of Augmentation"
 SetFontSize 38
 SetTextColor 132 220 184
 SetBorderColor 132 220 216

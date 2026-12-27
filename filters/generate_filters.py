@@ -67,7 +67,7 @@ WITCH_TOP_FOCI = ["Tasalian Focus", "Sacred Focus", "Leyline Focus", "Oracular F
 WITCH_TOP_STAVES = ["Rending Staff", "Chiming Staff", "Reaping Staff", "Paralysing Staff", "Sanctified Staff"]
 WITCH_UNIQUE_BASES = ["Gold Circlet", "Withered Wand", "Rending Staff", "Chiming Staff", "Wrapped Sandals", "Pearl Ring", "Lazuli Ring"]
 
-HUNTRESS_TOP_SCEPTRES = ["Stoic Sceptre", "Shrine Sceptre", "Rattling Sceptre", "Omen Sceptre"]
+HUNTRESS_TOP_SCEPTRES = ["Omen Sceptre", "Rattling Sceptre", "Stoic Sceptre", "Shrine Sceptre"]
 HUNTRESS_TOP_SPEARS = [
     "Akoyan Spear", "Flying Spear", "Grand Spear", "Soaring Spear", "Spiked Spear",
     "Stalking Spear", "Temple Spear", "Pronged Spear", "Orichalcum Spear", "Guardian Spear",
@@ -81,6 +81,17 @@ HUNTRESS_UNIQUE_BASES = [
 
 TWO_CHARM_BELTS = ["Utility Belt", "Double Belt", "Fine Belt", "Heavy Belt", "Plate Belt", "Ornate Belt", "Mail Belt"]
 RES_RINGS_ALL = ["Ruby Ring", "Sapphire Ring", "Topaz Ring", "Prismatic Ring", "Amethyst Ring", "Breach Ring"]
+WITCH_ENDGAME_AMULETS = ["Solar Amulet", "Lunar Amulet", "Stellar Amulet", "Amber Amulet", "Bloodstone Amulet", "Lapis Amulet", "Azure Amulet"]
+WITCH_ENDGAME_RINGS = [*RES_RINGS_ALL, "Pearl Ring", "Unset Ring"]
+WITCH_ENDGAME_BELTS = ["Utility Belt", "Heavy Belt", "Double Belt", "Fine Belt"]
+LOW_BASIC_RUNES = [
+    "Adept Rune", "Body Rune", "Charging Rune", "Desert Rune", "Glacial Rune", "Inspiration Rune",
+    "Lesser Adept Rune", "Lesser Body Rune", "Lesser Charging Rune", "Lesser Desert Rune",
+    "Lesser Glacial Rune", "Lesser Inspiration Rune", "Lesser Iron Rune", "Lesser Mind Rune",
+    "Lesser Rebirth Rune", "Lesser Resolve Rune", "Lesser Robust Rune", "Lesser Stone Rune",
+    "Lesser Storm Rune", "Lesser Ward Rune", "Mind Rune", "Rebirth Rune", "Resolve Rune",
+    "Robust Rune", "Stone Rune", "Storm Rune", "Ward Rune",
+]
 
 
 def qlist(items):
@@ -215,6 +226,19 @@ def block(comment, conditions, styles):
     return "\n".join(lines)
 
 
+def hide_block(comment, conditions):
+    lines = [f"Hide # [CUSTOM] {comment}"]
+    for c in conditions:
+        lines.append(f"\t{c}")
+    lines.extend([
+        "\tSetFontSize 30",
+        "\tSetBorderColor 0 0 0 0",
+        "\tSetBackgroundColor 20 20 0 0",
+        "\tDisableDropSound True",
+    ])
+    return "\n".join(lines)
+
+
 # ==============================================================================
 # Cross-Character Endgame Keeper Rules (A3: 跨角留後期神裝，雙色提醒收倉)
 # ==============================================================================
@@ -271,13 +295,13 @@ def cross_char_blocks_for_witch_filter():
         ],
         "endgame_bases": [
             block(
-                "跨角收倉｜女獵人 iLvl 81+ 頂級白藍做裝底材 (海玻璃長矛/T1長矛/魔道與神殿權杖)",
+                "跨角收倉｜女獵人 iLvl 81+ 頂級白藍做裝底材 (海玻璃長矛/T1長矛/徵兆與魔道神殿雜響權杖)",
                 [
                     "Mirrored False",
                     "Corrupted False",
                     "ItemLevel >= 81",
                     "Rarity Normal Magic",
-                    f"BaseType == {qlist(['Seaglass Spear', 'Akoyan Spear', 'Flying Spear', 'Stoic Sceptre', 'Shrine Sceptre', 'Rattling Sceptre'])}",
+                    f"BaseType == {qlist(['Seaglass Spear', 'Akoyan Spear', 'Flying Spear', 'Omen Sceptre', 'Rattling Sceptre', 'Stoic Sceptre', 'Shrine Sceptre'])}",
                 ],
                 style_huntress("base_key"),
             ),
@@ -588,7 +612,7 @@ def build_witch_phase(phase_id):
         ]
 
     elif phase_id == "P4":
-        # 第四期 Lv 65–84：異界 T1–T13（衝 +3/+4 杖、3500+ ES 胸甲法器合體異能賦予、撕裂長杖武器組 II）
+        # 第四期 Lv 65–84（針對 Lv 76+ 中高階異界刷圖深度降噪）：只留本流派純 ES/法杖/法器/功能長杖/核心飾品＋跨角神裝＋全通貨（藏知識卷軸）
         sections["jewels"] = [
             block(
                 "女巫 P4｜藍玉珠寶 (備戰第4昇華「晶化護符」效果翻倍!)",
@@ -598,13 +622,24 @@ def build_witch_phase(phase_id):
         ]
         sections["modtier_rares"] = [
             block(
-                "女巫 P4｜T2-T3 高階未鑑定核心武器/法器/撕裂長杖/飾品",
+                "女巫 P4｜T2-T3 高階未鑑定核心法杖/法器/功能與植物長杖/飾品",
                 [
                     "UnidentifiedItemTier >= 2",
                     "UnidentifiedItemTier <= 3",
                     "Rarity Rare",
                     "AreaLevel >= 65",
-                    f'BaseType == {qlist(WITCH_TOP_WANDS + WITCH_TOP_FOCI + ["Rending Staff", "Chiming Staff", "Solar Amulet", "Prismatic Ring", "Amethyst Ring", "Breach Ring"])}',
+                    'Class == "Wands"',
+                ],
+                style_witch("jackpot"),
+            ),
+            block(
+                "女巫 P4｜T2-T3 高階未鑑定核心法器/長杖/飾品",
+                [
+                    "UnidentifiedItemTier >= 2",
+                    "UnidentifiedItemTier <= 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    f"BaseType == {qlist(WITCH_TOP_FOCI + WITCH_TOP_STAVES + WITCH_ENDGAME_AMULETS + WITCH_ENDGAME_RINGS + WITCH_ENDGAME_BELTS)}",
                 ],
                 style_witch("jackpot"),
             ),
@@ -626,25 +661,34 @@ def build_witch_phase(phase_id):
         ]
         sections["endgame_rares"] = [
             block(
-                "女巫 P4｜異界核心稀有法杖/法器/撕裂與鳴響長杖",
+                "女巫 P4｜異界全稀有單手法杖 (任何法杖基底皆可骰出 +3/+4 混沌或物理法術等級!)",
                 [
                     "ItemLevel >= 65",
                     "Rarity Rare",
-                    f'BaseType == {qlist(WITCH_TOP_WANDS + WITCH_TOP_FOCI + ["Rending Staff", "Chiming Staff"])}',
+                    'Class == "Wands"',
                 ],
                 style_witch("rare"),
             ),
             block(
-                "女巫 P4｜異界核心稀有飾品 (日耀項鍊/三相/紫晶/裂痕/三抗戒/實用腰帶)",
+                "女巫 P4｜異界核心稀有高盾法器與功能/轉職預留長杖",
                 [
                     "ItemLevel >= 65",
                     "Rarity Rare",
-                    f'BaseType == "Solar Amulet" "Stellar Amulet" "Amber Amulet" "Lapis Amulet" {qlist(RES_RINGS_ALL)} "Utility Belt" "Heavy Belt" "Double Belt"',
+                    f"BaseType == {qlist(WITCH_TOP_FOCI + WITCH_TOP_STAVES)}",
                 ],
                 style_witch("rare"),
             ),
             block(
-                "女巫 P4｜異界 T1/T2 純能量護盾稀有頭/胸/手/鞋 (衝 3500+ ES 點異能賦予!)",
+                "女巫 P4｜異界核心稀有飾品 (日耀/月神/恆星/琥珀/血石/蒼藍項鍊＋抗性/施速/潛能戒＋雙格腰帶)",
+                [
+                    "ItemLevel >= 65",
+                    "Rarity Rare",
+                    f"BaseType == {qlist(WITCH_ENDGAME_AMULETS + WITCH_ENDGAME_RINGS + WITCH_ENDGAME_BELTS)}",
+                ],
+                style_witch("rare"),
+            ),
+            block(
+                "女巫 P4｜異界 T1/T2 純能量護盾稀有頭/胸/手/鞋 (衝 3500-6000+ ES 合體異能賦予!)",
                 [
                     "ItemLevel >= 65",
                     "Rarity Rare",
@@ -659,18 +703,18 @@ def build_witch_phase(phase_id):
         ]
         sections["endgame_bases"] = [
             block(
-                "女巫 P4｜iLvl 81+ 頂階白藍法杖/撕裂長杖/法器/日耀項鍊 (可出最高 +4/+5 技能等級，具拍賣與做裝價值!)",
+                "女巫 P4｜iLvl 81+ 頂階白藍法杖/長杖/法器/日耀與月神項鍊 (可出最高 +4/+5 技能等級，具拍賣與做裝價值!)",
                 [
                     "Mirrored False",
                     "Corrupted False",
                     "ItemLevel >= 81",
                     "Rarity Normal Magic",
-                    f'BaseType == {qlist(WITCH_TOP_WANDS + ["Tasalian Focus", "Sacred Focus", "Rending Staff", "Chiming Staff", "Solar Amulet"])}',
+                    f'BaseType == {qlist(WITCH_TOP_WANDS + ["Tasalian Focus", "Sacred Focus", "Rending Staff", "Chiming Staff", "Reaping Staff", "Paralysing Staff", "Solar Amulet", "Lunar Amulet", "Amber Amulet"])}',
                 ],
                 style_witch("base_key"),
             ),
             block(
-                "女巫 P4｜iLvl 82+ T1 純能量護盾白藍頂級做裝/拍賣底材 (Vile Robe / Ancestral Tiara / Sekhema Sandals 等)",
+                "女巫 P4｜iLvl 82+ T1 純能量護盾白藍頂級做裝/拍賣底材 (Vile Robe / Ancestral Tiara / Sekhema Sandals / Adherent Cuffs)",
                 [
                     "Mirrored False",
                     "Corrupted False",
@@ -687,7 +731,7 @@ def build_witch_phase(phase_id):
         ]
 
     elif phase_id == "P5":
-        # 第五期 Lv 85+：異界 T14+ 巔峰畢業（Lv 30 靈魂吸取 ＋ 深淵妖巫物理植物流 3 件預留倉！）
+        # 第五期 Lv 85+：異界 T14+ 巔峰極致降噪（只留 iLvl 81+/82+ 畢業裝＋深淵妖巫物理植物流預留倉＋T13+換界石＋Lv19-20寶石）
         sections["jewels"] = [
             block(
                 "女巫 P5｜晶化護符翻倍核心：稀有藍玉珠寶",
@@ -695,25 +739,36 @@ def build_witch_phase(phase_id):
                 style_witch("jackpot"),
             ),
             block(
-                "女巫 P5｜魔法藍玉珠寶敲裝底",
+                "女巫 P5｜高物等魔法藍玉珠寶敲裝底",
                 ["Rarity Normal Magic", 'Class == "Jewels"', 'BaseType == "Sapphire"', "ItemLevel >= 78"],
                 style_witch("base"),
             ),
         ]
         sections["modtier_rares"] = [
             block(
-                "女巫 P5｜T2-T3 高階未鑑定畢業武器/法器/長杖 (含深淵妖巫 +物理法術等級武器!)",
+                "女巫 P5｜T2-T3 高階未鑑定單手法杖 (ED +4混沌杖 & 深淵妖巫 +4物理杖)",
                 [
                     "UnidentifiedItemTier >= 2",
                     "UnidentifiedItemTier <= 3",
                     "Rarity Rare",
                     "AreaLevel >= 65",
-                    f"BaseType == {qlist(WITCH_TOP_WANDS + WITCH_TOP_FOCI + WITCH_TOP_STAVES)}",
+                    'Class == "Wands"',
                 ],
                 style_witch("jackpot"),
             ),
             block(
-                "女巫 P5｜T2-T3 高階未鑑定 T1 純能量護盾畢業防具 (衝 6000-10000 ES)",
+                "女巫 P5｜T2-T3 高階未鑑定畢業法器與長杖 (含深淵妖巫 +5物理法術長杖!)",
+                [
+                    "UnidentifiedItemTier >= 2",
+                    "UnidentifiedItemTier <= 3",
+                    "Rarity Rare",
+                    "AreaLevel >= 65",
+                    f'BaseType == {qlist(["Tasalian Focus", "Sacred Focus", "Leyline Focus"] + WITCH_TOP_STAVES)}',
+                ],
+                style_witch("jackpot"),
+            ),
+            block(
+                "女巫 P5｜T2-T3 高階未鑑定 T1 純能量護盾畢業防具 (衝 8000-12000 ES)",
                 [
                     "UnidentifiedItemTier >= 2",
                     "UnidentifiedItemTier <= 3",
@@ -728,33 +783,42 @@ def build_witch_phase(phase_id):
                 style_witch("jackpot"),
             ),
             block(
-                "女巫 P5｜T2-T3 高階未鑑定畢業飾品 & 深淵妖巫補力量項鍊 (琥珀/血石/日耀)",
+                "女巫 P5｜T2-T3 高階未鑑定畢業飾品 & 深淵妖巫補力量項鍊 (日耀/月神/琥珀/血石/恆星/蒼藍)",
                 [
                     "UnidentifiedItemTier >= 2",
                     "UnidentifiedItemTier <= 3",
                     "Rarity Rare",
                     "AreaLevel >= 65",
-                    'BaseType == "Solar Amulet" "Amber Amulet" "Bloodstone Amulet" "Stellar Amulet" "Prismatic Ring" "Amethyst Ring" "Breach Ring" "Utility Belt" "Heavy Belt"',
+                    'BaseType == "Solar Amulet" "Lunar Amulet" "Amber Amulet" "Bloodstone Amulet" "Stellar Amulet" "Azure Amulet" "Prismatic Ring" "Amethyst Ring" "Breach Ring" "Pearl Ring" "Utility Belt" "Heavy Belt"',
                 ],
                 style_witch("jackpot"),
             ),
         ]
         sections["endgame_rares"] = [
             block(
-                "女巫 P5｜iLvl 81+ 頂階稀有法杖/長杖/T1法器 (ED +4混沌杖 & 深淵妖巫 +4/+5物理植物杖!)",
+                "女巫 P5｜iLvl 81+ 頂階稀有單手法杖 (可骰最高 +4 單系法術等級!)",
                 [
                     "ItemLevel >= 81",
                     "Rarity Rare",
-                    f'BaseType == {qlist(WITCH_TOP_WANDS + WITCH_TOP_STAVES + ["Tasalian Focus", "Sacred Focus"])}',
+                    'Class == "Wands"',
                 ],
                 style_witch("rare"),
             ),
             block(
-                "女巫 P5｜iLvl 81+ 頂階稀有項鍊與戒指 (含轉深淵妖巫必備補力量琥珀/血石項鍊!)",
+                "女巫 P5｜iLvl 81+ 頂階稀有長杖與T1法器 (ED畢業 & 深淵妖巫 +5物理植物長杖!)",
                 [
                     "ItemLevel >= 81",
                     "Rarity Rare",
-                    'BaseType == "Solar Amulet" "Amber Amulet" "Bloodstone Amulet" "Stellar Amulet" "Prismatic Ring" "Amethyst Ring" "Breach Ring"',
+                    f'BaseType == {qlist(WITCH_TOP_STAVES + ["Tasalian Focus", "Sacred Focus"])}',
+                ],
+                style_witch("rare"),
+            ),
+            block(
+                "女巫 P5｜iLvl 81+ 頂階稀有項鍊/戒指/雙格腰帶 (含轉深淵妖巫必備補力量琥珀/血石項鍊!)",
+                [
+                    "ItemLevel >= 81",
+                    "Rarity Rare",
+                    'BaseType == "Solar Amulet" "Lunar Amulet" "Amber Amulet" "Bloodstone Amulet" "Stellar Amulet" "Azure Amulet" "Prismatic Ring" "Amethyst Ring" "Breach Ring" "Pearl Ring" "Utility Belt" "Heavy Belt"',
                 ],
                 style_witch("rare"),
             ),
@@ -774,18 +838,18 @@ def build_witch_phase(phase_id):
         ]
         sections["endgame_bases"] = [
             block(
-                "女巫 P5｜iLvl 81+ 未腐化頂級白藍武器/法器/補力量項鍊底 (ED畢業 & 深淵妖巫轉職預留!)",
+                "女巫 P5｜iLvl 81+ 未腐化頂級白藍武器/法器/補力量與護盾項鍊底 (ED畢業 & 深淵妖巫轉職預留!)",
                 [
                     "Mirrored False",
                     "Corrupted False",
                     "ItemLevel >= 81",
                     "Rarity Normal Magic",
-                    f'BaseType == {qlist(["Withered Wand", "Dueling Wand", "Galvanic Wand", "Rending Staff", "Chiming Staff", "Reaping Staff", "Paralysing Staff", "Tasalian Focus", "Solar Amulet", "Amber Amulet"])}',
+                    f'BaseType == {qlist(["Withered Wand", "Dueling Wand", "Galvanic Wand", "Rending Staff", "Chiming Staff", "Reaping Staff", "Paralysing Staff", "Tasalian Focus", "Solar Amulet", "Lunar Amulet", "Amber Amulet"])}',
                 ],
                 style_witch("base_key"),
             ),
             block(
-                "女巫 P5｜iLvl 82+ 未腐化 T1 純能量護盾頂級白藍做裝底 (Vile Robe / Ancestral Tiara / Adherent Cuffs 等)",
+                "女巫 P5｜iLvl 82+ 未腐化 T1 純能量護盾頂級白藍做裝底 (Vile Robe / Ancestral Tiara / Adherent Cuffs / Sekhema Sandals)",
                 [
                     "Mirrored False",
                     "Corrupted False",
@@ -865,7 +929,7 @@ def build_huntress_phase(phase_id):
         ]
         sections["lvl_bases"] = [
             block(
-                "女獵人 P1｜提前收倉第3章轉型寶物：精魂日耀項鍊 & 神殿/魔道/雜響權杖",
+                "女獵人 P1｜提前收倉第3章轉型寶物：精魂日耀項鍊 & 徵兆(絕滅恨惡)/雜響(骷髏獻祭)/魔道/神殿權杖",
                 ["Rarity Normal Magic", f'BaseType == "Solar Amulet" {qlist(HUNTRESS_TOP_SCEPTRES)}', "AreaLevel <= 64"],
                 style_huntress("base_key"),
             ),
@@ -928,7 +992,7 @@ def build_huntress_phase(phase_id):
         ]
         sections["lvl_bases"] = [
             block(
-                "女獵人 P2｜★必撿精魂引擎底材：神殿權杖/魔道權杖/雜響權杖/日耀項鍊",
+                "女獵人 P2｜★必撿進攻精魂權杖底材：徵兆權杖(絕滅恨惡增暴!)/雜響權杖(骷髏獻祭!)/魔道/神殿權杖/日耀項鍊",
                 ["Rarity Normal Magic", f'BaseType == "Solar Amulet" {qlist(HUNTRESS_TOP_SCEPTRES)}', "AreaLevel <= 64"],
                 style_huntress("base_key"),
             ),
@@ -1283,8 +1347,8 @@ FILTER_SPECS = [
     ("女巫_P1_Lv01-30_初期開荒.filter", "女巫｜第一期 Lv 1–30（第 1–2 章開荒：凋零法杖＋法器＋跑速鞋＋冰電抗）", "witch", "P1"),
     ("女巫_P2_Lv31-45_永生轉純護盾.filter", "女巫｜第二期 Lv 31–45（第 3 章點出永生：防具全面轉純能量護盾 ES＋日耀項鍊）", "witch", "P2"),
     ("女巫_P3_Lv46-64_進異界前體檢.filter", "女巫｜第三期 Lv 46–64（第 4–6 章進異界體檢：135% 三抗＋高階純 ES＋撕裂長杖）", "witch", "P3"),
-    ("女巫_P4_Lv65-84_異界買裝成型.filter", "女巫｜第四期 Lv 65–84（異界 T1–T13：T1/T2 純 ES＋高階法杖法器＋藍玉珠寶）", "witch", "P4"),
-    ("女巫_P5_Lv85+_終局與轉深淵妖巫.filter", "女巫｜第五期 Lv 85+（異界 T14+ 畢業 ＆ 深淵妖巫物理植物流預留倉）", "witch", "P5"),
+    ("女巫_P4_Lv65-84_異界買裝成型.filter", "女巫｜第四期 Lv 65–84（Lv 76+ 異界刷圖降噪：純 ES/法杖/法器/長杖＋全通貨保留・藏知識卷軸與外職雜訊）", "witch", "P4"),
+    ("女巫_P5_Lv85+_終局與轉深淵妖巫.filter", "女巫｜第五期 Lv 85+（異界 T14+ 極致降噪：只留 iLvl 81+/82+ 頂底＆深淵妖巫預留倉＋全通貨保留）", "witch", "P5"),
     ("女獵人_P1_Lv01-21_閃電長矛開荒.filter", "女獵人｜第一期 Lv 1–21（第 1–2 章前段：高點傷長矛＋輕盾過渡＋點傷手戒＋跑速鞋）", "huntress", "P1"),
     ("女獵人_P2_Lv22-45_馴獸與換權杖.filter", "女獵人｜第二期 Lv 22–45（第 3 章抓神威銀拳：刪輕盾換精魂權杖＋轉閃避護盾＋召喚頭）", "huntress", "P2"),
     ("女獵人_P3_Lv46-64_進異界前體檢.filter", "女獵人｜第三期 Lv 46–64（第 4–6 章進異界體檢：135% 三抗＋雙權杖＋高階閃避護盾）", "huntress", "P3"),
@@ -1293,27 +1357,45 @@ FILTER_SPECS = [
 ]
 
 
+def comment_out_tagged_blocks(text, header_substrings):
+    """Comment out specific NeverSink 2-SEMI-STRICT catch-all Show blocks so rejected gear hits Hide Layer 1/2."""
+    for sub in header_substrings:
+        pat = re.compile(rf"(^Show[^\n]*{re.escape(sub)}[^\n]*\n(?:[^\n]+\n)+?)(?=\n)", re.MULTILINE)
+        assert pat.search(text), f"Expected NeverSink block tag not found: {sub}"
+        text = pat.sub(lambda m: "\n".join("#" + l for l in m.group(1).splitlines()) + "\n", text, count=1)
+    return text
+
+
 def clean_foreign_leveling_clutter(base_text):
     """
-    1. Relocate top-of-file Rarity Normal crafting blocks (Lines 142-240) to [1102] AFTER [[0300]] Exceptional Items
-       & [CUSTOM] endgame_bases, preventing them from swallowing 2/3-socket Exceptional drops and build crafting bases!
-    2. Delete 39 leftover Ranger/Shadow Bow/Crossbow/Dagger red-border leveling rules (First Principles Delete First).
+    1. Delete leftover foreign FilterBlade red-border crafting blocks (Lines 142-240 & [1101] Entry #25) —
+       native [[0300]] Exceptional, [[0700]] Economy, and [CUSTOM] endgame_bases already cover all real keepers!
+    2. Delete 39 leftover Ranger/Shadow Bow/Crossbow/Dagger red-border leveling rules + false-alarm overleveled Waystone decorators.
+    3. Keep 100% of pure currencies & shards (including Transmutation Shard) visible, hiding ONLY Scroll of Wisdom in endgame.
     """
     top_craft_start = "# FilterBlade: Conditional Entry\nShow\nSetBackgroundColor 194 68 68 255"
     top_waystone_start = "# FilterBlade: Conditional Entry\nShow\nSetBackgroundColor 226 226 226 255"
-    assert top_craft_start in base_text and top_waystone_start in base_text, "Top FilterBlade crafting markers not found"
+    gold_section_start = "#===============================================================================================================\n# [[0100]] Gold"
+    assert top_craft_start in base_text and top_waystone_start in base_text and gold_section_start in base_text
     tc_s = base_text.index(top_craft_start)
-    tc_e = base_text.index(top_waystone_start)
-    relocated_top_crafts = base_text[tc_s:tc_e].strip()
-    base_text = base_text[:tc_s] + base_text[tc_e:]
+    tw_s = base_text.index(top_waystone_start)
+    g_s = base_text.index(gold_section_start)
+    relocated_waystones = base_text[tw_s:g_s].strip()
+    base_text = base_text[:tc_s] + base_text[g_s:]
 
-    # Re-insert relocated_top_crafts right before [1103] so [[0300]] Exceptional, [[0700]] Economy, and [1102] [CUSTOM] run first!
-    m1103 = "#   [1103] Normal, Magic Crafting: Level 82+"
-    # Second occurrence is the actual section body (first is Table of Contents)
-    pos_toc = base_text.index(m1103)
-    pos_body = base_text.index(m1103, pos_toc + 1)
-    line_start = base_text.rfind("#---", 0, pos_body)
-    base_text = base_text[:line_start] + relocated_top_crafts + "\n\n" + base_text[line_start:]
+    ws_anchor = '# !! Waypoint c9.waystone.generic.t16 : "Waystones - t15-t16" : "Maps"'
+    assert base_text.count(ws_anchor) == 1
+    base_text = base_text.replace(ws_anchor, ws_anchor + "\n\n" + relocated_waystones, 1)
+
+    foreign_1101 = (
+        "# FilterBlade: Conditional Entry\nShow\nSetBorderColor 200 0 0\nSetBackgroundColor 60 0 0\n"
+        "SetFontSize 40\nItemLevel >= 65\nRarity Rare Normal Magic\n"
+        'BaseType == "Gemini Bow" "Crescent Dagger" "Ritual Dagger" "Storm Dagger" "Ancestral Sword" '
+        '"Balanced Longsword" "Tyrant Blade" "Mechanised Trap" "Voltaic Trap" "Obliterator Bow" '
+        '"Warmonger Bow" "Desolate Crossbow" "Siege Crossbow" "Imperial Sword" "Messer" "Tawhoan Tower Shield"\n\n'
+    )
+    assert foreign_1101 in base_text, "Expected [1101] foreign red-box block not found"
+    base_text = base_text.replace(foreign_1101, "", 1)
 
     start_marker = 'SetTextColor 244 167 185 255\n\n# FilterBlade: Conditional Entry\nShow\nRarity Normal Magic\nSetBorderColor 200 0 0\nSetFontSize 38\nBaseType "Heavy Bow"'
     end_marker = "#===============================================================================================================\n# [[3300]] Leveling - Salvagable"
@@ -1322,21 +1404,249 @@ def clean_foreign_leveling_clutter(base_text):
     e_idx = base_text.index(end_marker)
     cleaned = base_text[:s_idx] + "\n\n" + base_text[e_idx:]
 
-    # Also comment out the 3 leftover AreaLevel <= 10 Bows / Crossbows / Talismans white/blue rules in [3703]
+    # Comment out the 3 leftover AreaLevel <= 10 Bows / Crossbows / Talismans white/blue rules in [3703]
     for weapon_cls in ["bows", "crossbows", "talismans"]:
-        pat = re.compile(
-            rf"(Show # %D3 \$type->leveling->normalmagic->weapons \$tier->{weapon_cls} !gear_unstyled\n(?:[^\n]+\n)+?)(?=\n)",
-            re.MULTILINE,
-        )
-        assert pat.search(cleaned), f"Expected [3703] {weapon_cls} block not found"
-        cleaned = pat.sub(lambda m: "\n".join("#" + l for l in m.group(1).splitlines()) + "\n", cleaned, count=1)
+        cleaned = comment_out_tagged_blocks(cleaned, [f"$type->leveling->normalmagic->weapons $tier->{weapon_cls}"])
 
-    # Keep low-tier currencies (Alchemy Shard / Regal Shard / Orb of Transmutation / Orb of Augmentation) visible
-    low_curr_hide = "Hide # %H1 $type->currency $tier->supplieslow !currency_supply4"
-    low_curr_show = "Show # %H1 $type->currency $tier->supplieslow !currency_supply4"
-    assert cleaned.count(low_curr_hide) == 1, "Expected low-tier currency Hide rule not found"
-    cleaned = cleaned.replace(low_curr_hide, low_curr_show, 1)
+    # Remove false-alarm Red Square + AlertSound 5 Continue decorators on overleveled low-tier Waystones
+    cleaned = comment_out_tagged_blocks(
+        cleaned,
+        [f"$type->waystones $tier->decomap{i}overleveled" for i in (1, 2, 3, 4)],
+    )
+
+    # Restore Transmutation Shard (蛻變石碎片) so 100% of pure currencies/shards stay shown; keep Scroll of Wisdom (知識卷軸) hidden
+    old_scroll_hide = 'BaseType == "Transmutation Shard" "Scroll of Wisdom"'
+    assert cleaned.count(old_scroll_hide) == 1, "Expected Scroll/Transmutation Shard Hide line not found"
+    cleaned = cleaned.replace(old_scroll_hide, 'BaseType == "Scroll of Wisdom"', 1)
+
+    old_supplies = (
+        "Hide # %H1 $type->currency $tier->supplieslow !currency_supply4\n"
+        'Class == "Incubators" "Stackable Currency"\n'
+        'BaseType == "Alchemy Shard" "Regal Shard" "Orb of Transmutation" "Orb of Augmentation"'
+    )
+    new_supplies = (
+        "Show # %H1 $type->currency $tier->supplieslow !currency_supply4\n"
+        'Class == "Incubators" "Stackable Currency"\n'
+        'BaseType == "Alchemy Shard" "Regal Shard" "Transmutation Shard" "Orb of Transmutation" "Orb of Augmentation"'
+    )
+    assert cleaned.count(old_supplies) == 1, "Expected low-tier currency supplieslow block not found"
+    cleaned = cleaned.replace(old_supplies, new_supplies, 1)
     return cleaned
+
+
+def apply_witch_endgame_strictness(txt, phase_id):
+    """
+    Tighten NeverSink 2-SEMI-STRICT into build-aware Endgame Strict (P4, Lv 76+ mapping) / Ultra-Strict (P5, Lv 85+ T14+):
+    - 100% pure currencies & shards shown; Scroll of Wisdom (知識卷軸) always hidden.
+    - All high-value layers ([[0200]] Exotic, [[0300]] 2-3 socket / 21%+ qual / Chancing, [[0400]] Recombinator,
+      [[0700]] Economy iLvl 79-82 Normal bases, [[0800]] Tier 4-5 Unidentified Rares, all Uniques) remain 100% untouched.
+    - Non-Witch / non-Huntress-keeper ordinary Rares, sub-81/82 white/blue bases, 1-socket & <10% (<21% in P5) salvage trash,
+      0% ordinary charms, off-color magic jewels, low-tier basic runes, tiny gold labels, outdated Waystones/Uncut Gems/low-iLvl Trial Keys are hidden.
+    """
+    is_p5 = phase_id == "P5"
+
+    # 1. Suppress NeverSink 2-SEMI-STRICT generic catch-all Show blocks so non-keeper gear hits [[1200]] / [[1700]] Hide Layers
+    suppress_tags = [
+        # [[0800]] Off-class Tier 2-3 Unidentified Rares (Witch & Huntress Tier 2-3 Rares are already caught by [CUSTOM] above; Tier 4-5 stay shown!)
+        "$type->ut->rare $tier->gear3a", "$type->ut->rare $tier->gear2a",
+        "$type->ut->rare $tier->gear3b", "$type->ut->rare $tier->gear2b",
+        "$type->ut->rare $tier->gear3c", "$type->ut->rare $tier->gear2c",
+        "$type->ut->rare $tier->j3c", "$type->ut->rare $tier->j2c",
+        "$type->ut->rare $tier->j2a", "$type->ut->rare $tier->j2b",
+        # [[0800]] Low-tier Tier 2-3 Unidentified Magic items
+        "$type->ut->magic $tier->gear3a", "$type->ut->magic $tier->gear2a",
+        "$type->ut->magic $tier->gear3b", "$type->ut->magic $tier->gear2b",
+        "$type->ut->magic $tier->gear3c", "$type->ut->magic $tier->gear2c",
+        "$type->ut->magic $tier->j3a", "$type->ut->magic $tier->j2a",
+        "$type->ut->magic $tier->j3b", "$type->ut->magic $tier->j2b",
+        "$type->ut->magic $tier->j3c", "$type->ut->magic $tier->j2c",
+        # [[1000]] 0% quality ordinary white/blue Charms
+        "$type->endgame->charms $tier->anycharm",
+        "$type->endgame->charms $tier->earlymappingcharms",
+        # [[1102]]-[[1106]] Generic white/blue bases & all white/blue rings/amulets/belts
+        "$type->endgame->normalcraft->extra $tier->wands",
+        "$type->endgame->normalcraft->any $tier->t1ideallevel",
+        "$type->endgame->normalcraft->any $tier->t2ideallevel",
+        "$type->endgame->normalcraft->any $tier->t3ideallevel",
+        "$type->endgame->normalcraft->any $tier->t1",
+        "$type->endgame->jewellery $tier->jt1ideallevel",
+        "$type->endgame->jewellery $tier->jt2ideallevel",
+        "$type->endgame->jewellery $tier->jt3ideallevel",
+        "$type->endgame->jewellery $tier->jt4ideallevel",
+        "$type->endgame->jewellery $tier->jt1",
+        "$type->endgame->jewellery $tier->jt2",
+        "$type->endgame->jewellery $tier->jt3",
+        "$type->endgame->jewellery $tier->jt4",
+        # [[1108]] & [[1600]] Single-quality (1-9%) & 1-socket salvage clutter
+        "$type->endgame->salvagable $tier->qualitymartialany",
+        "$type->endgame->salvagable $tier->qualitycasterany",
+        "$type->endgame->salvagable $tier->qualityarmorany",
+        "$type->endgame->salvagable $tier->qualityflask",
+        "$type->endgame->salvagable $tier->socketssmall1",
+        "$type->endgame->salvagable $tier->socketssmall2",
+        "$type->rare->salvagable $tier->qualitymartialany",
+        "$type->rare->salvagable $tier->qualitycasterany",
+        "$type->rare->salvagable $tier->qualityarmorany",
+        "$type->rare->salvagable $tier->socketssmall1",
+        "$type->rare->salvagable $tier->socketssmall2",
+        # [[1400]] & [[1500]] Generic off-class / trash-base Rares
+        "$type->rr->jewelleryeg $tier->t1", "$type->rr->jewelleryeg $tier->t2",
+        "$type->rr->jewelleryeg $tier->t3", "$type->rr->jewelleryeg $tier->t4",
+        "$type->rr->jewellery $tier->t1", "$type->rr->jewellery $tier->t2",
+        "$type->rr->jewellery $tier->t3", "$type->rr->jewellery $tier->t4",
+        "$type->rr $tier->t1_top", "$type->rr $tier->t1_other",
+        "$type->rr $tier->t2_top", "$type->rr $tier->t2_a1", "$type->rr $tier->t2_other",
+        "$type->rr $tier->t3_a1", "$type->rr $tier->t3_a2", "$type->rr $tier->t3_other",
+        "$type->rr $tier->t4_a2", "$type->rr $tier->t4_other",
+        "$type->rr $tier->t5_a2", "$type->rr $tier->t5_other",
+        # [[2200]] Outdated low-level Uncut Skill / Spirit Gem map catch-alls (Uncut Support Gem stays shown!)
+        "$type->gems->uncut $tier->otherspiriteg",
+        "$type->gems->uncut $tier->otherskilleg",
+    ]
+    if is_p5:
+        suppress_tags.extend([
+            "$type->ut->rare $tier->j3a", "$type->ut->rare $tier->j3b",
+            "$type->ut->magic $tier->gear4b", "$type->ut->magic $tier->gear4c",
+            "$type->ut->magic $tier->j4c",
+            "$type->ut->magic $tier->anyremaining4gear", "$type->ut->magic $tier->anyremaining4j",
+            "$type->endgame->flasks $tier->toplevelflasks",
+            "$type->endgame->charms $tier->highothercharms",
+            "$type->endgame->salvagable $tier->quality2martialany",
+            "$type->endgame->salvagable $tier->quality2casterany",
+            "$type->endgame->salvagable $tier->quality2armorany",
+            "$type->endgame->salvagable $tier->quality2flask",
+            "$type->rare->salvagable $tier->quality2martialany",
+            "$type->rare->salvagable $tier->quality2casterany",
+            "$type->rare->salvagable $tier->quality2armorany",
+        ])
+        # Also remove generic non-exceptional 2-socket white/blue salvage rule in P5 (Exceptional [[0300]] stays at top)
+        generic_2sock = (
+            "# FilterBlade: Conditional Entry\nShow\nSetBackgroundColor 19 19 19 229\n"
+            "SetBorderColor 244 167 185 255\nSetFontSize 42\nAreaLevel >= 65\nRarity Normal Magic\nSockets >= 2\n"
+            'Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" '
+            '"Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" '
+            '"Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" '
+            '"Two Hand Swords" "Wands"\nSetTextColor 244 167 185 255\n'
+        )
+        assert generic_2sock in txt, "Expected [1107] generic 2-socket salvage block not found"
+        txt = txt.replace(generic_2sock, "", 1)
+
+    txt = comment_out_tagged_blocks(txt, suppress_tags)
+
+    # Tighten qualitycharms threshold from Quality > 0 to >= 10 (P4) / >= 15 (P5)
+    old_qcharm = "Show # %D3 $type->endgame->charms $tier->qualitycharms !typebased_flaskcharms\n\tMirrored False\n\tCorrupted False\n\tQuality > 0"
+    new_qcharm = old_qcharm.replace("Quality > 0", "Quality >= 15" if is_p5 else "Quality >= 10")
+    assert txt.count(old_qcharm) == 1, "Expected qualitycharms block not found"
+    txt = txt.replace(old_qcharm, new_qcharm, 1)
+
+    # Turn Uncut Gem exhide fallback into Hide so low-level Uncut Skill/Spirit gems below the AreaLevel ladder hide cleanly
+    old_gem_exhide = "Show # $type->gems->uncut $tier->exhide !utility_minimize"
+    assert txt.count(old_gem_exhide) == 1, "Expected uncut gem exhide rule not found"
+    txt = txt.replace(old_gem_exhide, "Hide # $type->gems->uncut $tier->exhide !utility_minimize", 1)
+
+    # 2. Inject explicit [CUSTOM] Hide blocks for Scroll of Wisdom, tiny Gold labels, low-tier basic Runes,
+    #    off-color Magic Jewels, outdated Uncut Gems (P5), outdated Waystones, and non-4th-Ascendancy low-iLvl Trial Keys
+    txt = inject_before_line(
+        txt,
+        "Show # %H3 $type->gold $tier->any !gold_pilesmall",
+        [
+            hide_block(
+                "終局金幣降噪：隱藏 <250 零碎金幣字樣 (角色走過仍會自動吸取!)" if is_p5
+                else "Lv76+ 刷圖金幣降噪：T8+ (AreaLevel>=72) 隱藏 <100 零碎金幣字樣 (角色走過仍會自動吸取!)",
+                ["AreaLevel >= 65", "StackSize < 250", 'BaseType == "Gold"'] if is_p5
+                else ["AreaLevel >= 72", "StackSize < 100", 'BaseType == "Gold"'],
+            ),
+        ],
+    )
+
+    txt = inject_before_line(
+        txt,
+        "Show # %H3 $type->sockets->general $tier->supplylow !currency_supply2",
+        [
+            hide_block(
+                "隱藏過時低階/普通基礎符文 (高階 Greater / 完美 Perfect / 鐵符文 / 靈魂核心 / 魔偶 100% 保留!)",
+                [
+                    "AreaLevel >= 65" if is_p5 else "AreaLevel >= 72",
+                    'Class == "Augment"',
+                    f"BaseType == {qlist(LOW_BASIC_RUNES)}",
+                ],
+            ),
+        ],
+    )
+
+    txt = inject_before_line(
+        txt,
+        "Show # %H5 $type->jewels->generic $tier->anymagic !gear_jewelmagic",
+        [
+            hide_block(
+                "隱藏非藍玉普通/魔法珠寶 (女巫藍玉與全色系稀有/時迭/腐化珠寶皆已於上方保留!)",
+                ["AreaLevel >= 65", "Rarity Normal Magic", 'Class == "Jewels"'],
+            ),
+        ],
+    )
+
+    if is_p5:
+        txt = inject_before_line(
+            txt,
+            "Show # %H6 $type->gems->uncut $tier->spiritgemprogression18 !typebased_gems2",
+            [
+                hide_block(
+                    "女巫 P5｜隱藏 <=18 等過時未切割技能石與 <=17 等精魂石 (僅留 Lv19-20 與輔助寶石!)",
+                    ["AreaLevel >= 65", "GemLevel <= 18", 'BaseType "Uncut Skill Gem"'],
+                ),
+                hide_block(
+                    "女巫 P5｜隱藏 <=17 等過時未切割精魂石",
+                    ["AreaLevel >= 65", "GemLevel <= 17", 'BaseType "Uncut Spirit Gem"'],
+                ),
+            ],
+        )
+
+    waystone_hides = (
+        [
+            hide_block("女巫 P5｜T15+ (AreaLevel>=79) 隱藏 T1-T12 過時換界石 (附魔/7詞腐化特殊圖已於上方保留)", ["AreaLevel >= 79", "WaystoneTier <= 12", 'Class == "Waystones"']),
+            hide_block("女巫 P5｜隱藏 T1-T10 低階換界石", ["AreaLevel >= 65", "WaystoneTier <= 10", 'Class == "Waystones"']),
+        ]
+        if is_p5
+        else [
+            hide_block("女巫 P4｜T14+ (AreaLevel>=78) 隱藏 T1-T10 過時換界石", ["AreaLevel >= 78", "WaystoneTier <= 10", 'Class == "Waystones"']),
+            hide_block("女巫 P4｜T12+ (AreaLevel>=76) 隱藏 T1-T8 過時換界石", ["AreaLevel >= 76", "WaystoneTier <= 8", 'Class == "Waystones"']),
+            hide_block("女巫 P4｜T10+ (AreaLevel>=74, ~Lv76) 隱藏 T1-T6 過時換界石", ["AreaLevel >= 74", "WaystoneTier <= 6", 'Class == "Waystones"']),
+            hide_block("女巫 P4｜T8+ (AreaLevel>=72) 隱藏 T1-T4 過時換界石", ["AreaLevel >= 72", "WaystoneTier <= 4", 'Class == "Waystones"']),
+        ]
+    )
+    txt = inject_after_line(
+        txt,
+        '# !! Waypoint c9.waystone.generic.t16 : "Waystones - t15-t16" : "Maps"',
+        waystone_hides,
+    )
+
+    txt = inject_before_line(
+        txt,
+        "Show # %D3 $type->currency->leveling $tier->wisdomstart",
+        [
+            hide_block(
+                "全程隱藏知識卷軸 (城鎮黑衣幽魂免費一鍵全鑑定；其餘單純通貨與碎片 100% 保留顯示!)",
+                ['Class == "Stackable Currency"', 'BaseType == "Scroll of Wisdom"'],
+            ),
+        ],
+    )
+
+    txt = inject_after_line(
+        txt,
+        '# !! Waypoint c10.ascendancy.all : "Trial Keys" : "Fragments"',
+        [
+            hide_block(
+                "隱藏無第 4 昇華點數的低等巨靈之幣與最後通牒雕刻 (iLvl < 75)",
+                [
+                    "AreaLevel >= 65" if is_p5 else "AreaLevel >= 73",
+                    "Rarity Normal",
+                    "ItemLevel < 75",
+                    'BaseType == "Djinn Barya" "Inscribed Ultimatum"',
+                ],
+            ),
+        ],
+    )
+    return txt
 
 
 def inject_after_line(text, marker_line, blocks):
@@ -1427,6 +1737,8 @@ def render_filter(cleaned_base, filename, description, role, phase_id):
         '# !! Waypoint c21.leveling.normalmagic : "Leveling - Remarkable Normal and Magic Gear" : "Leveling"',
         sections["lvl_bases"],
     )
+    if role == "witch" and phase_id in ("P4", "P5"):
+        txt = apply_witch_endgame_strictness(txt, phase_id)
     return txt
 
 
@@ -1579,8 +1891,19 @@ def run_self_check(generated_map, valid_classes, valid_basetypes):
         ("Breach Ring", {"Class": "Rings", "BaseType": "Breach Ring", "Rarity": "Normal", "AreaLevel": 80, "ItemLevel": 82}),
         ("Regal Shard", {"Class": "Stackable Currency", "BaseType": "Regal Shard", "AreaLevel": 55, "ItemLevel": 55, "StackSize": 1}),
         ("Alchemy Shard", {"Class": "Stackable Currency", "BaseType": "Alchemy Shard", "AreaLevel": 55, "ItemLevel": 55, "StackSize": 1}),
-        ("Orb of Transmutation", {"Class": "Stackable Currency", "BaseType": "Orb of Transmutation", "AreaLevel": 55, "ItemLevel": 55, "StackSize": 1}),
-        ("Orb of Augmentation", {"Class": "Stackable Currency", "BaseType": "Orb of Augmentation", "AreaLevel": 55, "ItemLevel": 55, "StackSize": 1}),
+        ("Transmutation Shard", {"Class": "Stackable Currency", "BaseType": "Transmutation Shard", "AreaLevel": 78, "ItemLevel": 78, "StackSize": 1}),
+        ("Artificer's Shard", {"Class": "Stackable Currency", "BaseType": "Artificer's Shard", "AreaLevel": 78, "ItemLevel": 78, "StackSize": 1}),
+        ("Chance Shard", {"Class": "Stackable Currency", "BaseType": "Chance Shard", "AreaLevel": 78, "ItemLevel": 78, "StackSize": 1}),
+        ("Orb of Transmutation", {"Class": "Stackable Currency", "BaseType": "Orb of Transmutation", "AreaLevel": 78, "ItemLevel": 78, "StackSize": 1}),
+        ("Orb of Augmentation", {"Class": "Stackable Currency", "BaseType": "Orb of Augmentation", "AreaLevel": 78, "ItemLevel": 78, "StackSize": 1}),
+        ("Armourer's Scrap", {"Class": "Stackable Currency", "BaseType": "Armourer's Scrap", "AreaLevel": 78, "ItemLevel": 78, "StackSize": 1}),
+        ("Blacksmith's Whetstone", {"Class": "Stackable Currency", "BaseType": "Blacksmith's Whetstone", "AreaLevel": 78, "ItemLevel": 78, "StackSize": 1}),
+        ("Lesser Essence of Flames", {"Class": "Stackable Currency", "BaseType": "Lesser Essence of Flames", "AreaLevel": 78, "ItemLevel": 78, "StackSize": 1}),
+        ("Diluted Liquid Ire", {"Class": "Stackable Currency", "BaseType": "Diluted Liquid Ire", "AreaLevel": 78, "ItemLevel": 78, "StackSize": 1}),
+        ("Chayula's Catalyst", {"Class": "Stackable Currency", "BaseType": "Chayula's Catalyst", "AreaLevel": 78, "ItemLevel": 78, "StackSize": 1}),
+        ("Breach Splinter x1", {"Class": "Stackable Currency", "BaseType": "Breach Splinter", "AreaLevel": 78, "ItemLevel": 78, "StackSize": 1}),
+        ("Omen of Refreshment", {"Class": "Omen", "BaseType": "Omen of Refreshment", "AreaLevel": 78, "ItemLevel": 78}),
+        ("Banded Wombgift", {"Class": "Wombgifts", "BaseType": "Banded Wombgift", "AreaLevel": 78, "ItemLevel": 78}),
     ]
 
     for fname, blks in parsed.items():
@@ -1708,7 +2031,82 @@ def run_self_check(generated_map, valid_classes, valid_basetypes):
     )
     assert "跨角收倉" in cmt_hx_r and "Purple" in st_hx_r.get("MinimapIcon", ""), f"Huntress cross-char Rending Staff failed: {cmt_hx_r}"
 
-    print(f"SELF-CHECK PASSED: {len(parsed)} filters parsed, 0 syntax/BaseType errors, {len(high_value_drops)}x{len(parsed)} high-value non-hiding invariants verified!")
+    # 3. Witch Lv 76+ (P4) & Lv 85+ (P5) Endgame Decluttering + Full Pure-Currency Invariants
+    for wf in ("女巫_P4_Lv65-84_異界買裝成型.filter", "女巫_P5_Lv85+_終局與轉深淵妖巫.filter"):
+        wblks = parsed[wf]
+        # Exhaustive check: EVERY Stackable Currency / Omen / Wombgifts BaseType in the filter must be Shown EXCEPT Scroll of Wisdom!
+        for cls_name in ("Stackable Currency", "Omen", "Wombgifts"):
+            seen_bts = {
+                bt
+                for b in wblks
+                if any(cls_name in rest for kw, rest, _, _ in b["lines"] if kw == "Class")
+                for kw, rest, _, _ in b["lines"]
+                if kw == "BaseType" and rest.startswith("==")
+                for bt in re.findall(r'"([^"]+)"', rest)
+            }
+            for bt in seen_bts:
+                act_c, cmt_c, _ = simulate_drop(wblks, {"Class": cls_name, "BaseType": bt, "AreaLevel": 78, "ItemLevel": 78, "StackSize": 1})
+                if bt == "Scroll of Wisdom":
+                    assert act_c == "Hide", f"[{wf}] Scroll of Wisdom must be Hidden, got {act_c} ({cmt_c})"
+                else:
+                    assert act_c == "Show", f"[{wf}] Pure currency '{bt}' ({cls_name}) must be Shown, got Hide ({cmt_c})!"
+
+        # Clutter that MUST be Hidden in both Witch P4 (at Lv 76 / AreaLevel 76-78) and P5
+        must_hide_clutter = [
+            ("Scroll of Wisdom even in low zone", {"Class": "Stackable Currency", "BaseType": "Scroll of Wisdom", "AreaLevel": 20, "ItemLevel": 20}),
+            ("Small Gold x10 label", {"BaseType": "Gold", "AreaLevel": 76, "ItemLevel": 76, "StackSize": 10}),
+            ("Lesser Iron Rune", {"Class": "Augment", "BaseType": "Lesser Iron Rune", "AreaLevel": 76, "ItemLevel": 76}),
+            ("Basic Body Rune", {"Class": "Augment", "BaseType": "Body Rune", "AreaLevel": 76, "ItemLevel": 76}),
+            ("iLvl 76 Normal Gemini Bow", {"Class": "Bows", "BaseType": "Gemini Bow", "Rarity": "Normal", "AreaLevel": 76, "ItemLevel": 76}),
+            ("iLvl 76 Magic Gemini Bow", {"Class": "Bows", "BaseType": "Gemini Bow", "Rarity": "Magic", "AreaLevel": 76, "ItemLevel": 76}),
+            ("iLvl 76 Normal Massive Greathammer", {"Class": "Two Hand Maces", "BaseType": "Massive Greathammer", "Rarity": "Normal", "AreaLevel": 76, "ItemLevel": 76}),
+            ("iLvl 76 Normal Vile Robe (sub-82)", {"Class": "Body Armours", "BaseType": "Vile Robe", "Rarity": "Normal", "BaseEnergyShield": 200, "AreaLevel": 76, "ItemLevel": 76}),
+            ("iLvl 76 Magic Linen Belt", {"Class": "Belts", "BaseType": "Linen Belt", "Rarity": "Magic", "AreaLevel": 76, "ItemLevel": 76}),
+            ("iLvl 76 Normal Iron Ring", {"Class": "Rings", "BaseType": "Iron Ring", "Rarity": "Normal", "AreaLevel": 76, "ItemLevel": 76}),
+            ("iLvl 76 Unid Tier 2 Magic Maul", {"Class": "Two Hand Maces", "BaseType": "Ruination Maul", "Rarity": "Magic", "UnidentifiedItemTier": 2, "AreaLevel": 76, "ItemLevel": 76}),
+            ("iLvl 76 Off-class Rare Warlord Cuirass", {"Class": "Body Armours", "BaseType": "Warlord Cuirass", "Rarity": "Rare", "BaseArmour": 500, "AreaLevel": 76, "ItemLevel": 76}),
+            ("iLvl 76 Off-class Unid Tier 3 Rare Bow", {"Class": "Bows", "BaseType": "Gemini Bow", "Rarity": "Rare", "UnidentifiedItemTier": 3, "AreaLevel": 76, "ItemLevel": 76}),
+            ("iLvl 76 Rare Linen Belt", {"Class": "Belts", "BaseType": "Linen Belt", "Rarity": "Rare", "AreaLevel": 76, "ItemLevel": 76}),
+            ("iLvl 76 T3 Pure ES Enlightened Robe", {"Class": "Body Armours", "BaseType": "Enlightened Robe", "Rarity": "Rare", "BaseEnergyShield": 150, "AreaLevel": 76, "ItemLevel": 76}),
+            ("2% Quality Normal Bow salvage", {"Class": "Bows", "BaseType": "Heavy Bow", "Rarity": "Normal", "Quality": 2, "AreaLevel": 76, "ItemLevel": 76}),
+            ("1-Socket Normal Helmet salvage", {"Class": "Helmets", "BaseType": "Closed Helm", "Rarity": "Normal", "Sockets": 1, "Width": 2, "Height": 2, "AreaLevel": 76, "ItemLevel": 76}),
+            ("1-Socket Rare Mace salvage", {"Class": "One Hand Maces", "BaseType": "Slim Mace", "Rarity": "Rare", "Sockets": 1, "Width": 2, "Height": 2, "AreaLevel": 76, "ItemLevel": 76}),
+            ("0% Quality Antidote Charm", {"Class": "Charms", "BaseType": "Antidote Charm", "Rarity": "Normal", "AreaLevel": 76, "ItemLevel": 76}),
+            ("Magic Emerald Jewel", {"Class": "Jewels", "BaseType": "Emerald", "Rarity": "Magic", "AreaLevel": 76, "ItemLevel": 76}),
+            ("Lv15 Uncut Skill Gem in Area 78", {"Class": "Skill Gems", "BaseType": "Uncut Skill Gem", "GemLevel": 15, "AreaLevel": 78, "ItemLevel": 78}),
+            ("Lv15 Uncut Spirit Gem in Area 78", {"Class": "Skill Gems", "BaseType": "Uncut Spirit Gem", "GemLevel": 15, "AreaLevel": 78, "ItemLevel": 78}),
+            ("T6 Waystone in Area 76 (T12)", {"Class": "Waystones", "BaseType": "Waystone (Tier 6)", "Rarity": "Normal", "WaystoneTier": 6, "AreaLevel": 76, "ItemLevel": 76}),
+            ("T8 Waystone in Area 78 (T14)", {"Class": "Waystones", "BaseType": "Waystone (Tier 8)", "Rarity": "Normal", "WaystoneTier": 8, "AreaLevel": 78, "ItemLevel": 78}),
+            ("iLvl 52 Djinn Barya in Area 76", {"BaseType": "Djinn Barya", "Rarity": "Normal", "AreaLevel": 76, "ItemLevel": 52}),
+            ("iLvl 68 Inscribed Ultimatum in Area 76", {"BaseType": "Inscribed Ultimatum", "Rarity": "Normal", "AreaLevel": 76, "ItemLevel": 68}),
+        ]
+        for lbl, drop in must_hide_clutter:
+            act_h, cmt_h, st_h = simulate_drop(wblks, drop)
+            assert act_h == "Hide", f"[{wf}] Clutter '{lbl}' should be Hidden, got Show ('{cmt_h}')!"
+            assert "PlayAlertSound" not in st_h and "MinimapIcon" not in st_h, f"[{wf}] Hidden '{lbl}' leaked sound/icon: {st_h}"
+
+        # Keepers that MUST remain Shown in both P4 and P5
+        must_show_keepers = [
+            ("Greater Desert Rune", {"Class": "Augment", "BaseType": "Greater Desert Rune", "AreaLevel": 78, "ItemLevel": 78}),
+            ("Perfect Iron Rune", {"Class": "Augment", "BaseType": "Perfect Iron Rune", "AreaLevel": 78, "ItemLevel": 78}),
+            ("Rare Emerald Jewel", {"Class": "Jewels", "BaseType": "Emerald", "Rarity": "Rare", "AreaLevel": 78, "ItemLevel": 78}),
+            ("Uncut Support Gem", {"Class": "Support Gems", "BaseType": "Uncut Support Gem", "GemLevel": 3, "AreaLevel": 78, "ItemLevel": 78}),
+            ("Lv19 Uncut Skill Gem", {"Class": "Skill Gems", "BaseType": "Uncut Skill Gem", "GemLevel": 19, "AreaLevel": 80, "ItemLevel": 80}),
+            ("Enchanted Low Waystone", {"Class": "Waystones", "BaseType": "Waystone (Tier 5)", "Rarity": "Rare", "WaystoneTier": 5, "AnyEnchantment": True, "AreaLevel": 78, "ItemLevel": 78}),
+            ("iLvl 76 4-Floor Djinn Barya", {"BaseType": "Djinn Barya", "Rarity": "Normal", "AreaLevel": 76, "ItemLevel": 76}),
+            ("iLvl 81 Rare Bone Wand (+4 Chaos candidate)", {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 81}),
+            ("iLvl 81 Rare Lunar Amulet", {"Class": "Amulets", "BaseType": "Lunar Amulet", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 81}),
+        ]
+        for lbl, drop in must_show_keepers:
+            act_k, cmt_k, _ = simulate_drop(wblks, drop)
+            assert act_k == "Show", f"[{wf}] Keeper '{lbl}' was mistakenly Hidden by '{cmt_k}'!"
+
+    # P4 vs P5 graduation check: iLvl 76 Rare Vile Robe & T11 Waystone (in Area 76) Show in P4, Hide in P5!
+    assert simulate_drop(parsed["女巫_P4_Lv65-84_異界買裝成型.filter"], {"Class": "Body Armours", "BaseType": "Vile Robe", "Rarity": "Rare", "BaseEnergyShield": 200, "AreaLevel": 76, "ItemLevel": 76})[0] == "Show"
+    assert simulate_drop(parsed["女巫_P5_Lv85+_終局與轉深淵妖巫.filter"], {"Class": "Body Armours", "BaseType": "Vile Robe", "Rarity": "Rare", "BaseEnergyShield": 200, "AreaLevel": 76, "ItemLevel": 76})[0] == "Hide"
+    assert simulate_drop(parsed["女巫_P5_Lv85+_終局與轉深淵妖巫.filter"], {"Class": "Waystones", "BaseType": "Waystone (Tier 10)", "Rarity": "Normal", "WaystoneTier": 10, "AreaLevel": 70, "ItemLevel": 70})[0] == "Hide"
+
+    print(f"SELF-CHECK PASSED: {len(parsed)} filters parsed, 0 syntax/BaseType errors, {len(high_value_drops)}x{len(parsed)} high-value + Witch P4/P5 strictness & full pure-currency invariants verified!")
 
 
 def main():
