@@ -1,6 +1,6 @@
 #===============================================================================================================
 # [CUSTOM BUILD FILTER] 女巫_P4_Lv65-84_異界買裝成型.filter
-# 適用階段：女巫｜第四期 Lv 65–84（Lv 76+ 異界刷圖降噪：純 ES/法杖/法器/長杖＋全通貨保留・藏知識卷軸與外職雜訊）
+# 適用階段：女巫｜第四期 Lv 65–84（全稀有純ES/法杖/法器/長杖＋全技能精魂輔助寶石＋全通貨保留・藏知識卷軸與外職雜訊）
 # 代表色系：女巫＝巫妖深淵靛紫 (Purple Hexagon/Star) ｜ 女獵人＝魂靈荒野翡翠 (Green Triangle/Star)
 # 安全保證：所有規則皆位於 NeverSink 通貨/傳奇/超品質插槽/機會石/T4-T5未鑑定神裝之下、Hide Layer 之上，零高價漏篩。
 #===============================================================================================================
@@ -986,12 +986,12 @@ Show # %D6 $type->endgame->normalcraft->economy $tier->group3t2 !itemproperty_be
 #===============================================================================================================
 # !! Waypoint c3.exotic.state.hightier : "Rare items with Mod Tier" : "ModTierRare"
 
-Show # [CUSTOM] 女巫 P4｜T2-T3 高階未鑑定核心法杖/法器/功能與植物長杖/飾品
+Show # [CUSTOM] 女巫 P4｜T2-T3 高階未鑑定全稀有法杖/法器/長杖 (皆可骰高法術等級與護盾!)
 	UnidentifiedItemTier >= 2
 	UnidentifiedItemTier <= 3
 	Rarity Rare
 	AreaLevel >= 65
-	Class == "Wands"
+	Class == "Wands" "Foci" "Staves"
 	SetFontSize 45
 	SetTextColor 245 225 255 255
 	SetBorderColor 195 115 255 255
@@ -1000,12 +1000,12 @@ Show # [CUSTOM] 女巫 P4｜T2-T3 高階未鑑定核心法杖/法器/功能與�
 	PlayEffect Purple
 	MinimapIcon 0 Purple Hexagon
 
-Show # [CUSTOM] 女巫 P4｜T2-T3 高階未鑑定核心法器/長杖/飾品
+Show # [CUSTOM] 女巫 P4｜T2-T3 高階未鑑定核心飾品
 	UnidentifiedItemTier >= 2
 	UnidentifiedItemTier <= 3
 	Rarity Rare
 	AreaLevel >= 65
-	BaseType == "Tasalian Focus" "Sacred Focus" "Leyline Focus" "Oracular Focus" "Druidic Focus" "Rending Staff" "Chiming Staff" "Reaping Staff" "Paralysing Staff" "Sanctified Staff" "Solar Amulet" "Lunar Amulet" "Stellar Amulet" "Amber Amulet" "Bloodstone Amulet" "Lapis Amulet" "Azure Amulet" "Ruby Ring" "Sapphire Ring" "Topaz Ring" "Prismatic Ring" "Amethyst Ring" "Breach Ring" "Pearl Ring" "Unset Ring" "Utility Belt" "Heavy Belt" "Double Belt" "Fine Belt"
+	BaseType == "Solar Amulet" "Lunar Amulet" "Stellar Amulet" "Amber Amulet" "Bloodstone Amulet" "Lapis Amulet" "Azure Amulet" "Ruby Ring" "Sapphire Ring" "Topaz Ring" "Prismatic Ring" "Amethyst Ring" "Breach Ring" "Pearl Ring" "Unset Ring" "Utility Belt" "Heavy Belt" "Double Belt" "Fine Belt"
 	SetFontSize 45
 	SetTextColor 245 225 255 255
 	SetBorderColor 195 115 255 255
@@ -1014,7 +1014,7 @@ Show # [CUSTOM] 女巫 P4｜T2-T3 高階未鑑定核心法器/長杖/飾品
 	PlayEffect Purple
 	MinimapIcon 0 Purple Hexagon
 
-Show # [CUSTOM] 女巫 P4｜T2-T3 高階未鑑定 T1/T2 純能量護盾防具
+Show # [CUSTOM] 女巫 P4｜T2-T3 高階未鑑定全純能量護盾防具 (不限 T1/T2，所有純 ES 基底皆保留!)
 	UnidentifiedItemTier >= 2
 	UnidentifiedItemTier <= 3
 	Rarity Rare
@@ -1023,7 +1023,6 @@ Show # [CUSTOM] 女巫 P4｜T2-T3 高階未鑑定 T1/T2 純能量護盾防具
 	BaseEnergyShield > 0
 	BaseEvasion 0
 	BaseArmour 0
-	BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle" "Abyssal Cuirass" "Acrid Wand" "Aegis Quarterstaff" "Akoyan Club" "Ancient Buckler" "Ancient Cuffs" "Apostle Leggings" "Ashbark Talisman" "Attuned Wand" "Austere Garb" "Barbed Bracers" "Baroque Targe" "Cavalry Boots" "Champion Helm" "Charmed Shoes" "Chronal Sceptre" "Cinched Boots" "Cinquedea" "Clasped Sceptre" "Commander Gauntlets" "Cryptic Helm" "Cultist Gauntlets" "Death Mantle" "Desert Cap" "Divine Crown" "Dragonscale Boots" "Dreaming Quarterstaff" "Elegant Crossbow" "Elegant Wraps" "Extravagant Crossbow" "Fanatic Bow" "Fang Talisman" "Faridun Mask" "Feathered Raiment" "Flexed Crossbow" "Flowing Raiment" "Fortified Hammer" "Fortress Sabatons" "Fortress Tower Shield" "Frigid Wand" "Fungal Talisman" "Gemini Crossbow" "Gleaming Cuffs" "Grand Bracers" "Grand Spear" "Guardian Bow" "Heavy Trap" "Holy Longsword" "Hook Trap" "Kamasan Tiara" "Khanda" "Leyline Focus" "Luxurious Slippers" "Masked Greathelm" "Masterwork Trap" "Midnight Dirk" "Molten Shortsword" "Noble Sabatons" "Opulent Gloves" "Ornate Greaves" "Ornate Knife" "Ornate Mitts" "Ornate Plate" "Overclad Armour" "Paragon Greathelm" "Penetrating Quiver" "Quickslip Shoes" "Rambler Jacket" "Reaping Staff" "Rending Staff" "Roaring Staff" "Ruination Maul" "Sacramental Robe" "Sacred Focus" "Saintly Crown" "Sanctified Staff" "Sandsworn Sandals" "Searing Wand" "Seastorm Mantle" "Siphoning Wand" "Soaring Mask" "Soaring Spear" "Soaring Targe" "Sorcerous Tiara" "Spectral Kris" "Spiked Spear" "Stalking Bracers" "Stalking Spear" "Stoic Sceptre" "Strife Pick" "Striking Quarterstaff" "Swiftstalker Coat" "Tawhoan Greatclub" "Temple Spear" "Temporal Blade" "Thane Mail" "Thunder Talisman" "Trapper Hood" "Utzaal Cuirass" "Vaal Crest Shield" "Vaal Gloves" "Vaal Greaves" "Vaal Mitts" "Vaal Tower Shield" "Vaal Wraps" "Vampiric Sword" "Visceral Quiver" "Volant Quiver" "Voltaic Staff" "Warlock Leggings" "Woven Cap" "Wrath Sceptre" "Wyrmscale Coat"
 	SetFontSize 45
 	SetTextColor 245 225 255 255
 	SetBorderColor 195 115 255 255
@@ -2344,8 +2343,7 @@ Hide # $type->hidelayer $tier->normalmagicendgame
 #===============================================================================================================
 # !! Waypoint c6.rare.jewellery.all : "Rare Endgame Items - Amulets, Rings" : "Rares"
 
-Show # [CUSTOM] 女巫 P4｜異界全稀有單手法杖 (任何法杖基底皆可骰出 +3/+4 混沌或物理法術等級!)
-	ItemLevel >= 65
+Show # [CUSTOM] 女巫 P4｜全稀有單手法杖 (任何法杖基底皆可骰出 +3/+4 混沌或物理法術等級!)
 	Rarity Rare
 	Class == "Wands"
 	SetFontSize 43
@@ -2356,8 +2354,7 @@ Show # [CUSTOM] 女巫 P4｜異界全稀有單手法杖 (任何法杖基底皆�
 	PlayEffect Purple Temp
 	MinimapIcon 1 Purple Hexagon
 
-Show # [CUSTOM] 女巫 P4｜異界核心稀有高盾法器與功能/轉職預留長杖
-	ItemLevel >= 65
+Show # [CUSTOM] 女巫 P4｜頂階稀有高盾法器與功能/轉職預留長杖 (大字＋紫六芒星強提醒)
 	Rarity Rare
 	BaseType == "Tasalian Focus" "Sacred Focus" "Leyline Focus" "Oracular Focus" "Druidic Focus" "Rending Staff" "Chiming Staff" "Reaping Staff" "Paralysing Staff" "Sanctified Staff"
 	SetFontSize 43
@@ -2368,8 +2365,15 @@ Show # [CUSTOM] 女巫 P4｜異界核心稀有高盾法器與功能/轉職預留
 	PlayEffect Purple Temp
 	MinimapIcon 1 Purple Hexagon
 
-Show # [CUSTOM] 女巫 P4｜異界核心稀有飾品 (日耀/月神/恆星/琥珀/血石/蒼藍項鍊＋抗性/施速/潛能戒＋雙格腰帶)
-	ItemLevel >= 65
+Show # [CUSTOM] 女巫 P4｜其餘所有稀有法器與雙手長杖 (過渡檢定用，香檳金字深紫框 100% 顯示不隱藏!)
+	Rarity Rare
+	Class == "Foci" "Staves"
+	SetFontSize 41
+	SetTextColor 245 222 150 255
+	SetBorderColor 155 88 235 230
+	SetBackgroundColor 26 8 62 230
+
+Show # [CUSTOM] 女巫 P4｜核心稀有飾品 (日耀/月神/恆星/琥珀/血石/蒼藍項鍊＋抗性/施速/潛能戒＋雙格腰帶)
 	Rarity Rare
 	BaseType == "Solar Amulet" "Lunar Amulet" "Stellar Amulet" "Amber Amulet" "Bloodstone Amulet" "Lapis Amulet" "Azure Amulet" "Ruby Ring" "Sapphire Ring" "Topaz Ring" "Prismatic Ring" "Amethyst Ring" "Breach Ring" "Pearl Ring" "Unset Ring" "Utility Belt" "Heavy Belt" "Double Belt" "Fine Belt"
 	SetFontSize 43
@@ -2380,8 +2384,7 @@ Show # [CUSTOM] 女巫 P4｜異界核心稀有飾品 (日耀/月神/恆星/琥�
 	PlayEffect Purple Temp
 	MinimapIcon 1 Purple Hexagon
 
-Show # [CUSTOM] 女巫 P4｜異界 T1/T2 純能量護盾稀有頭/胸/手/鞋 (衝 3500-6000+ ES 合體異能賦予!)
-	ItemLevel >= 65
+Show # [CUSTOM] 女巫 P4｜T1/T2 頂階純能量護盾稀有頭/胸/手/鞋 (衝 3500-6000+ ES，大字＋紫六芒星強提醒!)
 	Rarity Rare
 	Class == "Body Armours" "Helmets" "Gloves" "Boots"
 	BaseEnergyShield > 0
@@ -2395,6 +2398,17 @@ Show # [CUSTOM] 女巫 P4｜異界 T1/T2 純能量護盾稀有頭/胸/手/鞋 (�
 	PlayAlertSound 2 250
 	PlayEffect Purple Temp
 	MinimapIcon 1 Purple Hexagon
+
+Show # [CUSTOM] 女巫 P4｜其餘所有純能量護盾稀有頭/胸/手/鞋 (T3/T4 等中階純 ES 金裝 100% 顯示不隱藏!)
+	Rarity Rare
+	Class == "Body Armours" "Helmets" "Gloves" "Boots"
+	BaseEnergyShield > 0
+	BaseEvasion 0
+	BaseArmour 0
+	SetFontSize 41
+	SetTextColor 245 222 150 255
+	SetBorderColor 155 88 235 230
+	SetBackgroundColor 26 8 62 230
 
 Show # [CUSTOM] 跨角收倉｜女獵人 iLvl 81+ 頂階稀有長矛/海玻璃長矛/精魂權杖
 	ItemLevel >= 81
@@ -3494,15 +3508,15 @@ Show # %H6 $type->gems->uncut $tier->supportearlymaps !typebased_gems2
 
 # Lower highlight for lower level gems in maps
 
-#Show # %H5 $type->gems->uncut $tier->otherspiriteg !typebased_gems2
-#	BaseType "Uncut Spirit Gem"
-#	AreaLevel >= 65
-#	SetFontSize 42
-#	SetTextColor 85 203 203
-#	SetBorderColor 85 203 203
-#	PlayAlertSound 2 300
-#	PlayEffect Cyan
-#	MinimapIcon 1 Cyan Triangle
+Show # %H5 $type->gems->uncut $tier->otherspiriteg !typebased_gems2
+	BaseType "Uncut Spirit Gem"
+	AreaLevel >= 65
+	SetFontSize 42
+	SetTextColor 85 203 203
+	SetBorderColor 85 203 203
+	PlayAlertSound 2 300
+	PlayEffect Cyan
+	MinimapIcon 1 Cyan Triangle
 
 Show # %H5 $type->gems->uncut $tier->othersupporteg !typebased_gems2
 	BaseType "Uncut Support Gem"
@@ -3514,17 +3528,17 @@ Show # %H5 $type->gems->uncut $tier->othersupporteg !typebased_gems2
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
-#Show # %H5 $type->gems->uncut $tier->otherskilleg !typebased_gems3
-#	BaseType "Uncut Skill Gem"
-#	AreaLevel >= 65
-#	SetFontSize 35
-#	SetTextColor 85 203 203
-#	SetBorderColor 85 203 203
-#	PlayEffect Cyan Temp
+Show # %H5 $type->gems->uncut $tier->otherskilleg !typebased_gems3
+	BaseType "Uncut Skill Gem"
+	AreaLevel >= 65
+	SetFontSize 35
+	SetTextColor 85 203 203
+	SetBorderColor 85 203 203
+	PlayEffect Cyan Temp
 
 # Hider for filterblade
 
-Hide # $type->gems->uncut $tier->exhide !utility_minimize
+Show # $type->gems->uncut $tier->exhide !utility_minimize
 BaseType "Uncut Skill Gem" "Uncut Spirit Gem" "Uncut Support Gem"
 SetFontSize 35
 SetBackgroundColor 20 20 0 0

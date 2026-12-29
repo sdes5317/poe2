@@ -1,6 +1,6 @@
 #===============================================================================================================
 # [CUSTOM BUILD FILTER] 女巫_P5_Lv85+_終局與轉深淵妖巫.filter
-# 適用階段：女巫｜第五期 Lv 85+（異界 T14+ 極致降噪：只留 iLvl 81+/82+ 頂底＆深淵妖巫預留倉＋全通貨保留）
+# 適用階段：女巫｜第五期 Lv 85+（異界 T14+ 極致降噪：只留 iLvl 81+/82+ 頂底＆深淵妖巫預留倉＋全寶石與全通貨保留）
 # 代表色系：女巫＝巫妖深淵靛紫 (Purple Hexagon/Star) ｜ 女獵人＝魂靈荒野翡翠 (Green Triangle/Star)
 # 安全保證：所有規則皆位於 NeverSink 通貨/傳奇/超品質插槽/機會石/T4-T5未鑑定神裝之下、Hide Layer 之上，零高價漏篩。
 #===============================================================================================================
@@ -3354,23 +3354,6 @@ Show # %H6 $type->gems->uncut $tier->skill19 !typebased_gems1
 
 # Spirit Gem Progression
 
-Hide # [CUSTOM] 女巫 P5｜隱藏 <=18 等過時未切割技能石與 <=17 等精魂石 (僅留 Lv19-20 與輔助寶石!)
-	AreaLevel >= 65
-	GemLevel <= 18
-	BaseType "Uncut Skill Gem"
-	SetFontSize 30
-	SetBorderColor 0 0 0 0
-	SetBackgroundColor 20 20 0 0
-	DisableDropSound True
-Hide # [CUSTOM] 女巫 P5｜隱藏 <=17 等過時未切割精魂石
-	AreaLevel >= 65
-	GemLevel <= 17
-	BaseType "Uncut Spirit Gem"
-	SetFontSize 30
-	SetBorderColor 0 0 0 0
-	SetBackgroundColor 20 20 0 0
-	DisableDropSound True
-
 Show # %H6 $type->gems->uncut $tier->spiritgemprogression18 !typebased_gems2
 	GemLevel 18
 	BaseType "Uncut Spirit Gem"
@@ -3527,15 +3510,15 @@ Show # %H6 $type->gems->uncut $tier->supportearlymaps !typebased_gems2
 
 # Lower highlight for lower level gems in maps
 
-#Show # %H5 $type->gems->uncut $tier->otherspiriteg !typebased_gems2
-#	BaseType "Uncut Spirit Gem"
-#	AreaLevel >= 65
-#	SetFontSize 42
-#	SetTextColor 85 203 203
-#	SetBorderColor 85 203 203
-#	PlayAlertSound 2 300
-#	PlayEffect Cyan
-#	MinimapIcon 1 Cyan Triangle
+Show # %H5 $type->gems->uncut $tier->otherspiriteg !typebased_gems2
+	BaseType "Uncut Spirit Gem"
+	AreaLevel >= 65
+	SetFontSize 42
+	SetTextColor 85 203 203
+	SetBorderColor 85 203 203
+	PlayAlertSound 2 300
+	PlayEffect Cyan
+	MinimapIcon 1 Cyan Triangle
 
 Show # %H5 $type->gems->uncut $tier->othersupporteg !typebased_gems2
 	BaseType "Uncut Support Gem"
@@ -3547,17 +3530,17 @@ Show # %H5 $type->gems->uncut $tier->othersupporteg !typebased_gems2
 	PlayEffect Cyan
 	MinimapIcon 1 Cyan Triangle
 
-#Show # %H5 $type->gems->uncut $tier->otherskilleg !typebased_gems3
-#	BaseType "Uncut Skill Gem"
-#	AreaLevel >= 65
-#	SetFontSize 35
-#	SetTextColor 85 203 203
-#	SetBorderColor 85 203 203
-#	PlayEffect Cyan Temp
+Show # %H5 $type->gems->uncut $tier->otherskilleg !typebased_gems3
+	BaseType "Uncut Skill Gem"
+	AreaLevel >= 65
+	SetFontSize 35
+	SetTextColor 85 203 203
+	SetBorderColor 85 203 203
+	PlayEffect Cyan Temp
 
 # Hider for filterblade
 
-Hide # $type->gems->uncut $tier->exhide !utility_minimize
+Show # $type->gems->uncut $tier->exhide !utility_minimize
 BaseType "Uncut Skill Gem" "Uncut Spirit Gem" "Uncut Support Gem"
 SetFontSize 35
 SetBackgroundColor 20 20 0 0
