@@ -1046,6 +1046,49 @@ Show # [CUSTOM] 女巫 P5｜T2-T3 高階未鑑定畢業飾品 & 深淵妖巫補�
 	PlayEffect Purple
 	MinimapIcon 0 Purple Hexagon
 
+Show # [CUSTOM] 女巫 P5｜T3 高勝率未鑑定畢業藍裝：全單手法杖 (雙高詞直接上高階精髓/重組器!)
+	UnidentifiedItemTier == 3
+	Rarity Magic
+	AreaLevel >= 65
+	Class == "Wands"
+	SetFontSize 42
+	SetTextColor 125 228 255 255
+	SetBorderColor 165 110 255 255
+	SetBackgroundColor 24 14 68 242
+	PlayAlertSound 2 220
+	PlayEffect Purple Temp
+	MinimapIcon 2 Purple Hexagon
+
+Show # [CUSTOM] 女巫 P5｜T3 高勝率未鑑定畢業藍裝：畢業法器/長杖/飾品
+	UnidentifiedItemTier == 3
+	Rarity Magic
+	AreaLevel >= 65
+	BaseType == "Tasalian Focus" "Sacred Focus" "Leyline Focus" "Rending Staff" "Chiming Staff" "Reaping Staff" "Paralysing Staff" "Sanctified Staff" "Solar Amulet" "Lunar Amulet" "Amber Amulet" "Bloodstone Amulet" "Stellar Amulet" "Azure Amulet" "Prismatic Ring" "Amethyst Ring" "Breach Ring" "Pearl Ring" "Utility Belt" "Heavy Belt"
+	SetFontSize 42
+	SetTextColor 125 228 255 255
+	SetBorderColor 165 110 255 255
+	SetBackgroundColor 24 14 68 242
+	PlayAlertSound 2 220
+	PlayEffect Purple Temp
+	MinimapIcon 2 Purple Hexagon
+
+Show # [CUSTOM] 女巫 P5｜T3 高勝率未鑑定畢業藍裝：T1 純能量護盾防具
+	UnidentifiedItemTier == 3
+	Rarity Magic
+	AreaLevel >= 65
+	Class == "Body Armours" "Helmets" "Gloves" "Boots"
+	BaseEnergyShield > 0
+	BaseEvasion 0
+	BaseArmour 0
+	BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle" "Kamasan Tiara"
+	SetFontSize 42
+	SetTextColor 125 228 255 255
+	SetBorderColor 165 110 255 255
+	SetBackgroundColor 24 14 68 242
+	PlayAlertSound 2 220
+	PlayEffect Purple Temp
+	MinimapIcon 2 Purple Hexagon
+
 Show # [CUSTOM] 跨角收倉｜女獵人 T2-T3 高階未鑑定長矛與權杖
 	UnidentifiedItemTier >= 2
 	UnidentifiedItemTier <= 3
@@ -1925,12 +1968,26 @@ Show # $type->endgame->normalcraft->decorator $tier->normaldecoratorjwlry !gear_
 #------------------------------------
 # !! Waypoint c4.gear.crafting.all : "Crafting Bases - Handpicked Magic and Normal Bases" : "Crafting"
 
-Show # [CUSTOM] 女巫 P5｜iLvl 81+ 未腐化頂級白藍武器/法器/補力量與護盾項鍊底 (ED畢業 & 深淵妖巫轉職預留!)
+Show # [CUSTOM] 女巫 P5｜iLvl 81+ 未腐化全白藍單手法杖 (任何法杖基底皆可出 +4 單系法術等級!)
 	Mirrored False
 	Corrupted False
 	ItemLevel >= 81
 	Rarity Normal Magic
-	BaseType == "Withered Wand" "Dueling Wand" "Galvanic Wand" "Rending Staff" "Chiming Staff" "Reaping Staff" "Paralysing Staff" "Tasalian Focus" "Solar Amulet" "Lunar Amulet" "Amber Amulet"
+	Class == "Wands"
+	SetFontSize 42
+	SetTextColor 232 210 255 255
+	SetBorderColor 185 110 255 255
+	SetBackgroundColor 30 10 72 238
+	PlayAlertSound 2 220
+	PlayEffect Purple Temp
+	MinimapIcon 2 Purple Hexagon
+
+Show # [CUSTOM] 女巫 P5｜iLvl 81+ 未腐化頂級白藍長杖/法器/補力量與護盾項鍊底 (ED畢業 & 深淵妖巫轉職預留!)
+	Mirrored False
+	Corrupted False
+	ItemLevel >= 81
+	Rarity Normal Magic
+	BaseType == "Rending Staff" "Chiming Staff" "Reaping Staff" "Paralysing Staff" "Tasalian Focus" "Solar Amulet" "Lunar Amulet" "Amber Amulet"
 	SetFontSize 42
 	SetTextColor 232 210 255 255
 	SetBorderColor 185 110 255 255

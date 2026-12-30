@@ -140,6 +140,23 @@ def style_witch(tier):
             "SetBorderColor 155 88 235 230",
             "SetBackgroundColor 26 8 62 230",
         ]
+    if tier == "magic_t3":
+        return [
+            "SetFontSize 42",
+            "SetTextColor 125 228 255 255",
+            "SetBorderColor 165 110 255 255",
+            "SetBackgroundColor 24 14 68 242",
+            "PlayAlertSound 2 220",
+            "PlayEffect Purple Temp",
+            "MinimapIcon 2 Purple Hexagon",
+        ]
+    if tier == "magic_t2":
+        return [
+            "SetFontSize 40",
+            "SetTextColor 115 215 255 255",
+            "SetBorderColor 145 95 235 235",
+            "SetBackgroundColor 20 12 56 228",
+        ]
     if tier == "base_key":
         return [
             "SetFontSize 42",
@@ -657,6 +674,75 @@ def build_witch_phase(phase_id):
                 ],
                 style_witch("jackpot"),
             ),
+            # 方案 A：補回女巫核心 (階級 2)–(階級 3) 未鑑定藍裝（雙高詞直接上高階精髓/富豪/重組器！）
+            block(
+                "女巫 P4｜T3 高勝率未鑑定女巫核心藍裝：全單手法杖 (天藍字深紫框，雙高詞直接上高階精髓!)",
+                [
+                    "UnidentifiedItemTier == 3",
+                    "Rarity Magic",
+                    "AreaLevel >= 65",
+                    'Class == "Wands"',
+                ],
+                style_witch("magic_t3"),
+            ),
+            block(
+                "女巫 P4｜T3 高勝率未鑑定女巫核心藍裝：頂階法器/功能長杖/核心飾品",
+                [
+                    "UnidentifiedItemTier == 3",
+                    "Rarity Magic",
+                    "AreaLevel >= 65",
+                    f"BaseType == {qlist(WITCH_TOP_FOCI + WITCH_TOP_STAVES + WITCH_ENDGAME_AMULETS + WITCH_ENDGAME_RINGS + WITCH_ENDGAME_BELTS)}",
+                ],
+                style_witch("magic_t3"),
+            ),
+            block(
+                "女巫 P4｜T3 高勝率未鑑定女巫核心藍裝：T1/T2 純能量護盾防具 (賭雙 T1 ES 或 30-35% 跑速鞋!)",
+                [
+                    "UnidentifiedItemTier == 3",
+                    "Rarity Magic",
+                    "AreaLevel >= 65",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES + T2_GEAR_BASES)}",
+                ],
+                style_witch("magic_t3"),
+            ),
+            block(
+                "女巫 P4｜T2 高勝率未鑑定女巫核心藍裝：全單手法杖",
+                [
+                    "UnidentifiedItemTier == 2",
+                    "Rarity Magic",
+                    "AreaLevel >= 65",
+                    'Class == "Wands"',
+                ],
+                style_witch("magic_t2"),
+            ),
+            block(
+                "女巫 P4｜T2 高勝率未鑑定女巫核心藍裝：頂階法器/功能長杖/核心飾品",
+                [
+                    "UnidentifiedItemTier == 2",
+                    "Rarity Magic",
+                    "AreaLevel >= 65",
+                    f"BaseType == {qlist(WITCH_TOP_FOCI + WITCH_TOP_STAVES + WITCH_ENDGAME_AMULETS + WITCH_ENDGAME_RINGS + WITCH_ENDGAME_BELTS)}",
+                ],
+                style_witch("magic_t2"),
+            ),
+            block(
+                "女巫 P4｜T2 高勝率未鑑定女巫核心藍裝：T1/T2 純能量護盾防具",
+                [
+                    "UnidentifiedItemTier == 2",
+                    "Rarity Magic",
+                    "AreaLevel >= 65",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES + T2_GEAR_BASES)}",
+                ],
+                style_witch("magic_t2"),
+            ),
         ]
         sections["endgame_rares"] = [
             block(
@@ -717,15 +803,37 @@ def build_witch_phase(phase_id):
         ]
         sections["endgame_bases"] = [
             block(
-                "女巫 P4｜iLvl 81+ 頂階白藍法杖/長杖/法器/日耀與月神項鍊 (可出最高 +4/+5 技能等級，具拍賣與做裝價值!)",
+                "女巫 P4｜iLvl 81+ 全白藍單手法杖 (任何法杖基底皆可出 +4 混沌/物理法術等級，具拍賣與做裝價值!)",
                 [
                     "Mirrored False",
                     "Corrupted False",
                     "ItemLevel >= 81",
                     "Rarity Normal Magic",
-                    f'BaseType == {qlist(WITCH_TOP_WANDS + ["Tasalian Focus", "Sacred Focus", "Rending Staff", "Chiming Staff", "Reaping Staff", "Paralysing Staff", "Solar Amulet", "Lunar Amulet", "Amber Amulet"])}',
+                    'Class == "Wands"',
                 ],
                 style_witch("base_key"),
+            ),
+            block(
+                "女巫 P4｜iLvl 81+ 頂階白藍長杖/法器/日耀與月神項鍊 (可出最高 +4/+5 技能等級，具拍賣與做裝價值!)",
+                [
+                    "Mirrored False",
+                    "Corrupted False",
+                    "ItemLevel >= 81",
+                    "Rarity Normal Magic",
+                    f'BaseType == {qlist(["Tasalian Focus", "Sacred Focus", "Rending Staff", "Chiming Staff", "Reaping Staff", "Paralysing Staff", "Solar Amulet", "Lunar Amulet", "Amber Amulet"])}',
+                ],
+                style_witch("base_key"),
+            ),
+            block(
+                "女巫 P4｜iLvl 75+ 核心藍項鍊 (日耀/月神/恆星，iLvl 75+ 已可骰出 +3 法術等級，天藍字深紫框!)",
+                [
+                    "Mirrored False",
+                    "Corrupted False",
+                    "ItemLevel >= 75",
+                    "Rarity Magic",
+                    'BaseType == "Solar Amulet" "Lunar Amulet" "Stellar Amulet"',
+                ],
+                style_witch("magic_t2"),
             ),
             block(
                 "女巫 P4｜iLvl 82+ T1 純能量護盾白藍頂級做裝/拍賣底材 (Vile Robe / Ancestral Tiara / Sekhema Sandals / Adherent Cuffs)",
@@ -807,6 +915,41 @@ def build_witch_phase(phase_id):
                 ],
                 style_witch("jackpot"),
             ),
+            # 方案 A：P5 終局補回女巫核心 (階級 3) 未鑑定藍裝（天藍字深紫框；Tier 4-5 由上方/下方 NeverSink 原生保留）
+            block(
+                "女巫 P5｜T3 高勝率未鑑定畢業藍裝：全單手法杖 (雙高詞直接上高階精髓/重組器!)",
+                [
+                    "UnidentifiedItemTier == 3",
+                    "Rarity Magic",
+                    "AreaLevel >= 65",
+                    'Class == "Wands"',
+                ],
+                style_witch("magic_t3"),
+            ),
+            block(
+                "女巫 P5｜T3 高勝率未鑑定畢業藍裝：畢業法器/長杖/飾品",
+                [
+                    "UnidentifiedItemTier == 3",
+                    "Rarity Magic",
+                    "AreaLevel >= 65",
+                    f'BaseType == {qlist(["Tasalian Focus", "Sacred Focus", "Leyline Focus"] + WITCH_TOP_STAVES + ["Solar Amulet", "Lunar Amulet", "Amber Amulet", "Bloodstone Amulet", "Stellar Amulet", "Azure Amulet", "Prismatic Ring", "Amethyst Ring", "Breach Ring", "Pearl Ring", "Utility Belt", "Heavy Belt"])}',
+                ],
+                style_witch("magic_t3"),
+            ),
+            block(
+                "女巫 P5｜T3 高勝率未鑑定畢業藍裝：T1 純能量護盾防具",
+                [
+                    "UnidentifiedItemTier == 3",
+                    "Rarity Magic",
+                    "AreaLevel >= 65",
+                    'Class == "Body Armours" "Helmets" "Gloves" "Boots"',
+                    "BaseEnergyShield > 0",
+                    "BaseEvasion 0",
+                    "BaseArmour 0",
+                    f"BaseType == {qlist(T1_GEAR_BASES + ['Kamasan Tiara'])}",
+                ],
+                style_witch("magic_t3"),
+            ),
         ]
         sections["endgame_rares"] = [
             block(
@@ -852,13 +995,24 @@ def build_witch_phase(phase_id):
         ]
         sections["endgame_bases"] = [
             block(
-                "女巫 P5｜iLvl 81+ 未腐化頂級白藍武器/法器/補力量與護盾項鍊底 (ED畢業 & 深淵妖巫轉職預留!)",
+                "女巫 P5｜iLvl 81+ 未腐化全白藍單手法杖 (任何法杖基底皆可出 +4 單系法術等級!)",
                 [
                     "Mirrored False",
                     "Corrupted False",
                     "ItemLevel >= 81",
                     "Rarity Normal Magic",
-                    f'BaseType == {qlist(["Withered Wand", "Dueling Wand", "Galvanic Wand", "Rending Staff", "Chiming Staff", "Reaping Staff", "Paralysing Staff", "Tasalian Focus", "Solar Amulet", "Lunar Amulet", "Amber Amulet"])}',
+                    'Class == "Wands"',
+                ],
+                style_witch("base_key"),
+            ),
+            block(
+                "女巫 P5｜iLvl 81+ 未腐化頂級白藍長杖/法器/補力量與護盾項鍊底 (ED畢業 & 深淵妖巫轉職預留!)",
+                [
+                    "Mirrored False",
+                    "Corrupted False",
+                    "ItemLevel >= 81",
+                    "Rarity Normal Magic",
+                    f'BaseType == {qlist(["Rending Staff", "Chiming Staff", "Reaping Staff", "Paralysing Staff", "Tasalian Focus", "Solar Amulet", "Lunar Amulet", "Amber Amulet"])}',
                 ],
                 style_witch("base_key"),
             ),
@@ -2107,6 +2261,32 @@ def run_self_check(generated_map, valid_classes, valid_basetypes):
     for lbl, drop in p4_usable_rares:
         act_u, cmt_u, _ = simulate_drop(parsed["女巫_P4_Lv65-84_異界買裝成型.filter"], drop)
         assert act_u == "Show" and "[CUSTOM]" in cmt_u, f"[Witch P4] Usable rare '{lbl}' must be Shown in Witch style, got {act_u} ({cmt_u})!"
+
+    # Plan A Magic Tier 2-3 & relaxed iLvl checks (P4 & P5):
+    p4_blks = parsed["女巫_P4_Lv65-84_異界買裝成型.filter"]
+    p5_blks = parsed["女巫_P5_Lv85+_終局與轉深淵妖巫.filter"]
+    for lbl, drop in [
+        ("Magic Bone Wand Tier 2 iLvl 76", {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Magic", "UnidentifiedItemTier": 2, "AreaLevel": 76, "ItemLevel": 76}),
+        ("Magic Withered Wand Tier 3 iLvl 76", {"Class": "Wands", "BaseType": "Withered Wand", "Rarity": "Magic", "UnidentifiedItemTier": 3, "AreaLevel": 76, "ItemLevel": 76}),
+        ("Magic Tasalian Focus Tier 2 iLvl 76", {"Class": "Foci", "BaseType": "Tasalian Focus", "Rarity": "Magic", "BaseEnergyShield": 100, "UnidentifiedItemTier": 2, "AreaLevel": 76, "ItemLevel": 76}),
+        ("Magic Vile Robe Tier 3 iLvl 76", {"Class": "Body Armours", "BaseType": "Vile Robe", "Rarity": "Magic", "BaseEnergyShield": 200, "UnidentifiedItemTier": 3, "AreaLevel": 76, "ItemLevel": 76}),
+        ("Magic Solar Amulet Tier 1 iLvl 75", {"Class": "Amulets", "BaseType": "Solar Amulet", "Rarity": "Magic", "UnidentifiedItemTier": 1, "AreaLevel": 75, "ItemLevel": 75}),
+        ("Magic Bone Wand Tier 1 iLvl 81", {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Magic", "UnidentifiedItemTier": 1, "AreaLevel": 80, "ItemLevel": 81}),
+    ]:
+        act_m, cmt_m, _ = simulate_drop(p4_blks, drop)
+        assert act_m == "Show" and "[CUSTOM]" in cmt_m, f"[Witch P4 Plan A] '{lbl}' should Show in Witch style, got {act_m} ({cmt_m})!"
+
+    # Tier 1 low-iLvl Magic clutter stays Hidden in P4; Tier 4-5 stays NeverSink native (not hijacked by [CUSTOM])
+    assert simulate_drop(p4_blks, {"Class": "Wands", "BaseType": "Withered Wand", "Rarity": "Magic", "UnidentifiedItemTier": 1, "AreaLevel": 76, "ItemLevel": 76})[0] == "Hide"
+    assert simulate_drop(p4_blks, {"Class": "Body Armours", "BaseType": "Vile Robe", "Rarity": "Magic", "BaseEnergyShield": 200, "UnidentifiedItemTier": 1, "AreaLevel": 76, "ItemLevel": 76})[0] == "Hide"
+    act_t4m, cmt_t4m, _ = simulate_drop(p4_blks, {"Class": "Wands", "BaseType": "Withered Wand", "Rarity": "Magic", "UnidentifiedItemTier": 4, "AreaLevel": 76, "ItemLevel": 76})
+    assert act_t4m == "Show" and "[CUSTOM]" not in cmt_t4m, f"[Witch P4] Tier 4 Magic should remain NeverSink native, got {cmt_t4m}"
+
+    # P5 keeps Tier 3 Witch core Magic + iLvl 81+ all Wands, while hiding Tier 2 Magic
+    assert simulate_drop(p5_blks, {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Magic", "UnidentifiedItemTier": 3, "AreaLevel": 78, "ItemLevel": 78})[0] == "Show"
+    assert simulate_drop(p5_blks, {"Class": "Body Armours", "BaseType": "Vile Robe", "Rarity": "Magic", "BaseEnergyShield": 200, "UnidentifiedItemTier": 3, "AreaLevel": 78, "ItemLevel": 78})[0] == "Show"
+    assert simulate_drop(p5_blks, {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Magic", "UnidentifiedItemTier": 1, "AreaLevel": 80, "ItemLevel": 81})[0] == "Show"
+    assert simulate_drop(p5_blks, {"Class": "Wands", "BaseType": "Withered Wand", "Rarity": "Magic", "UnidentifiedItemTier": 2, "AreaLevel": 78, "ItemLevel": 78})[0] == "Hide"
 
     # P4 vs P5 graduation check: iLvl 76 Rare Vile Robe / Enlightened Robe & T10 Waystone Show in P4, Hide in P5!
     assert simulate_drop(parsed["女巫_P4_Lv65-84_異界買裝成型.filter"], {"Class": "Body Armours", "BaseType": "Vile Robe", "Rarity": "Rare", "BaseEnergyShield": 200, "AreaLevel": 76, "ItemLevel": 76})[0] == "Show"

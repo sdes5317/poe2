@@ -1031,6 +1031,83 @@ Show # [CUSTOM] 女巫 P4｜T2-T3 高階未鑑定全純能量護盾防具 (不�
 	PlayEffect Purple
 	MinimapIcon 0 Purple Hexagon
 
+Show # [CUSTOM] 女巫 P4｜T3 高勝率未鑑定女巫核心藍裝：全單手法杖 (天藍字深紫框，雙高詞直接上高階精髓!)
+	UnidentifiedItemTier == 3
+	Rarity Magic
+	AreaLevel >= 65
+	Class == "Wands"
+	SetFontSize 42
+	SetTextColor 125 228 255 255
+	SetBorderColor 165 110 255 255
+	SetBackgroundColor 24 14 68 242
+	PlayAlertSound 2 220
+	PlayEffect Purple Temp
+	MinimapIcon 2 Purple Hexagon
+
+Show # [CUSTOM] 女巫 P4｜T3 高勝率未鑑定女巫核心藍裝：頂階法器/功能長杖/核心飾品
+	UnidentifiedItemTier == 3
+	Rarity Magic
+	AreaLevel >= 65
+	BaseType == "Tasalian Focus" "Sacred Focus" "Leyline Focus" "Oracular Focus" "Druidic Focus" "Rending Staff" "Chiming Staff" "Reaping Staff" "Paralysing Staff" "Sanctified Staff" "Solar Amulet" "Lunar Amulet" "Stellar Amulet" "Amber Amulet" "Bloodstone Amulet" "Lapis Amulet" "Azure Amulet" "Ruby Ring" "Sapphire Ring" "Topaz Ring" "Prismatic Ring" "Amethyst Ring" "Breach Ring" "Pearl Ring" "Unset Ring" "Utility Belt" "Heavy Belt" "Double Belt" "Fine Belt"
+	SetFontSize 42
+	SetTextColor 125 228 255 255
+	SetBorderColor 165 110 255 255
+	SetBackgroundColor 24 14 68 242
+	PlayAlertSound 2 220
+	PlayEffect Purple Temp
+	MinimapIcon 2 Purple Hexagon
+
+Show # [CUSTOM] 女巫 P4｜T3 高勝率未鑑定女巫核心藍裝：T1/T2 純能量護盾防具 (賭雙 T1 ES 或 30-35% 跑速鞋!)
+	UnidentifiedItemTier == 3
+	Rarity Magic
+	AreaLevel >= 65
+	Class == "Body Armours" "Helmets" "Gloves" "Boots"
+	BaseEnergyShield > 0
+	BaseEvasion 0
+	BaseArmour 0
+	BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle" "Abyssal Cuirass" "Acrid Wand" "Aegis Quarterstaff" "Akoyan Club" "Ancient Buckler" "Ancient Cuffs" "Apostle Leggings" "Ashbark Talisman" "Attuned Wand" "Austere Garb" "Barbed Bracers" "Baroque Targe" "Cavalry Boots" "Champion Helm" "Charmed Shoes" "Chronal Sceptre" "Cinched Boots" "Cinquedea" "Clasped Sceptre" "Commander Gauntlets" "Cryptic Helm" "Cultist Gauntlets" "Death Mantle" "Desert Cap" "Divine Crown" "Dragonscale Boots" "Dreaming Quarterstaff" "Elegant Crossbow" "Elegant Wraps" "Extravagant Crossbow" "Fanatic Bow" "Fang Talisman" "Faridun Mask" "Feathered Raiment" "Flexed Crossbow" "Flowing Raiment" "Fortified Hammer" "Fortress Sabatons" "Fortress Tower Shield" "Frigid Wand" "Fungal Talisman" "Gemini Crossbow" "Gleaming Cuffs" "Grand Bracers" "Grand Spear" "Guardian Bow" "Heavy Trap" "Holy Longsword" "Hook Trap" "Kamasan Tiara" "Khanda" "Leyline Focus" "Luxurious Slippers" "Masked Greathelm" "Masterwork Trap" "Midnight Dirk" "Molten Shortsword" "Noble Sabatons" "Opulent Gloves" "Ornate Greaves" "Ornate Knife" "Ornate Mitts" "Ornate Plate" "Overclad Armour" "Paragon Greathelm" "Penetrating Quiver" "Quickslip Shoes" "Rambler Jacket" "Reaping Staff" "Rending Staff" "Roaring Staff" "Ruination Maul" "Sacramental Robe" "Sacred Focus" "Saintly Crown" "Sanctified Staff" "Sandsworn Sandals" "Searing Wand" "Seastorm Mantle" "Siphoning Wand" "Soaring Mask" "Soaring Spear" "Soaring Targe" "Sorcerous Tiara" "Spectral Kris" "Spiked Spear" "Stalking Bracers" "Stalking Spear" "Stoic Sceptre" "Strife Pick" "Striking Quarterstaff" "Swiftstalker Coat" "Tawhoan Greatclub" "Temple Spear" "Temporal Blade" "Thane Mail" "Thunder Talisman" "Trapper Hood" "Utzaal Cuirass" "Vaal Crest Shield" "Vaal Gloves" "Vaal Greaves" "Vaal Mitts" "Vaal Tower Shield" "Vaal Wraps" "Vampiric Sword" "Visceral Quiver" "Volant Quiver" "Voltaic Staff" "Warlock Leggings" "Woven Cap" "Wrath Sceptre" "Wyrmscale Coat"
+	SetFontSize 42
+	SetTextColor 125 228 255 255
+	SetBorderColor 165 110 255 255
+	SetBackgroundColor 24 14 68 242
+	PlayAlertSound 2 220
+	PlayEffect Purple Temp
+	MinimapIcon 2 Purple Hexagon
+
+Show # [CUSTOM] 女巫 P4｜T2 高勝率未鑑定女巫核心藍裝：全單手法杖
+	UnidentifiedItemTier == 2
+	Rarity Magic
+	AreaLevel >= 65
+	Class == "Wands"
+	SetFontSize 40
+	SetTextColor 115 215 255 255
+	SetBorderColor 145 95 235 235
+	SetBackgroundColor 20 12 56 228
+
+Show # [CUSTOM] 女巫 P4｜T2 高勝率未鑑定女巫核心藍裝：頂階法器/功能長杖/核心飾品
+	UnidentifiedItemTier == 2
+	Rarity Magic
+	AreaLevel >= 65
+	BaseType == "Tasalian Focus" "Sacred Focus" "Leyline Focus" "Oracular Focus" "Druidic Focus" "Rending Staff" "Chiming Staff" "Reaping Staff" "Paralysing Staff" "Sanctified Staff" "Solar Amulet" "Lunar Amulet" "Stellar Amulet" "Amber Amulet" "Bloodstone Amulet" "Lapis Amulet" "Azure Amulet" "Ruby Ring" "Sapphire Ring" "Topaz Ring" "Prismatic Ring" "Amethyst Ring" "Breach Ring" "Pearl Ring" "Unset Ring" "Utility Belt" "Heavy Belt" "Double Belt" "Fine Belt"
+	SetFontSize 40
+	SetTextColor 115 215 255 255
+	SetBorderColor 145 95 235 235
+	SetBackgroundColor 20 12 56 228
+
+Show # [CUSTOM] 女巫 P4｜T2 高勝率未鑑定女巫核心藍裝：T1/T2 純能量護盾防具
+	UnidentifiedItemTier == 2
+	Rarity Magic
+	AreaLevel >= 65
+	Class == "Body Armours" "Helmets" "Gloves" "Boots"
+	BaseEnergyShield > 0
+	BaseEvasion 0
+	BaseArmour 0
+	BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle" "Abyssal Cuirass" "Acrid Wand" "Aegis Quarterstaff" "Akoyan Club" "Ancient Buckler" "Ancient Cuffs" "Apostle Leggings" "Ashbark Talisman" "Attuned Wand" "Austere Garb" "Barbed Bracers" "Baroque Targe" "Cavalry Boots" "Champion Helm" "Charmed Shoes" "Chronal Sceptre" "Cinched Boots" "Cinquedea" "Clasped Sceptre" "Commander Gauntlets" "Cryptic Helm" "Cultist Gauntlets" "Death Mantle" "Desert Cap" "Divine Crown" "Dragonscale Boots" "Dreaming Quarterstaff" "Elegant Crossbow" "Elegant Wraps" "Extravagant Crossbow" "Fanatic Bow" "Fang Talisman" "Faridun Mask" "Feathered Raiment" "Flexed Crossbow" "Flowing Raiment" "Fortified Hammer" "Fortress Sabatons" "Fortress Tower Shield" "Frigid Wand" "Fungal Talisman" "Gemini Crossbow" "Gleaming Cuffs" "Grand Bracers" "Grand Spear" "Guardian Bow" "Heavy Trap" "Holy Longsword" "Hook Trap" "Kamasan Tiara" "Khanda" "Leyline Focus" "Luxurious Slippers" "Masked Greathelm" "Masterwork Trap" "Midnight Dirk" "Molten Shortsword" "Noble Sabatons" "Opulent Gloves" "Ornate Greaves" "Ornate Knife" "Ornate Mitts" "Ornate Plate" "Overclad Armour" "Paragon Greathelm" "Penetrating Quiver" "Quickslip Shoes" "Rambler Jacket" "Reaping Staff" "Rending Staff" "Roaring Staff" "Ruination Maul" "Sacramental Robe" "Sacred Focus" "Saintly Crown" "Sanctified Staff" "Sandsworn Sandals" "Searing Wand" "Seastorm Mantle" "Siphoning Wand" "Soaring Mask" "Soaring Spear" "Soaring Targe" "Sorcerous Tiara" "Spectral Kris" "Spiked Spear" "Stalking Bracers" "Stalking Spear" "Stoic Sceptre" "Strife Pick" "Striking Quarterstaff" "Swiftstalker Coat" "Tawhoan Greatclub" "Temple Spear" "Temporal Blade" "Thane Mail" "Thunder Talisman" "Trapper Hood" "Utzaal Cuirass" "Vaal Crest Shield" "Vaal Gloves" "Vaal Greaves" "Vaal Mitts" "Vaal Tower Shield" "Vaal Wraps" "Vampiric Sword" "Visceral Quiver" "Volant Quiver" "Voltaic Staff" "Warlock Leggings" "Woven Cap" "Wrath Sceptre" "Wyrmscale Coat"
+	SetFontSize 40
+	SetTextColor 115 215 255 255
+	SetBorderColor 145 95 235 235
+	SetBackgroundColor 20 12 56 228
+
 Show # [CUSTOM] 跨角收倉｜女獵人 T2-T3 高階未鑑定長矛與權杖
 	UnidentifiedItemTier >= 2
 	UnidentifiedItemTier <= 3
@@ -1910,12 +1987,12 @@ Show # $type->endgame->normalcraft->decorator $tier->normaldecoratorjwlry !gear_
 #------------------------------------
 # !! Waypoint c4.gear.crafting.all : "Crafting Bases - Handpicked Magic and Normal Bases" : "Crafting"
 
-Show # [CUSTOM] 女巫 P4｜iLvl 81+ 頂階白藍法杖/長杖/法器/日耀與月神項鍊 (可出最高 +4/+5 技能等級，具拍賣與做裝價值!)
+Show # [CUSTOM] 女巫 P4｜iLvl 81+ 全白藍單手法杖 (任何法杖基底皆可出 +4 混沌/物理法術等級，具拍賣與做裝價值!)
 	Mirrored False
 	Corrupted False
 	ItemLevel >= 81
 	Rarity Normal Magic
-	BaseType == "Withered Wand" "Dueling Wand" "Galvanic Wand" "Acrid Wand" "Siphoning Wand" "Attuned Wand" "Tasalian Focus" "Sacred Focus" "Rending Staff" "Chiming Staff" "Reaping Staff" "Paralysing Staff" "Solar Amulet" "Lunar Amulet" "Amber Amulet"
+	Class == "Wands"
 	SetFontSize 42
 	SetTextColor 232 210 255 255
 	SetBorderColor 185 110 255 255
@@ -1923,6 +2000,31 @@ Show # [CUSTOM] 女巫 P4｜iLvl 81+ 頂階白藍法杖/長杖/法器/日耀與�
 	PlayAlertSound 2 220
 	PlayEffect Purple Temp
 	MinimapIcon 2 Purple Hexagon
+
+Show # [CUSTOM] 女巫 P4｜iLvl 81+ 頂階白藍長杖/法器/日耀與月神項鍊 (可出最高 +4/+5 技能等級，具拍賣與做裝價值!)
+	Mirrored False
+	Corrupted False
+	ItemLevel >= 81
+	Rarity Normal Magic
+	BaseType == "Tasalian Focus" "Sacred Focus" "Rending Staff" "Chiming Staff" "Reaping Staff" "Paralysing Staff" "Solar Amulet" "Lunar Amulet" "Amber Amulet"
+	SetFontSize 42
+	SetTextColor 232 210 255 255
+	SetBorderColor 185 110 255 255
+	SetBackgroundColor 30 10 72 238
+	PlayAlertSound 2 220
+	PlayEffect Purple Temp
+	MinimapIcon 2 Purple Hexagon
+
+Show # [CUSTOM] 女巫 P4｜iLvl 75+ 核心藍項鍊 (日耀/月神/恆星，iLvl 75+ 已可骰出 +3 法術等級，天藍字深紫框!)
+	Mirrored False
+	Corrupted False
+	ItemLevel >= 75
+	Rarity Magic
+	BaseType == "Solar Amulet" "Lunar Amulet" "Stellar Amulet"
+	SetFontSize 40
+	SetTextColor 115 215 255 255
+	SetBorderColor 145 95 235 235
+	SetBackgroundColor 20 12 56 228
 
 Show # [CUSTOM] 女巫 P4｜iLvl 82+ T1 純能量護盾白藍頂級做裝/拍賣底材 (Vile Robe / Ancestral Tiara / Sekhema Sandals / Adherent Cuffs)
 	Mirrored False
