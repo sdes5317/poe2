@@ -1023,12 +1023,12 @@ Show # [CUSTOM] 女獵人 P5｜T2-T3 高階未鑑定畢業飾品 (日耀項鍊/�
 	PlayEffect Green
 	MinimapIcon 0 Green Triangle
 
-Show # [CUSTOM] 跨角收倉｜女巫 T2-T3 高階未鑑定法杖/法器/撕裂長杖
+Show # [CUSTOM] 跨角收倉｜女巫 T2-T3 高階未鑑定法杖/法器/撕裂長杖/人魚時序權杖
 	UnidentifiedItemTier >= 2
 	UnidentifiedItemTier <= 3
 	Rarity Rare
 	AreaLevel >= 65
-	BaseType == "Withered Wand" "Dueling Wand" "Galvanic Wand" "Acrid Wand" "Siphoning Wand" "Attuned Wand" "Tasalian Focus" "Sacred Focus" "Leyline Focus" "Oracular Focus" "Druidic Focus" "Rending Staff" "Chiming Staff" "Reaping Staff" "Paralysing Staff" "Sanctified Staff"
+	BaseType == "Withered Wand" "Dueling Wand" "Galvanic Wand" "Acrid Wand" "Siphoning Wand" "Attuned Wand" "Tasalian Focus" "Sacred Focus" "Leyline Focus" "Oracular Focus" "Druidic Focus" "Rending Staff" "Chiming Staff" "Reaping Staff" "Paralysing Staff" "Sanctified Staff" "Chronal Sceptre"
 	SetFontSize 45
 	SetTextColor 245 225 255 255
 	SetBorderColor 195 115 255 255
@@ -1934,12 +1934,12 @@ Show # [CUSTOM] 女獵人 P5｜iLvl 82+ 未腐化 T1 閃避＋護盾混合頂級
 	PlayEffect Green Temp
 	MinimapIcon 2 Green Triangle
 
-Show # [CUSTOM] 跨角收倉｜女巫 iLvl 81+ 頂級白藍做裝底材 (凋零法杖/撕裂長杖/塔薩里奧法器)
+Show # [CUSTOM] 跨角收倉｜女巫 iLvl 81+ 頂級白藍做裝底材 (凋零法杖/撕裂長杖/塔薩里奧法器/人魚時序權杖)
 	Mirrored False
 	Corrupted False
 	ItemLevel >= 81
 	Rarity Normal Magic
-	BaseType == "Withered Wand" "Dueling Wand" "Galvanic Wand" "Rending Staff" "Chiming Staff" "Tasalian Focus"
+	BaseType == "Withered Wand" "Dueling Wand" "Galvanic Wand" "Rending Staff" "Chiming Staff" "Tasalian Focus" "Chronal Sceptre"
 	SetFontSize 42
 	SetTextColor 232 210 255 255
 	SetBorderColor 185 110 255 255
@@ -2378,10 +2378,10 @@ Show # [CUSTOM] 女獵人 P5｜iLvl 82+ T1 閃避＋護盾混合稀有畢業防�
 	PlayEffect Green Temp
 	MinimapIcon 1 Green Triangle
 
-Show # [CUSTOM] 跨角收倉｜女巫 iLvl 81+ 頂階稀有凋零法杖/撕裂長杖/塔薩里奧法器
+Show # [CUSTOM] 跨角收倉｜女巫 iLvl 81+ 頂階稀有凋零法杖/撕裂長杖/塔薩里奧法器/人魚時序權杖
 	ItemLevel >= 81
 	Rarity Rare
-	BaseType == "Withered Wand" "Dueling Wand" "Galvanic Wand" "Rending Staff" "Chiming Staff" "Tasalian Focus" "Sacred Focus"
+	BaseType == "Withered Wand" "Dueling Wand" "Galvanic Wand" "Rending Staff" "Chiming Staff" "Tasalian Focus" "Sacred Focus" "Chronal Sceptre"
 	SetFontSize 43
 	SetTextColor 255 232 140 255
 	SetBorderColor 180 105 255 255
@@ -5057,6 +5057,19 @@ Show # [CUSTOM] 女獵人核心傳奇基底 (伊瑞的栽培/縛舌/碎浪/狼�
 	PlayAlertSound 1 300
 	PlayEffect Green
 	MinimapIcon 0 Green Star
+
+Show # [CUSTOM] 跨角收倉｜女巫人魚原生 Lv20 未汙染核心傳奇 (iLvl 82+ 布萊納巴斯/藍焰護腕)
+	Corrupted False
+	ItemLevel >= 82
+	Rarity Unique
+	BaseType == "Wide Belt" "Goldcast Cuffs"
+	SetFontSize 45
+	SetTextColor 245 225 255 255
+	SetBorderColor 205 120 255 255
+	SetBackgroundColor 48 12 110 255
+	PlayAlertSound 1 300
+	PlayEffect Purple
+	MinimapIcon 0 Purple Star
 
 Show # [CUSTOM] 跨角收倉｜女巫核心傳奇基底 (阿茲里的蔑視/蛇巢/德瑞的魔具/邪惡羽毛/撕裂與鳴響長杖/烏勒爾之骨)
 	Rarity Unique
