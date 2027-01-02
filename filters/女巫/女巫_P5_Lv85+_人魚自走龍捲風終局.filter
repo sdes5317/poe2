@@ -1,6 +1,6 @@
 #===============================================================================================================
 # [CUSTOM BUILD FILTER] 女巫_P5_Lv85+_人魚自走龍捲風終局.filter
-# 適用階段：女巫｜第五期 Lv 85+ 獄火師人魚自走龍捲風終局（刪法器/長杖/手套/腰帶/施速戒；強化時序權杖/奔流與羽絨之衣/綠寶石CDR珠寶/克特帕托核心/綁定傳奇＋全寶石與全通貨保留）
+# 適用階段：女巫｜第五期 Lv 85+ 獄火師人魚自走龍捲風終局極速割草版（僅留人魚T3–T5未鑑定稀有＋核心傳奇/珠寶/克特帕托/超洞超品質大獎；藏T3/T4垃圾傳奇、外職黃白裝、跨角收倉、無階級裝、普通聖物藥劑護符/<82裂痕戒與蛻變點金富豪碎片/蛻變增幅石；全未切割寶石/符文/換界石/試煉票/金幣保留）
 # 代表色系：女巫＝巫妖深淵靛紫 (Purple Hexagon/Star) ｜ 女獵人＝魂靈荒野翡翠 (Green Triangle/Star)
 # 安全保證：所有規則皆位於 NeverSink 通貨/傳奇/超品質插槽/機會石/T4-T5未鑑定神裝之下、Hide Layer 之上，零高價漏篩。
 #===============================================================================================================
@@ -305,16 +305,16 @@ Show # %D8 $type->exoticbases $tier->commonexoticbaseshigh !gear_jewelmagic
 	PlayEffect Blue
 	MinimapIcon 1 Purple Diamond
 
-Show # %D4 $type->exoticbases $tier->commonexoticbases !gear_jewelmagiclow
-	Rarity Normal Magic
-	BaseType == "Breach Ring"
-	SetFontSize 42
-	SetTextColor 193 167 255 255
-	SetBorderColor 193 167 255 255
-	PlayEffect Blue
-	MinimapIcon 1 Purple Diamond
-SetBackgroundColor 0 0 0 255
-PlayAlertSound 2 300
+#Show # %D4 $type->exoticbases $tier->commonexoticbases !gear_jewelmagiclow
+#	Rarity Normal Magic
+#	BaseType == "Breach Ring"
+#	SetFontSize 42
+#	SetTextColor 193 167 255 255
+#	SetBorderColor 193 167 255 255
+#	PlayEffect Blue
+#	MinimapIcon 1 Purple Diamond
+#SetBackgroundColor 0 0 0 255
+#PlayAlertSound 2 300
 
 # Sanctum keys
 
@@ -518,16 +518,16 @@ SetBackgroundColor 0 50 0
 PlayEffect Red
 MinimapIcon 0 Red Diamond
 
-Show # %D2 $type->chancing $tier->chanceany !itemproperty_bchancing
-Mirrored False
-Corrupted False
-Rarity Normal
-BaseType == "Silver Charm" "Golden Charm"
-SetFontSize 40
-SetBorderColor 0 200 95
-PlayEffect Green Temp
-MinimapIcon 1 Green Diamond
-SetTextColor 145 237 140
+#Show # %D2 $type->chancing $tier->chanceany !itemproperty_bchancing
+#Mirrored False
+#Corrupted False
+#Rarity Normal
+#BaseType == "Silver Charm" "Golden Charm"
+#SetFontSize 40
+#SetBorderColor 0 200 95
+#PlayEffect Green Temp
+#MinimapIcon 1 Green Diamond
+#SetTextColor 145 237 140
 
 #===============================================================================================================
 # [[0400]] IDENTIFIED MODS: RECOMBINATOR MODS
@@ -914,81 +914,80 @@ Show # $type->decorators->rareeg $tier->corruptedraresimplicit !exotics_corrupth
 #===============================================================================================================
 # !! Waypoint c3.exotic.state.ecocraft : "High Value Crafting Bases" : "Crafting"
 
-Show # %D9 $type->endgame->normalcraft->economy $tier->group1t1 !itemproperty_aecocraft
-	Mirrored False
-	Corrupted False
-	ItemLevel >= 82
-	Rarity Normal
-	BaseType == "Ancestral Tiara" "Desolate Crossbow" "Gemini Bow" "Kamasan Tiara" "Obliterator Bow" "Primed Quiver" "Ritual Dagger" "Sleek Jacket" "Storm Dagger" "Vile Robe" "Warlord Cuirass"
-	SetFontSize 45
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 127 127 255
-	SetBackgroundColor 65 0 0
-	PlayAlertSound 1 300
-	PlayEffect Red
-	MinimapIcon 0 Red Diamond
+#Show # %D9 $type->endgame->normalcraft->economy $tier->group1t1 !itemproperty_aecocraft
+#	Mirrored False
+#	Corrupted False
+#	ItemLevel >= 82
+#	Rarity Normal
+#	BaseType == "Ancestral Tiara" "Desolate Crossbow" "Gemini Bow" "Kamasan Tiara" "Obliterator Bow" "Primed Quiver" "Ritual Dagger" "Sleek Jacket" "Storm Dagger" "Vile Robe" "Warlord Cuirass"
+#	SetFontSize 45
+#	SetTextColor 255 255 255 255
+#	SetBorderColor 255 127 127 255
+#	SetBackgroundColor 65 0 0
+#	PlayAlertSound 1 300
+#	PlayEffect Red
+#	MinimapIcon 0 Red Diamond
 
-Show # %D7 $type->endgame->normalcraft->economy $tier->group1t2 !itemproperty_becocraft
-	Mirrored False
-	Corrupted False
-	ItemLevel >= 82
-	Rarity Normal
-	BaseType == "Blacksteel Sabatons" "Drakeskin Boots" "Gemini Crossbow" "Mechanised Trap"
-	SetFontSize 40
-	SetBorderColor 255 127 127
-	SetBackgroundColor 20 20 0 255
-	PlayAlertSound 3 300
-	PlayEffect Yellow
-	MinimapIcon 1 Yellow Diamond
+#Show # %D7 $type->endgame->normalcraft->economy $tier->group1t2 !itemproperty_becocraft
+#	Mirrored False
+#	Corrupted False
+#	ItemLevel >= 82
+#	Rarity Normal
+#	BaseType == "Blacksteel Sabatons" "Drakeskin Boots" "Gemini Crossbow" "Mechanised Trap"
+#	SetFontSize 40
+#	SetBorderColor 255 127 127
+#	SetBackgroundColor 20 20 0 255
+#	PlayAlertSound 3 300
+#	PlayEffect Yellow
+#	MinimapIcon 1 Yellow Diamond
 
-Show # %D9 $type->endgame->normalcraft->economy $tier->group2t1 !itemproperty_aecocraft
-	Mirrored False
-	Corrupted False
-	ItemLevel >= 81
-	Rarity Normal
-	BaseType == "Ritual Dagger" "Solar Amulet" "Spectral Kris" "Tawhoan Tower Shield" "Vaal Mitts"
-	SetFontSize 45
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 127 127 255
-	SetBackgroundColor 65 0 0
-	PlayAlertSound 1 300
-	PlayEffect Red
-	MinimapIcon 0 Red Diamond
+#Show # %D9 $type->endgame->normalcraft->economy $tier->group2t1 !itemproperty_aecocraft
+#	Mirrored False
+#	Corrupted False
+#	ItemLevel >= 81
+#	Rarity Normal
+#	BaseType == "Ritual Dagger" "Solar Amulet" "Spectral Kris" "Tawhoan Tower Shield" "Vaal Mitts"
+#	SetFontSize 45
+#	SetTextColor 255 255 255 255
+#	SetBorderColor 255 127 127 255
+#	SetBackgroundColor 65 0 0
+#	PlayAlertSound 1 300
+#	PlayEffect Red
+#	MinimapIcon 0 Red Diamond
 
-Show # %D6 $type->endgame->normalcraft->economy $tier->group2t2 !itemproperty_becocraft
-	Mirrored False
-	Corrupted False
-	ItemLevel >= 81
-	Rarity Normal
-	BaseType == "Amethyst Ring" "Ancestral Tiara" "Crescent Dagger" "Falconer's Jacket" "Gold Amulet" "Gold Ring" "Golden Charm" "Kamasan Tiara" "Masterwork Trap" "Midnight Dirk" "Obliterator Bow" "Ornate Knife" "Ornate Mitts" "Prismatic Ring" "Ruby Ring" "Sapphire Ring" "Siege Crossbow" "Slipstrike Vest" "Storm Dagger" "Tasalian Greaves" "Thawing Charm" "Tyrant Blade" "Vaal Greaves" "Vile Robe" "Warlord Cuirass" "Warmonger Bow"
-	SetFontSize 40
-	SetBorderColor 255 127 127
-	SetBackgroundColor 20 20 0 255
-	PlayAlertSound 3 300
-	PlayEffect Yellow
-	MinimapIcon 1 Yellow Diamond
+#Show # %D6 $type->endgame->normalcraft->economy $tier->group2t2 !itemproperty_becocraft
+#	Mirrored False
+#	Corrupted False
+#	ItemLevel >= 81
+#	Rarity Normal
+#	BaseType == "Amethyst Ring" "Ancestral Tiara" "Crescent Dagger" "Falconer's Jacket" "Gold Amulet" "Gold Ring" "Golden Charm" "Kamasan Tiara" "Masterwork Trap" "Midnight Dirk" "Obliterator Bow" "Ornate Knife" "Ornate Mitts" "Prismatic Ring" "Ruby Ring" "Sapphire Ring" "Siege Crossbow" "Slipstrike Vest" "Storm Dagger" "Tasalian Greaves" "Thawing Charm" "Tyrant Blade" "Vaal Greaves" "Vile Robe" "Warlord Cuirass" "Warmonger Bow"
+#	SetFontSize 40
+#	SetBorderColor 255 127 127
+#	SetBackgroundColor 20 20 0 255
+#	PlayAlertSound 3 300
+#	PlayEffect Yellow
+#	MinimapIcon 1 Yellow Diamond
 
-Show # %D6 $type->endgame->normalcraft->economy $tier->group3t2 !itemproperty_becocraft
-	Mirrored False
-	Corrupted False
-	ItemLevel >= 79
-	Rarity Normal
-	BaseType == "Dousing Charm" "Gold Amulet" "Gold Ring" "Guardian Bow" "Prismatic Ring" "Ruby Ring" "Sapphire Ring" "Tawhoan Tower Shield" "Thawing Charm" "Topaz Ring" "Vaal Tower Shield"
-	SetFontSize 40
-	SetBorderColor 255 127 127
-	SetBackgroundColor 20 20 0 255
-	PlayAlertSound 3 300
-	PlayEffect Yellow
-	MinimapIcon 1 Yellow Diamond
+#Show # %D6 $type->endgame->normalcraft->economy $tier->group3t2 !itemproperty_becocraft
+#	Mirrored False
+#	Corrupted False
+#	ItemLevel >= 79
+#	Rarity Normal
+#	BaseType == "Dousing Charm" "Gold Amulet" "Gold Ring" "Guardian Bow" "Prismatic Ring" "Ruby Ring" "Sapphire Ring" "Tawhoan Tower Shield" "Thawing Charm" "Topaz Ring" "Vaal Tower Shield"
+#	SetFontSize 40
+#	SetBorderColor 255 127 127
+#	SetBackgroundColor 20 20 0 255
+#	PlayAlertSound 3 300
+#	PlayEffect Yellow
+#	MinimapIcon 1 Yellow Diamond
 
 #===============================================================================================================
 # [[0800]] High Unidentified Mod Tier
 #===============================================================================================================
 # !! Waypoint c3.exotic.state.hightier : "Rare items with Mod Tier" : "ModTierRare"
 
-Show # [CUSTOM] 女巫人魚｜T2-T3 高階未鑑定單手法杖 (追 +4 冰冷/全法術＋%更多法傷＋高魔＋觸發元素解放!)
-	UnidentifiedItemTier >= 2
-	UnidentifiedItemTier <= 3
+Show # [CUSTOM] 女巫人魚｜T3–T5 高階未鑑定單手法杖 (追 +4 冰冷/全法術＋%更多法傷＋高魔＋觸發元素解放!)
+	UnidentifiedItemTier >= 3
 	Rarity Rare
 	AreaLevel >= 65
 	Class == "Wands"
@@ -1000,9 +999,8 @@ Show # [CUSTOM] 女巫人魚｜T2-T3 高階未鑑定單手法杖 (追 +4 冰冷/
 	PlayEffect Purple
 	MinimapIcon 0 Purple Hexagon
 
-Show # [CUSTOM] 女巫人魚｜T2-T3 高階未鑑定副手畢業基底：時序權杖 (追 160+ 高精魂/魔力/魔力回復率!)
-	UnidentifiedItemTier >= 2
-	UnidentifiedItemTier <= 3
+Show # [CUSTOM] 女巫人魚｜T3–T5 高階未鑑定副手畢業基底：時序權杖 (追 160+ 高精魂/魔力/魔力回復率!)
+	UnidentifiedItemTier >= 3
 	Rarity Rare
 	AreaLevel >= 65
 	BaseType == "Chronal Sceptre"
@@ -1014,9 +1012,8 @@ Show # [CUSTOM] 女巫人魚｜T2-T3 高階未鑑定副手畢業基底：時序�
 	PlayEffect Purple
 	MinimapIcon 0 Purple Hexagon
 
-Show # [CUSTOM] 女巫人魚｜T2-T3 高階未鑑定純 ES 頭/胸/鞋 (已刪手套! 含 Vile Robe / 奔流之衣 50%回魔 / 羽絨之衣 魔力承傷)
-	UnidentifiedItemTier >= 2
-	UnidentifiedItemTier <= 3
+Show # [CUSTOM] 女巫人魚｜T3–T5 高階未鑑定純 ES 頭/胸/鞋 (已刪手套! 含 Vile Robe / 奔流之衣 50%回魔 / 羽絨之衣 魔力承傷)
+	UnidentifiedItemTier >= 3
 	Rarity Rare
 	AreaLevel >= 65
 	Class == "Body Armours" "Helmets" "Boots"
@@ -1032,9 +1029,8 @@ Show # [CUSTOM] 女巫人魚｜T2-T3 高階未鑑定純 ES 頭/胸/鞋 (已刪�
 	PlayEffect Purple
 	MinimapIcon 0 Purple Hexagon
 
-Show # [CUSTOM] 女巫人魚｜T2-T3 高階未鑑定畢業飾品 (已刪腰帶/施速戒/力量項鍊! 追高精魂/高魔/智慧/滿三抗)
-	UnidentifiedItemTier >= 2
-	UnidentifiedItemTier <= 3
+Show # [CUSTOM] 女巫人魚｜T3–T5 高階未鑑定畢業飾品 (已刪腰帶/施速戒/力量項鍊! 追高精魂/高魔/智慧/滿三抗)
+	UnidentifiedItemTier >= 3
 	Rarity Rare
 	AreaLevel >= 65
 	BaseType == "Solar Amulet" "Azure Amulet" "Lapis Amulet" "Stellar Amulet" "Lunar Amulet" "Breach Ring" "Lazuli Ring" "Prismatic Ring" "Amethyst Ring" "Ruby Ring" "Sapphire Ring" "Topaz Ring" "Unset Ring"
@@ -1046,106 +1042,32 @@ Show # [CUSTOM] 女巫人魚｜T2-T3 高階未鑑定畢業飾品 (已刪腰帶/�
 	PlayEffect Purple
 	MinimapIcon 0 Purple Hexagon
 
-Show # [CUSTOM] 女巫人魚｜T3 高勝率未鑑定畢業藍裝：全單手法杖 (雙高詞直接上高階精髓/重組器!)
-	UnidentifiedItemTier == 3
-	Rarity Magic
-	AreaLevel >= 65
-	Class == "Wands"
-	SetFontSize 42
-	SetTextColor 125 228 255 255
-	SetBorderColor 165 110 255 255
-	SetBackgroundColor 24 14 68 242
-	PlayAlertSound 2 220
-	PlayEffect Purple Temp
-	MinimapIcon 2 Purple Hexagon
 
-Show # [CUSTOM] 女巫人魚｜T3 高勝率未鑑定畢業藍裝：時序權杖 / 核心精魂魔力項鍊與戒指
-	UnidentifiedItemTier == 3
-	Rarity Magic
-	AreaLevel >= 65
-	BaseType == "Chronal Sceptre" "Solar Amulet" "Azure Amulet" "Lapis Amulet" "Stellar Amulet" "Lunar Amulet" "Breach Ring" "Lazuli Ring" "Prismatic Ring" "Amethyst Ring" "Ruby Ring" "Sapphire Ring" "Topaz Ring" "Unset Ring"
-	SetFontSize 42
-	SetTextColor 125 228 255 255
-	SetBorderColor 165 110 255 255
-	SetBackgroundColor 24 14 68 242
-	PlayAlertSound 2 220
-	PlayEffect Purple Temp
-	MinimapIcon 2 Purple Hexagon
+#Show # %D7 $type->ut->rare $tier->gear5a !exotics_btier
+#	UnidentifiedItemTier >= 5
+#	Rarity Rare
+#	BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
+#	AreaLevel >= 65
+#	SetFontSize 45
+#	SetTextColor 255 224 102 255
+#	SetBorderColor 0 240 190 255
+#	SetBackgroundColor 31 27 16 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 0 Blue Diamond
 
-Show # [CUSTOM] 女巫人魚｜T3 高勝率未鑑定畢業藍裝：純 ES 頭/胸/鞋 (賭雙 T1 ES 轉魔或 35% 跑速鞋!)
-	UnidentifiedItemTier == 3
-	Rarity Magic
-	AreaLevel >= 65
-	Class == "Body Armours" "Helmets" "Boots"
-	BaseEnergyShield > 0
-	BaseEvasion 0
-	BaseArmour 0
-	BaseType == "Vile Robe" "Flowing Raiment" "Feathered Raiment" "Ancestral Tiara" "Kamasan Tiara" "Sekhema Sandals" "Sandsworn Sandals"
-	SetFontSize 42
-	SetTextColor 125 228 255 255
-	SetBorderColor 165 110 255 255
-	SetBackgroundColor 24 14 68 242
-	PlayAlertSound 2 220
-	PlayEffect Purple Temp
-	MinimapIcon 2 Purple Hexagon
-
-Show # [CUSTOM] 跨角收倉｜女獵人 T2-T3 高階未鑑定長矛與權杖
-	UnidentifiedItemTier >= 2
-	UnidentifiedItemTier <= 3
-	Rarity Rare
-	AreaLevel >= 65
-	BaseType == "Akoyan Spear" "Flying Spear" "Grand Spear" "Soaring Spear" "Spiked Spear" "Stalking Spear" "Temple Spear" "Pronged Spear" "Orichalcum Spear" "Guardian Spear" "Seaglass Spear" "Forked Spear" "Omen Sceptre" "Rattling Sceptre" "Stoic Sceptre" "Shrine Sceptre"
-	SetFontSize 45
-	SetTextColor 220 255 232 255
-	SetBorderColor 50 245 140 255
-	SetBackgroundColor 8 68 42 250
-	PlayAlertSound 2 300
-	PlayEffect Green
-	MinimapIcon 0 Green Triangle
-
-Show # [CUSTOM] 跨角收倉｜女獵人 T3 高階未鑑定 T1 閃避護盾防具
-	UnidentifiedItemTier == 3
-	Rarity Rare
-	AreaLevel >= 65
-	Class == "Body Armours" "Boots" "Gloves" "Helmets"
-	BaseEnergyShield > 0
-	BaseEvasion > 0
-	BaseArmour 0
-	BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
-	SetFontSize 45
-	SetTextColor 220 255 232 255
-	SetBorderColor 50 245 140 255
-	SetBackgroundColor 8 68 42 250
-	PlayAlertSound 2 300
-	PlayEffect Green
-	MinimapIcon 0 Green Triangle
-
-
-Show # %D7 $type->ut->rare $tier->gear5a !exotics_btier
-	UnidentifiedItemTier >= 5
-	Rarity Rare
-	BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
-	AreaLevel >= 65
-	SetFontSize 45
-	SetTextColor 255 224 102 255
-	SetBorderColor 0 240 190 255
-	SetBackgroundColor 31 27 16 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 0 Blue Diamond
-
-Show # %D5 $type->ut->rare $tier->gear4a !exotics_btier
-UnidentifiedItemTier >= 4
-Rarity Rare
-BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
-AreaLevel >= 65
-SetFontSize 45
-SetTextColor 255 224 102 255
-SetBorderColor 0 240 190 255
-SetBackgroundColor 31 27 16 255
-PlayAlertSound 3 300
-PlayEffect Blue
-MinimapIcon 0 Blue Diamond
+#Show # %D5 $type->ut->rare $tier->gear4a !exotics_btier
+#UnidentifiedItemTier >= 4
+#Rarity Rare
+#BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
+#AreaLevel >= 65
+#SetFontSize 45
+#SetTextColor 255 224 102 255
+#SetBorderColor 0 240 190 255
+#SetBackgroundColor 31 27 16 255
+#PlayAlertSound 3 300
+#PlayEffect Blue
+#MinimapIcon 0 Blue Diamond
 
 #Show # %D5 $type->ut->rare $tier->gear3a !exotics_ctier
 #UnidentifiedItemTier >= 3
@@ -1169,29 +1091,29 @@ MinimapIcon 0 Blue Diamond
 #SetTextColor 202 188 70 255
 #SetBorderColor 220 220 220 0
 
-Show # %D6 $type->ut->rare $tier->gear5b !exotics_ctier
-	UnidentifiedItemTier >= 5
-	Rarity Rare
-	BaseType == "Abyssal Cuirass" "Acrid Wand" "Aegis Quarterstaff" "Akoyan Club" "Ancient Buckler" "Ancient Cuffs" "Apostle Leggings" "Ashbark Talisman" "Attuned Wand" "Austere Garb" "Barbed Bracers" "Baroque Targe" "Cavalry Boots" "Champion Helm" "Charmed Shoes" "Chronal Sceptre" "Cinched Boots" "Cinquedea" "Clasped Sceptre" "Commander Gauntlets" "Cryptic Helm" "Cultist Gauntlets" "Death Mantle" "Desert Cap" "Divine Crown" "Dragonscale Boots" "Dreaming Quarterstaff" "Elegant Crossbow" "Elegant Wraps" "Extravagant Crossbow" "Fanatic Bow" "Fang Talisman" "Faridun Mask" "Feathered Raiment" "Flexed Crossbow" "Flowing Raiment" "Fortified Hammer" "Fortress Sabatons" "Fortress Tower Shield" "Frigid Wand" "Fungal Talisman" "Gemini Crossbow" "Gleaming Cuffs" "Grand Bracers" "Grand Spear" "Guardian Bow" "Heavy Trap" "Holy Longsword" "Hook Trap" "Kamasan Tiara" "Khanda" "Leyline Focus" "Luxurious Slippers" "Masked Greathelm" "Masterwork Trap" "Midnight Dirk" "Molten Shortsword" "Noble Sabatons" "Opulent Gloves" "Ornate Greaves" "Ornate Knife" "Ornate Mitts" "Ornate Plate" "Overclad Armour" "Paragon Greathelm" "Penetrating Quiver" "Quickslip Shoes" "Rambler Jacket" "Reaping Staff" "Rending Staff" "Roaring Staff" "Ruination Maul" "Sacramental Robe" "Sacred Focus" "Saintly Crown" "Sanctified Staff" "Sandsworn Sandals" "Searing Wand" "Seastorm Mantle" "Siphoning Wand" "Soaring Mask" "Soaring Spear" "Soaring Targe" "Sorcerous Tiara" "Spectral Kris" "Spiked Spear" "Stalking Bracers" "Stalking Spear" "Stoic Sceptre" "Strife Pick" "Striking Quarterstaff" "Swiftstalker Coat" "Tawhoan Greatclub" "Temple Spear" "Temporal Blade" "Thane Mail" "Thunder Talisman" "Trapper Hood" "Utzaal Cuirass" "Vaal Crest Shield" "Vaal Gloves" "Vaal Greaves" "Vaal Mitts" "Vaal Tower Shield" "Vaal Wraps" "Vampiric Sword" "Visceral Quiver" "Volant Quiver" "Voltaic Staff" "Warlock Leggings" "Woven Cap" "Wrath Sceptre" "Wyrmscale Coat"
-	AreaLevel >= 65
-	SetFontSize 45
-	SetTextColor 255 224 102 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 1 Blue Diamond
-SetBackgroundColor 31 27 16 255
+#Show # %D6 $type->ut->rare $tier->gear5b !exotics_ctier
+#	UnidentifiedItemTier >= 5
+#	Rarity Rare
+#	BaseType == "Abyssal Cuirass" "Acrid Wand" "Aegis Quarterstaff" "Akoyan Club" "Ancient Buckler" "Ancient Cuffs" "Apostle Leggings" "Ashbark Talisman" "Attuned Wand" "Austere Garb" "Barbed Bracers" "Baroque Targe" "Cavalry Boots" "Champion Helm" "Charmed Shoes" "Chronal Sceptre" "Cinched Boots" "Cinquedea" "Clasped Sceptre" "Commander Gauntlets" "Cryptic Helm" "Cultist Gauntlets" "Death Mantle" "Desert Cap" "Divine Crown" "Dragonscale Boots" "Dreaming Quarterstaff" "Elegant Crossbow" "Elegant Wraps" "Extravagant Crossbow" "Fanatic Bow" "Fang Talisman" "Faridun Mask" "Feathered Raiment" "Flexed Crossbow" "Flowing Raiment" "Fortified Hammer" "Fortress Sabatons" "Fortress Tower Shield" "Frigid Wand" "Fungal Talisman" "Gemini Crossbow" "Gleaming Cuffs" "Grand Bracers" "Grand Spear" "Guardian Bow" "Heavy Trap" "Holy Longsword" "Hook Trap" "Kamasan Tiara" "Khanda" "Leyline Focus" "Luxurious Slippers" "Masked Greathelm" "Masterwork Trap" "Midnight Dirk" "Molten Shortsword" "Noble Sabatons" "Opulent Gloves" "Ornate Greaves" "Ornate Knife" "Ornate Mitts" "Ornate Plate" "Overclad Armour" "Paragon Greathelm" "Penetrating Quiver" "Quickslip Shoes" "Rambler Jacket" "Reaping Staff" "Rending Staff" "Roaring Staff" "Ruination Maul" "Sacramental Robe" "Sacred Focus" "Saintly Crown" "Sanctified Staff" "Sandsworn Sandals" "Searing Wand" "Seastorm Mantle" "Siphoning Wand" "Soaring Mask" "Soaring Spear" "Soaring Targe" "Sorcerous Tiara" "Spectral Kris" "Spiked Spear" "Stalking Bracers" "Stalking Spear" "Stoic Sceptre" "Strife Pick" "Striking Quarterstaff" "Swiftstalker Coat" "Tawhoan Greatclub" "Temple Spear" "Temporal Blade" "Thane Mail" "Thunder Talisman" "Trapper Hood" "Utzaal Cuirass" "Vaal Crest Shield" "Vaal Gloves" "Vaal Greaves" "Vaal Mitts" "Vaal Tower Shield" "Vaal Wraps" "Vampiric Sword" "Visceral Quiver" "Volant Quiver" "Voltaic Staff" "Warlock Leggings" "Woven Cap" "Wrath Sceptre" "Wyrmscale Coat"
+#	AreaLevel >= 65
+#	SetFontSize 45
+#	SetTextColor 255 224 102 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 1 Blue Diamond
+#SetBackgroundColor 31 27 16 255
 
-Show # %D5 $type->ut->rare $tier->gear4b !exotics_ctier
-UnidentifiedItemTier >= 4
-Rarity Rare
-BaseType == "Abyssal Cuirass" "Acrid Wand" "Aegis Quarterstaff" "Akoyan Club" "Ancient Buckler" "Ancient Cuffs" "Apostle Leggings" "Ashbark Talisman" "Attuned Wand" "Austere Garb" "Barbed Bracers" "Baroque Targe" "Cavalry Boots" "Champion Helm" "Charmed Shoes" "Chronal Sceptre" "Cinched Boots" "Cinquedea" "Clasped Sceptre" "Commander Gauntlets" "Cryptic Helm" "Cultist Gauntlets" "Death Mantle" "Desert Cap" "Divine Crown" "Dragonscale Boots" "Dreaming Quarterstaff" "Elegant Crossbow" "Elegant Wraps" "Extravagant Crossbow" "Fanatic Bow" "Fang Talisman" "Faridun Mask" "Feathered Raiment" "Flexed Crossbow" "Flowing Raiment" "Fortified Hammer" "Fortress Sabatons" "Fortress Tower Shield" "Frigid Wand" "Fungal Talisman" "Gemini Crossbow" "Gleaming Cuffs" "Grand Bracers" "Grand Spear" "Guardian Bow" "Heavy Trap" "Holy Longsword" "Hook Trap" "Kamasan Tiara" "Khanda" "Leyline Focus" "Luxurious Slippers" "Masked Greathelm" "Masterwork Trap" "Midnight Dirk" "Molten Shortsword" "Noble Sabatons" "Opulent Gloves" "Ornate Greaves" "Ornate Knife" "Ornate Mitts" "Ornate Plate" "Overclad Armour" "Paragon Greathelm" "Penetrating Quiver" "Quickslip Shoes" "Rambler Jacket" "Reaping Staff" "Rending Staff" "Roaring Staff" "Ruination Maul" "Sacramental Robe" "Sacred Focus" "Saintly Crown" "Sanctified Staff" "Sandsworn Sandals" "Searing Wand" "Seastorm Mantle" "Siphoning Wand" "Soaring Mask" "Soaring Spear" "Soaring Targe" "Sorcerous Tiara" "Spectral Kris" "Spiked Spear" "Stalking Bracers" "Stalking Spear" "Stoic Sceptre" "Strife Pick" "Striking Quarterstaff" "Swiftstalker Coat" "Tawhoan Greatclub" "Temple Spear" "Temporal Blade" "Thane Mail" "Thunder Talisman" "Trapper Hood" "Utzaal Cuirass" "Vaal Crest Shield" "Vaal Gloves" "Vaal Greaves" "Vaal Mitts" "Vaal Tower Shield" "Vaal Wraps" "Vampiric Sword" "Visceral Quiver" "Volant Quiver" "Voltaic Staff" "Warlock Leggings" "Woven Cap" "Wrath Sceptre" "Wyrmscale Coat"
-AreaLevel >= 65
-SetFontSize 44
-SetTextColor 255 210 78 255
-PlayAlertSound 3 300
-PlayEffect Blue
-MinimapIcon 1 Blue Diamond
-SetBackgroundColor 31 27 16 255
+#Show # %D5 $type->ut->rare $tier->gear4b !exotics_ctier
+#UnidentifiedItemTier >= 4
+#Rarity Rare
+#BaseType == "Abyssal Cuirass" "Acrid Wand" "Aegis Quarterstaff" "Akoyan Club" "Ancient Buckler" "Ancient Cuffs" "Apostle Leggings" "Ashbark Talisman" "Attuned Wand" "Austere Garb" "Barbed Bracers" "Baroque Targe" "Cavalry Boots" "Champion Helm" "Charmed Shoes" "Chronal Sceptre" "Cinched Boots" "Cinquedea" "Clasped Sceptre" "Commander Gauntlets" "Cryptic Helm" "Cultist Gauntlets" "Death Mantle" "Desert Cap" "Divine Crown" "Dragonscale Boots" "Dreaming Quarterstaff" "Elegant Crossbow" "Elegant Wraps" "Extravagant Crossbow" "Fanatic Bow" "Fang Talisman" "Faridun Mask" "Feathered Raiment" "Flexed Crossbow" "Flowing Raiment" "Fortified Hammer" "Fortress Sabatons" "Fortress Tower Shield" "Frigid Wand" "Fungal Talisman" "Gemini Crossbow" "Gleaming Cuffs" "Grand Bracers" "Grand Spear" "Guardian Bow" "Heavy Trap" "Holy Longsword" "Hook Trap" "Kamasan Tiara" "Khanda" "Leyline Focus" "Luxurious Slippers" "Masked Greathelm" "Masterwork Trap" "Midnight Dirk" "Molten Shortsword" "Noble Sabatons" "Opulent Gloves" "Ornate Greaves" "Ornate Knife" "Ornate Mitts" "Ornate Plate" "Overclad Armour" "Paragon Greathelm" "Penetrating Quiver" "Quickslip Shoes" "Rambler Jacket" "Reaping Staff" "Rending Staff" "Roaring Staff" "Ruination Maul" "Sacramental Robe" "Sacred Focus" "Saintly Crown" "Sanctified Staff" "Sandsworn Sandals" "Searing Wand" "Seastorm Mantle" "Siphoning Wand" "Soaring Mask" "Soaring Spear" "Soaring Targe" "Sorcerous Tiara" "Spectral Kris" "Spiked Spear" "Stalking Bracers" "Stalking Spear" "Stoic Sceptre" "Strife Pick" "Striking Quarterstaff" "Swiftstalker Coat" "Tawhoan Greatclub" "Temple Spear" "Temporal Blade" "Thane Mail" "Thunder Talisman" "Trapper Hood" "Utzaal Cuirass" "Vaal Crest Shield" "Vaal Gloves" "Vaal Greaves" "Vaal Mitts" "Vaal Tower Shield" "Vaal Wraps" "Vampiric Sword" "Visceral Quiver" "Volant Quiver" "Voltaic Staff" "Warlock Leggings" "Woven Cap" "Wrath Sceptre" "Wyrmscale Coat"
+#AreaLevel >= 65
+#SetFontSize 44
+#SetTextColor 255 210 78 255
+#PlayAlertSound 3 300
+#PlayEffect Blue
+#MinimapIcon 1 Blue Diamond
+#SetBackgroundColor 31 27 16 255
 
 #Show # %D4 $type->ut->rare $tier->gear3b !gear_highlightedsize
 #	UnidentifiedItemTier >= 3
@@ -1213,29 +1135,29 @@ SetBackgroundColor 31 27 16 255
 #SetTextColor 202 188 70 255
 #SetBorderColor 220 220 220 0
 
-Show # %D5 $type->ut->rare $tier->gear5c !exotics_ctier
-	UnidentifiedItemTier >= 5
-	Rarity Rare
-	BaseType == "Adorned Coat" "Adorned Gloves" "Aegis Buckler" "Aeonic Quarterstaff" "Amphora Trap" "Anvil Maul" "Arcane Raiment" "Archon Crown" "Arsonist's Trap" "Ashen Staff" "Assassin Garb" "Belted Coat" "Blacksteel Tower Shield" "Bladed Shoes" "Bold Sabatons" "Bone Wand" "Bound Cuffs" "Bound Sandals" "Brigand Mask" "Bulwark Greaves" "Chieftain Bow" "Condemned Talisman" "Conqueror Plate" "Corvus Mantle" "Covert Hood" "Crown Mace" "Death Mask" "Destroyer Mitts" "Druidic Crown" "Druidic Focus" "Druidic Staff" "Elaborate Sandals" "Embroidered Boots" "Engraved Bracers" "Engraved Crossbow" "Enlightened Robe" "Faithful Leggings" "Flanged Mace" "Gallant Helm" "Gelid Staff" "Goliath Greathelm" "Grand Targe" "Greatsword" "Grim Gloves" "Guardian Greathelm" "Guardian Spear" "Gutspike Buckler" "Hardened Bracers" "Heroic Armour" "Honed Dagger" "Infernal Crossbow" "Intricate Crest Shield" "Intricate Crossbow" "Ironwood Greathammer" "Kalguuran Shortsword" "Knightly Mitts" "Leatherplate Boots" "Lethal Trap" "Lithe Blade" "Lunar Quarterstaff" "Machete" "Magus Tiara" "Maji Platemail" "Mammoth Targe" "Molten Hammer" "Oracular Focus" "Orichalcum Spear" "Ornate Buckler" "Ornate Gauntlets" "Ornate Longsword" "Pearl Buckler" "Pious Leggings" "Pious Quarterstaff" "Plate Piercer" "Plumed Cap" "Pronged Spear" "Pyrophyte Staff" "Righteous Cuffs" "Royal Tower Shield" "Sabre" "Sacred Maul" "Seaglass Spear" "Sekheman Crest Shield" "Shrine Sceptre" "Signet Cuffs" "Skycrown Tiara" "Spiny Talisman" "Steelmail Gauntlets" "Stout Crossbow" "Totemic Greaves" "Tournament Mail" "Toxic Quiver" "Two-Point Quiver" "Umbral Garb" "Utility Wraps" "Venerated Mantle" "Veteran Sabatons" "Volatile Wand" "Wanderer Shoes" "War Wraps" "Warbow" "Warded Helm" "Warmonger Greathelm" "Wildwood Talisman" "Zenith Vestments"
-	AreaLevel >= 65
-	SetFontSize 44
-	SetTextColor 255 210 78 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 1 Blue Diamond
-SetBackgroundColor 31 27 16 255
+#Show # %D5 $type->ut->rare $tier->gear5c !exotics_ctier
+#	UnidentifiedItemTier >= 5
+#	Rarity Rare
+#	BaseType == "Adorned Coat" "Adorned Gloves" "Aegis Buckler" "Aeonic Quarterstaff" "Amphora Trap" "Anvil Maul" "Arcane Raiment" "Archon Crown" "Arsonist's Trap" "Ashen Staff" "Assassin Garb" "Belted Coat" "Blacksteel Tower Shield" "Bladed Shoes" "Bold Sabatons" "Bone Wand" "Bound Cuffs" "Bound Sandals" "Brigand Mask" "Bulwark Greaves" "Chieftain Bow" "Condemned Talisman" "Conqueror Plate" "Corvus Mantle" "Covert Hood" "Crown Mace" "Death Mask" "Destroyer Mitts" "Druidic Crown" "Druidic Focus" "Druidic Staff" "Elaborate Sandals" "Embroidered Boots" "Engraved Bracers" "Engraved Crossbow" "Enlightened Robe" "Faithful Leggings" "Flanged Mace" "Gallant Helm" "Gelid Staff" "Goliath Greathelm" "Grand Targe" "Greatsword" "Grim Gloves" "Guardian Greathelm" "Guardian Spear" "Gutspike Buckler" "Hardened Bracers" "Heroic Armour" "Honed Dagger" "Infernal Crossbow" "Intricate Crest Shield" "Intricate Crossbow" "Ironwood Greathammer" "Kalguuran Shortsword" "Knightly Mitts" "Leatherplate Boots" "Lethal Trap" "Lithe Blade" "Lunar Quarterstaff" "Machete" "Magus Tiara" "Maji Platemail" "Mammoth Targe" "Molten Hammer" "Oracular Focus" "Orichalcum Spear" "Ornate Buckler" "Ornate Gauntlets" "Ornate Longsword" "Pearl Buckler" "Pious Leggings" "Pious Quarterstaff" "Plate Piercer" "Plumed Cap" "Pronged Spear" "Pyrophyte Staff" "Righteous Cuffs" "Royal Tower Shield" "Sabre" "Sacred Maul" "Seaglass Spear" "Sekheman Crest Shield" "Shrine Sceptre" "Signet Cuffs" "Skycrown Tiara" "Spiny Talisman" "Steelmail Gauntlets" "Stout Crossbow" "Totemic Greaves" "Tournament Mail" "Toxic Quiver" "Two-Point Quiver" "Umbral Garb" "Utility Wraps" "Venerated Mantle" "Veteran Sabatons" "Volatile Wand" "Wanderer Shoes" "War Wraps" "Warbow" "Warded Helm" "Warmonger Greathelm" "Wildwood Talisman" "Zenith Vestments"
+#	AreaLevel >= 65
+#	SetFontSize 44
+#	SetTextColor 255 210 78 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 1 Blue Diamond
+#SetBackgroundColor 31 27 16 255
 
-Show # %D4 $type->ut->rare $tier->gear4c !exotics_ctier
-UnidentifiedItemTier >= 4
-Rarity Rare
-BaseType == "Adorned Coat" "Adorned Gloves" "Aegis Buckler" "Aeonic Quarterstaff" "Amphora Trap" "Anvil Maul" "Arcane Raiment" "Archon Crown" "Arsonist's Trap" "Ashen Staff" "Assassin Garb" "Belted Coat" "Blacksteel Tower Shield" "Bladed Shoes" "Bold Sabatons" "Bone Wand" "Bound Cuffs" "Bound Sandals" "Brigand Mask" "Bulwark Greaves" "Chieftain Bow" "Condemned Talisman" "Conqueror Plate" "Corvus Mantle" "Covert Hood" "Crown Mace" "Death Mask" "Destroyer Mitts" "Druidic Crown" "Druidic Focus" "Druidic Staff" "Elaborate Sandals" "Embroidered Boots" "Engraved Bracers" "Engraved Crossbow" "Enlightened Robe" "Faithful Leggings" "Flanged Mace" "Gallant Helm" "Gelid Staff" "Goliath Greathelm" "Grand Targe" "Greatsword" "Grim Gloves" "Guardian Greathelm" "Guardian Spear" "Gutspike Buckler" "Hardened Bracers" "Heroic Armour" "Honed Dagger" "Infernal Crossbow" "Intricate Crest Shield" "Intricate Crossbow" "Ironwood Greathammer" "Kalguuran Shortsword" "Knightly Mitts" "Leatherplate Boots" "Lethal Trap" "Lithe Blade" "Lunar Quarterstaff" "Machete" "Magus Tiara" "Maji Platemail" "Mammoth Targe" "Molten Hammer" "Oracular Focus" "Orichalcum Spear" "Ornate Buckler" "Ornate Gauntlets" "Ornate Longsword" "Pearl Buckler" "Pious Leggings" "Pious Quarterstaff" "Plate Piercer" "Plumed Cap" "Pronged Spear" "Pyrophyte Staff" "Righteous Cuffs" "Royal Tower Shield" "Sabre" "Sacred Maul" "Seaglass Spear" "Sekheman Crest Shield" "Shrine Sceptre" "Signet Cuffs" "Skycrown Tiara" "Spiny Talisman" "Steelmail Gauntlets" "Stout Crossbow" "Totemic Greaves" "Tournament Mail" "Toxic Quiver" "Two-Point Quiver" "Umbral Garb" "Utility Wraps" "Venerated Mantle" "Veteran Sabatons" "Volatile Wand" "Wanderer Shoes" "War Wraps" "Warbow" "Warded Helm" "Warmonger Greathelm" "Wildwood Talisman" "Zenith Vestments"
-AreaLevel >= 65
-SetFontSize 44
-SetTextColor 255 210 78 255
-PlayAlertSound 3 300
-PlayEffect Blue
-MinimapIcon 1 Blue Diamond
-SetBackgroundColor 31 27 16 255
+#Show # %D4 $type->ut->rare $tier->gear4c !exotics_ctier
+#UnidentifiedItemTier >= 4
+#Rarity Rare
+#BaseType == "Adorned Coat" "Adorned Gloves" "Aegis Buckler" "Aeonic Quarterstaff" "Amphora Trap" "Anvil Maul" "Arcane Raiment" "Archon Crown" "Arsonist's Trap" "Ashen Staff" "Assassin Garb" "Belted Coat" "Blacksteel Tower Shield" "Bladed Shoes" "Bold Sabatons" "Bone Wand" "Bound Cuffs" "Bound Sandals" "Brigand Mask" "Bulwark Greaves" "Chieftain Bow" "Condemned Talisman" "Conqueror Plate" "Corvus Mantle" "Covert Hood" "Crown Mace" "Death Mask" "Destroyer Mitts" "Druidic Crown" "Druidic Focus" "Druidic Staff" "Elaborate Sandals" "Embroidered Boots" "Engraved Bracers" "Engraved Crossbow" "Enlightened Robe" "Faithful Leggings" "Flanged Mace" "Gallant Helm" "Gelid Staff" "Goliath Greathelm" "Grand Targe" "Greatsword" "Grim Gloves" "Guardian Greathelm" "Guardian Spear" "Gutspike Buckler" "Hardened Bracers" "Heroic Armour" "Honed Dagger" "Infernal Crossbow" "Intricate Crest Shield" "Intricate Crossbow" "Ironwood Greathammer" "Kalguuran Shortsword" "Knightly Mitts" "Leatherplate Boots" "Lethal Trap" "Lithe Blade" "Lunar Quarterstaff" "Machete" "Magus Tiara" "Maji Platemail" "Mammoth Targe" "Molten Hammer" "Oracular Focus" "Orichalcum Spear" "Ornate Buckler" "Ornate Gauntlets" "Ornate Longsword" "Pearl Buckler" "Pious Leggings" "Pious Quarterstaff" "Plate Piercer" "Plumed Cap" "Pronged Spear" "Pyrophyte Staff" "Righteous Cuffs" "Royal Tower Shield" "Sabre" "Sacred Maul" "Seaglass Spear" "Sekheman Crest Shield" "Shrine Sceptre" "Signet Cuffs" "Skycrown Tiara" "Spiny Talisman" "Steelmail Gauntlets" "Stout Crossbow" "Totemic Greaves" "Tournament Mail" "Toxic Quiver" "Two-Point Quiver" "Umbral Garb" "Utility Wraps" "Venerated Mantle" "Veteran Sabatons" "Volatile Wand" "Wanderer Shoes" "War Wraps" "Warbow" "Warded Helm" "Warmonger Greathelm" "Wildwood Talisman" "Zenith Vestments"
+#AreaLevel >= 65
+#SetFontSize 44
+#SetTextColor 255 210 78 255
+#PlayAlertSound 3 300
+#PlayEffect Blue
+#MinimapIcon 1 Blue Diamond
+#SetBackgroundColor 31 27 16 255
 
 #Show # %D3 $type->ut->rare $tier->gear3c !gear_highlightedsize
 #	UnidentifiedItemTier >= 3
@@ -1257,31 +1179,31 @@ SetBackgroundColor 31 27 16 255
 #SetTextColor 202 188 70 255
 #SetBorderColor 220 220 220 0
 
-Show # %D8 $type->ut->rare $tier->j5a !exotics_btier
-	UnidentifiedItemTier >= 5
-	Rarity Rare
-	BaseType == "Amethyst Ring" "Breach Ring" "Prismatic Ring" "Solar Amulet"
-	AreaLevel >= 65
-	SetFontSize 44
-	SetTextColor 217 230 5 255
-	SetBorderColor 215 236 36 255
-	SetBackgroundColor 0 16 27 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 0 Blue Diamond
+#Show # %D8 $type->ut->rare $tier->j5a !exotics_btier
+#	UnidentifiedItemTier >= 5
+#	Rarity Rare
+#	BaseType == "Amethyst Ring" "Breach Ring" "Prismatic Ring" "Solar Amulet"
+#	AreaLevel >= 65
+#	SetFontSize 44
+#	SetTextColor 217 230 5 255
+#	SetBorderColor 215 236 36 255
+#	SetBackgroundColor 0 16 27 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 0 Blue Diamond
 
-Show # %D8 $type->ut->rare $tier->j4a !exotics_btier
-	UnidentifiedItemTier >= 4
-	Rarity Rare
-	BaseType == "Amethyst Ring" "Breach Ring" "Prismatic Ring" "Solar Amulet"
-	AreaLevel >= 65
-	SetFontSize 44
-	SetTextColor 218 229 28 255
-	SetBorderColor 215 236 36 255
-	SetBackgroundColor 0 16 27 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 0 Blue Diamond
+#Show # %D8 $type->ut->rare $tier->j4a !exotics_btier
+#	UnidentifiedItemTier >= 4
+#	Rarity Rare
+#	BaseType == "Amethyst Ring" "Breach Ring" "Prismatic Ring" "Solar Amulet"
+#	AreaLevel >= 65
+#	SetFontSize 44
+#	SetTextColor 218 229 28 255
+#	SetBorderColor 215 236 36 255
+#	SetBackgroundColor 0 16 27 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 0 Blue Diamond
 
 #Show # %D7 $type->ut->rare $tier->j3a !exotics_btier
 #	UnidentifiedItemTier >= 3
@@ -1309,31 +1231,31 @@ Show # %D8 $type->ut->rare $tier->j4a !exotics_btier
 #	PlayEffect Yellow
 #	MinimapIcon 1 Yellow Diamond
 
-Show # %D7 $type->ut->rare $tier->j5b !exotics_btier
-	UnidentifiedItemTier >= 5
-	Rarity Rare
-	BaseType == "Amber Amulet" "Azure Amulet" "Bloodstone Amulet" "Gold Amulet" "Gold Ring" "Jade Amulet" "Lapis Amulet" "Lunar Amulet" "Pearl Ring" "Plate Belt" "Ruby Ring" "Sapphire Ring" "Stellar Amulet" "Topaz Ring" "Unset Ring" "Utility Belt"
-	AreaLevel >= 65
-	SetFontSize 44
-	SetTextColor 218 229 28 255
-	SetBorderColor 215 236 36 255
-	SetBackgroundColor 0 16 27 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 0 Blue Diamond
+#Show # %D7 $type->ut->rare $tier->j5b !exotics_btier
+#	UnidentifiedItemTier >= 5
+#	Rarity Rare
+#	BaseType == "Amber Amulet" "Azure Amulet" "Bloodstone Amulet" "Gold Amulet" "Gold Ring" "Jade Amulet" "Lapis Amulet" "Lunar Amulet" "Pearl Ring" "Plate Belt" "Ruby Ring" "Sapphire Ring" "Stellar Amulet" "Topaz Ring" "Unset Ring" "Utility Belt"
+#	AreaLevel >= 65
+#	SetFontSize 44
+#	SetTextColor 218 229 28 255
+#	SetBorderColor 215 236 36 255
+#	SetBackgroundColor 0 16 27 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 0 Blue Diamond
 
-Show # %D6 $type->ut->rare $tier->j4b !exotics_btier
-	UnidentifiedItemTier >= 4
-	Rarity Rare
-	BaseType == "Amber Amulet" "Azure Amulet" "Bloodstone Amulet" "Gold Amulet" "Gold Ring" "Jade Amulet" "Lapis Amulet" "Lunar Amulet" "Pearl Ring" "Plate Belt" "Ruby Ring" "Sapphire Ring" "Stellar Amulet" "Topaz Ring" "Unset Ring" "Utility Belt"
-	AreaLevel >= 65
-	SetFontSize 44
-	SetTextColor 218 229 28 255
-	SetBorderColor 215 236 36 255
-	SetBackgroundColor 0 16 27 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 0 Blue Diamond
+#Show # %D6 $type->ut->rare $tier->j4b !exotics_btier
+#	UnidentifiedItemTier >= 4
+#	Rarity Rare
+#	BaseType == "Amber Amulet" "Azure Amulet" "Bloodstone Amulet" "Gold Amulet" "Gold Ring" "Jade Amulet" "Lapis Amulet" "Lunar Amulet" "Pearl Ring" "Plate Belt" "Ruby Ring" "Sapphire Ring" "Stellar Amulet" "Topaz Ring" "Unset Ring" "Utility Belt"
+#	AreaLevel >= 65
+#	SetFontSize 44
+#	SetTextColor 218 229 28 255
+#	SetBorderColor 215 236 36 255
+#	SetBackgroundColor 0 16 27 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 0 Blue Diamond
 
 #Show # %D5 $type->ut->rare $tier->j3b !gear_tieredjewellery
 #	UnidentifiedItemTier >= 3
@@ -1361,31 +1283,31 @@ Show # %D6 $type->ut->rare $tier->j4b !exotics_btier
 #	PlayEffect Yellow
 #	MinimapIcon 1 Yellow Diamond
 
-Show # %D7 $type->ut->rare $tier->j5c !exotics_btier
-	UnidentifiedItemTier >= 5
-	Rarity Rare
-	BaseType == "Crimson Amulet" "Double Belt" "Emerald Ring" "Fine Belt" "Heavy Belt" "Iron Ring" "Lazuli Ring" "Long Belt" "Rawhide Belt"
-	AreaLevel >= 65
-	SetFontSize 44
-	SetTextColor 218 229 28 255
-	SetBorderColor 215 236 36 255
-	SetBackgroundColor 0 16 27 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 0 Blue Diamond
+#Show # %D7 $type->ut->rare $tier->j5c !exotics_btier
+#	UnidentifiedItemTier >= 5
+#	Rarity Rare
+#	BaseType == "Crimson Amulet" "Double Belt" "Emerald Ring" "Fine Belt" "Heavy Belt" "Iron Ring" "Lazuli Ring" "Long Belt" "Rawhide Belt"
+#	AreaLevel >= 65
+#	SetFontSize 44
+#	SetTextColor 218 229 28 255
+#	SetBorderColor 215 236 36 255
+#	SetBackgroundColor 0 16 27 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 0 Blue Diamond
 
-Show # %D6 $type->ut->rare $tier->j4c !gear_tieredjewellery
-	UnidentifiedItemTier >= 4
-	Rarity Rare
-	BaseType == "Crimson Amulet" "Double Belt" "Emerald Ring" "Fine Belt" "Heavy Belt" "Iron Ring" "Lazuli Ring" "Long Belt" "Rawhide Belt"
-	AreaLevel >= 65
-	SetFontSize 44
-	SetTextColor 218 225 81 255
-	SetBorderColor 220 220 0
-	SetBackgroundColor 14 14 13 255
-	PlayAlertSound 2 300
-	PlayEffect Yellow
-	MinimapIcon 1 Yellow Diamond
+#Show # %D6 $type->ut->rare $tier->j4c !gear_tieredjewellery
+#	UnidentifiedItemTier >= 4
+#	Rarity Rare
+#	BaseType == "Crimson Amulet" "Double Belt" "Emerald Ring" "Fine Belt" "Heavy Belt" "Iron Ring" "Lazuli Ring" "Long Belt" "Rawhide Belt"
+#	AreaLevel >= 65
+#	SetFontSize 44
+#	SetTextColor 218 225 81 255
+#	SetBorderColor 220 220 0
+#	SetBackgroundColor 14 14 13 255
+#	PlayAlertSound 2 300
+#	PlayEffect Yellow
+#	MinimapIcon 1 Yellow Diamond
 
 #Show # %D5 $type->ut->rare $tier->j3c !gear_tieredjewellery
 #	UnidentifiedItemTier >= 3
@@ -1408,82 +1330,82 @@ Show # %D6 $type->ut->rare $tier->j4c !gear_tieredjewellery
 #	SetBackgroundColor 19 19 19 66
 #SetTextColor 180 192 82 255
 
-Show # %D5 $type->ut->rare $tier->anyremaining5gear !exotics_btier
-	UnidentifiedItemTier >= 5
-	Rarity Rare
-	Class == "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
-	AreaLevel >= 65
-	SetFontSize 44
-	SetTextColor 255 210 78 255
-	SetBorderColor 0 240 190 255
-	SetBackgroundColor 31 27 16 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 0 Blue Diamond
+#Show # %D5 $type->ut->rare $tier->anyremaining5gear !exotics_btier
+#	UnidentifiedItemTier >= 5
+#	Rarity Rare
+#	Class == "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+#	AreaLevel >= 65
+#	SetFontSize 44
+#	SetTextColor 255 210 78 255
+#	SetBorderColor 0 240 190 255
+#	SetBackgroundColor 31 27 16 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 0 Blue Diamond
 
-Show # %D4 $type->ut->rare $tier->anyremaining4gear !exotics_ctier
-	UnidentifiedItemTier >= 4
-	Rarity Rare
-	Class == "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
-	AreaLevel >= 65
-	SetFontSize 42
-	SetTextColor 202 188 70 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 1 Blue Diamond
-SetBackgroundColor 19 19 19 255
+#Show # %D4 $type->ut->rare $tier->anyremaining4gear !exotics_ctier
+#	UnidentifiedItemTier >= 4
+#	Rarity Rare
+#	Class == "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+#	AreaLevel >= 65
+#	SetFontSize 42
+#	SetTextColor 202 188 70 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 1 Blue Diamond
+#SetBackgroundColor 19 19 19 255
 
-Show # %D7 $type->ut->rare $tier->anyremaining5j !exotics_btier
-	UnidentifiedItemTier >= 5
-	Rarity Rare
-	Class == "Amulets" "Belts" "Rings"
-	AreaLevel >= 65
-	SetFontSize 44
-	SetTextColor 218 229 28 255
-	SetBorderColor 215 236 36 255
-	SetBackgroundColor 0 16 27 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 0 Blue Diamond
+#Show # %D7 $type->ut->rare $tier->anyremaining5j !exotics_btier
+#	UnidentifiedItemTier >= 5
+#	Rarity Rare
+#	Class == "Amulets" "Belts" "Rings"
+#	AreaLevel >= 65
+#	SetFontSize 44
+#	SetTextColor 218 229 28 255
+#	SetBorderColor 215 236 36 255
+#	SetBackgroundColor 0 16 27 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 0 Blue Diamond
 
-Show # %D6 $type->ut->rare $tier->anyremaining4j !gear_tieredjewellery
-	UnidentifiedItemTier >= 4
-	Rarity Rare
-	Class == "Amulets" "Belts" "Rings"
-	AreaLevel >= 65
-	SetFontSize 42
-	SetTextColor 180 185 56 255
-	SetBackgroundColor 19 19 19 255
-	PlayAlertSound 2 300
-	PlayEffect Yellow
-	MinimapIcon 1 Yellow Diamond
+#Show # %D6 $type->ut->rare $tier->anyremaining4j !gear_tieredjewellery
+#	UnidentifiedItemTier >= 4
+#	Rarity Rare
+#	Class == "Amulets" "Belts" "Rings"
+#	AreaLevel >= 65
+#	SetFontSize 42
+#	SetTextColor 180 185 56 255
+#	SetBackgroundColor 19 19 19 255
+#	PlayAlertSound 2 300
+#	PlayEffect Yellow
+#	MinimapIcon 1 Yellow Diamond
 
 # !! Waypoint c3.exotic.state.hightierMagic : "Magic items with Mod Tier" : "ModTierMagic"
 
-Show # %D8 $type->ut->magic $tier->gear5a !exotics_btier
-	UnidentifiedItemTier >= 5
-	Rarity Magic
-	BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
-	AreaLevel >= 65
-	SetFontSize 40
-	SetTextColor 40 210 214 255
-	SetBorderColor 20 200 198 255
-	SetBackgroundColor 0 0 0
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 0 Blue Diamond
+#Show # %D8 $type->ut->magic $tier->gear5a !exotics_btier
+#	UnidentifiedItemTier >= 5
+#	Rarity Magic
+#	BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
+#	AreaLevel >= 65
+#	SetFontSize 40
+#	SetTextColor 40 210 214 255
+#	SetBorderColor 20 200 198 255
+#	SetBackgroundColor 0 0 0
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 0 Blue Diamond
 
-Show # %D7 $type->ut->magic $tier->gear4a !exotics_ctier
-	UnidentifiedItemTier >= 4
-	Rarity Magic
-	BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
-	AreaLevel >= 65
-	SetFontSize 40
-	SetTextColor 36 165 174 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 1 Blue Diamond
-SetBackgroundColor 0 0 0
+#Show # %D7 $type->ut->magic $tier->gear4a !exotics_ctier
+#	UnidentifiedItemTier >= 4
+#	Rarity Magic
+#	BaseType == "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Ancestral Sword" "Ancestral Tiara" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bolting Quarterstaff" "Chiming Staff" "Conjurer Mantle" "Corsair Coat" "Crescent Dagger" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dueling Wand" "Falconer's Jacket" "Fanatic Greathammer" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Gemini Bow" "Gladiatorial Helm" "Golden Targe" "Grinning Mask" "Imperial Greathelm" "Imperial Sword" "Jade Talisman" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Mechanised Trap" "Messer" "Obliterator Bow" "Omen Sceptre" "Paralysing Staff" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Ritual Dagger" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Sleek Jacket" "Slipstrike Vest" "Soldier Cuirass" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Trarthan Cannon" "Tyrant Blade" "Vile Robe" "Voltaic Trap" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
+#	AreaLevel >= 65
+#	SetFontSize 40
+#	SetTextColor 36 165 174 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 1 Blue Diamond
+#SetBackgroundColor 0 0 0
 
 #Show # %D6 $type->ut->magic $tier->gear3a !exotics_ctier
 #	UnidentifiedItemTier >= 3
@@ -1507,17 +1429,17 @@ SetBackgroundColor 0 0 0
 #SetTextColor 81 168 221 255
 #SetBorderColor 0 0 0 0
 
-Show # %D7 $type->ut->magic $tier->gear5b !exotics_ctier
-	UnidentifiedItemTier >= 5
-	Rarity Magic
-	BaseType == "Abyssal Cuirass" "Acrid Wand" "Aegis Quarterstaff" "Akoyan Club" "Ancient Buckler" "Ancient Cuffs" "Apostle Leggings" "Ashbark Talisman" "Attuned Wand" "Austere Garb" "Barbed Bracers" "Baroque Targe" "Cavalry Boots" "Champion Helm" "Charmed Shoes" "Chronal Sceptre" "Cinched Boots" "Cinquedea" "Clasped Sceptre" "Commander Gauntlets" "Cryptic Helm" "Cultist Gauntlets" "Death Mantle" "Desert Cap" "Divine Crown" "Dragonscale Boots" "Dreaming Quarterstaff" "Elegant Crossbow" "Elegant Wraps" "Extravagant Crossbow" "Fanatic Bow" "Fang Talisman" "Faridun Mask" "Feathered Raiment" "Flexed Crossbow" "Flowing Raiment" "Fortified Hammer" "Fortress Sabatons" "Fortress Tower Shield" "Frigid Wand" "Fungal Talisman" "Gemini Crossbow" "Gleaming Cuffs" "Grand Bracers" "Grand Spear" "Guardian Bow" "Heavy Trap" "Holy Longsword" "Hook Trap" "Kamasan Tiara" "Khanda" "Leyline Focus" "Luxurious Slippers" "Masked Greathelm" "Masterwork Trap" "Midnight Dirk" "Molten Shortsword" "Noble Sabatons" "Opulent Gloves" "Ornate Greaves" "Ornate Knife" "Ornate Mitts" "Ornate Plate" "Overclad Armour" "Paragon Greathelm" "Penetrating Quiver" "Quickslip Shoes" "Rambler Jacket" "Reaping Staff" "Rending Staff" "Roaring Staff" "Ruination Maul" "Sacramental Robe" "Sacred Focus" "Saintly Crown" "Sanctified Staff" "Sandsworn Sandals" "Searing Wand" "Seastorm Mantle" "Siphoning Wand" "Soaring Mask" "Soaring Spear" "Soaring Targe" "Sorcerous Tiara" "Spectral Kris" "Spiked Spear" "Stalking Bracers" "Stalking Spear" "Stoic Sceptre" "Strife Pick" "Striking Quarterstaff" "Swiftstalker Coat" "Tawhoan Greatclub" "Temple Spear" "Temporal Blade" "Thane Mail" "Thunder Talisman" "Trapper Hood" "Utzaal Cuirass" "Vaal Crest Shield" "Vaal Gloves" "Vaal Greaves" "Vaal Mitts" "Vaal Tower Shield" "Vaal Wraps" "Vampiric Sword" "Visceral Quiver" "Volant Quiver" "Voltaic Staff" "Warlock Leggings" "Woven Cap" "Wrath Sceptre" "Wyrmscale Coat"
-	AreaLevel >= 65
-	SetFontSize 40
-	SetTextColor 36 165 174 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 1 Blue Diamond
-SetBackgroundColor 0 0 0
+#Show # %D7 $type->ut->magic $tier->gear5b !exotics_ctier
+#	UnidentifiedItemTier >= 5
+#	Rarity Magic
+#	BaseType == "Abyssal Cuirass" "Acrid Wand" "Aegis Quarterstaff" "Akoyan Club" "Ancient Buckler" "Ancient Cuffs" "Apostle Leggings" "Ashbark Talisman" "Attuned Wand" "Austere Garb" "Barbed Bracers" "Baroque Targe" "Cavalry Boots" "Champion Helm" "Charmed Shoes" "Chronal Sceptre" "Cinched Boots" "Cinquedea" "Clasped Sceptre" "Commander Gauntlets" "Cryptic Helm" "Cultist Gauntlets" "Death Mantle" "Desert Cap" "Divine Crown" "Dragonscale Boots" "Dreaming Quarterstaff" "Elegant Crossbow" "Elegant Wraps" "Extravagant Crossbow" "Fanatic Bow" "Fang Talisman" "Faridun Mask" "Feathered Raiment" "Flexed Crossbow" "Flowing Raiment" "Fortified Hammer" "Fortress Sabatons" "Fortress Tower Shield" "Frigid Wand" "Fungal Talisman" "Gemini Crossbow" "Gleaming Cuffs" "Grand Bracers" "Grand Spear" "Guardian Bow" "Heavy Trap" "Holy Longsword" "Hook Trap" "Kamasan Tiara" "Khanda" "Leyline Focus" "Luxurious Slippers" "Masked Greathelm" "Masterwork Trap" "Midnight Dirk" "Molten Shortsword" "Noble Sabatons" "Opulent Gloves" "Ornate Greaves" "Ornate Knife" "Ornate Mitts" "Ornate Plate" "Overclad Armour" "Paragon Greathelm" "Penetrating Quiver" "Quickslip Shoes" "Rambler Jacket" "Reaping Staff" "Rending Staff" "Roaring Staff" "Ruination Maul" "Sacramental Robe" "Sacred Focus" "Saintly Crown" "Sanctified Staff" "Sandsworn Sandals" "Searing Wand" "Seastorm Mantle" "Siphoning Wand" "Soaring Mask" "Soaring Spear" "Soaring Targe" "Sorcerous Tiara" "Spectral Kris" "Spiked Spear" "Stalking Bracers" "Stalking Spear" "Stoic Sceptre" "Strife Pick" "Striking Quarterstaff" "Swiftstalker Coat" "Tawhoan Greatclub" "Temple Spear" "Temporal Blade" "Thane Mail" "Thunder Talisman" "Trapper Hood" "Utzaal Cuirass" "Vaal Crest Shield" "Vaal Gloves" "Vaal Greaves" "Vaal Mitts" "Vaal Tower Shield" "Vaal Wraps" "Vampiric Sword" "Visceral Quiver" "Volant Quiver" "Voltaic Staff" "Warlock Leggings" "Woven Cap" "Wrath Sceptre" "Wyrmscale Coat"
+#	AreaLevel >= 65
+#	SetFontSize 40
+#	SetTextColor 36 165 174 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 1 Blue Diamond
+#SetBackgroundColor 0 0 0
 
 #Show # %D6 $type->ut->magic $tier->gear4b !exotics_ctier
 #	UnidentifiedItemTier >= 4
@@ -1551,17 +1473,17 @@ SetBackgroundColor 0 0 0
 #SetTextColor 81 168 221 255
 #SetBorderColor 0 0 0 0
 
-Show # %D6 $type->ut->magic $tier->gear5c !exotics_ctier
-	UnidentifiedItemTier >= 5
-	Rarity Magic
-	BaseType == "Adorned Coat" "Adorned Gloves" "Aegis Buckler" "Aeonic Quarterstaff" "Amphora Trap" "Anvil Maul" "Arcane Raiment" "Archon Crown" "Arsonist's Trap" "Ashen Staff" "Assassin Garb" "Belted Coat" "Blacksteel Tower Shield" "Bladed Shoes" "Bold Sabatons" "Bone Wand" "Bound Cuffs" "Bound Sandals" "Brigand Mask" "Bulwark Greaves" "Chieftain Bow" "Condemned Talisman" "Conqueror Plate" "Corvus Mantle" "Covert Hood" "Crown Mace" "Death Mask" "Destroyer Mitts" "Druidic Crown" "Druidic Focus" "Druidic Staff" "Elaborate Sandals" "Embroidered Boots" "Engraved Bracers" "Engraved Crossbow" "Enlightened Robe" "Faithful Leggings" "Flanged Mace" "Gallant Helm" "Gelid Staff" "Goliath Greathelm" "Grand Targe" "Greatsword" "Grim Gloves" "Guardian Greathelm" "Guardian Spear" "Gutspike Buckler" "Hardened Bracers" "Heroic Armour" "Honed Dagger" "Infernal Crossbow" "Intricate Crest Shield" "Intricate Crossbow" "Ironwood Greathammer" "Kalguuran Shortsword" "Knightly Mitts" "Leatherplate Boots" "Lethal Trap" "Lithe Blade" "Lunar Quarterstaff" "Machete" "Magus Tiara" "Maji Platemail" "Mammoth Targe" "Molten Hammer" "Oracular Focus" "Orichalcum Spear" "Ornate Buckler" "Ornate Gauntlets" "Ornate Longsword" "Pearl Buckler" "Pious Leggings" "Pious Quarterstaff" "Plate Piercer" "Plumed Cap" "Pronged Spear" "Pyrophyte Staff" "Righteous Cuffs" "Royal Tower Shield" "Sabre" "Sacred Maul" "Seaglass Spear" "Sekheman Crest Shield" "Shrine Sceptre" "Signet Cuffs" "Skycrown Tiara" "Spiny Talisman" "Steelmail Gauntlets" "Stout Crossbow" "Totemic Greaves" "Tournament Mail" "Toxic Quiver" "Two-Point Quiver" "Umbral Garb" "Utility Wraps" "Venerated Mantle" "Veteran Sabatons" "Volatile Wand" "Wanderer Shoes" "War Wraps" "Warbow" "Warded Helm" "Warmonger Greathelm" "Wildwood Talisman" "Zenith Vestments"
-	AreaLevel >= 65
-	SetFontSize 40
-	SetTextColor 36 165 174 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 1 Blue Diamond
-SetBackgroundColor 0 0 0
+#Show # %D6 $type->ut->magic $tier->gear5c !exotics_ctier
+#	UnidentifiedItemTier >= 5
+#	Rarity Magic
+#	BaseType == "Adorned Coat" "Adorned Gloves" "Aegis Buckler" "Aeonic Quarterstaff" "Amphora Trap" "Anvil Maul" "Arcane Raiment" "Archon Crown" "Arsonist's Trap" "Ashen Staff" "Assassin Garb" "Belted Coat" "Blacksteel Tower Shield" "Bladed Shoes" "Bold Sabatons" "Bone Wand" "Bound Cuffs" "Bound Sandals" "Brigand Mask" "Bulwark Greaves" "Chieftain Bow" "Condemned Talisman" "Conqueror Plate" "Corvus Mantle" "Covert Hood" "Crown Mace" "Death Mask" "Destroyer Mitts" "Druidic Crown" "Druidic Focus" "Druidic Staff" "Elaborate Sandals" "Embroidered Boots" "Engraved Bracers" "Engraved Crossbow" "Enlightened Robe" "Faithful Leggings" "Flanged Mace" "Gallant Helm" "Gelid Staff" "Goliath Greathelm" "Grand Targe" "Greatsword" "Grim Gloves" "Guardian Greathelm" "Guardian Spear" "Gutspike Buckler" "Hardened Bracers" "Heroic Armour" "Honed Dagger" "Infernal Crossbow" "Intricate Crest Shield" "Intricate Crossbow" "Ironwood Greathammer" "Kalguuran Shortsword" "Knightly Mitts" "Leatherplate Boots" "Lethal Trap" "Lithe Blade" "Lunar Quarterstaff" "Machete" "Magus Tiara" "Maji Platemail" "Mammoth Targe" "Molten Hammer" "Oracular Focus" "Orichalcum Spear" "Ornate Buckler" "Ornate Gauntlets" "Ornate Longsword" "Pearl Buckler" "Pious Leggings" "Pious Quarterstaff" "Plate Piercer" "Plumed Cap" "Pronged Spear" "Pyrophyte Staff" "Righteous Cuffs" "Royal Tower Shield" "Sabre" "Sacred Maul" "Seaglass Spear" "Sekheman Crest Shield" "Shrine Sceptre" "Signet Cuffs" "Skycrown Tiara" "Spiny Talisman" "Steelmail Gauntlets" "Stout Crossbow" "Totemic Greaves" "Tournament Mail" "Toxic Quiver" "Two-Point Quiver" "Umbral Garb" "Utility Wraps" "Venerated Mantle" "Veteran Sabatons" "Volatile Wand" "Wanderer Shoes" "War Wraps" "Warbow" "Warded Helm" "Warmonger Greathelm" "Wildwood Talisman" "Zenith Vestments"
+#	AreaLevel >= 65
+#	SetFontSize 40
+#	SetTextColor 36 165 174 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 1 Blue Diamond
+#SetBackgroundColor 0 0 0
 
 #Show # %D5 $type->ut->magic $tier->gear4c !gear_highlightdrop2
 #	UnidentifiedItemTier >= 4
@@ -1593,31 +1515,31 @@ SetBackgroundColor 0 0 0
 #SetTextColor 81 168 221 255
 #SetBorderColor 0 0 0 0
 
-Show # %D8 $type->ut->magic $tier->j5a !exotics_btier
-	UnidentifiedItemTier >= 5
-	Rarity Magic
-	BaseType == "Amethyst Ring" "Breach Ring" "Prismatic Ring" "Solar Amulet"
-	AreaLevel >= 65
-	SetFontSize 42
-	SetTextColor 40 210 214 255
-	SetBorderColor 20 200 198 255
-	SetBackgroundColor 0 0 0 224
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 0 Blue Diamond
+#Show # %D8 $type->ut->magic $tier->j5a !exotics_btier
+#	UnidentifiedItemTier >= 5
+#	Rarity Magic
+#	BaseType == "Amethyst Ring" "Breach Ring" "Prismatic Ring" "Solar Amulet"
+#	AreaLevel >= 65
+#	SetFontSize 42
+#	SetTextColor 40 210 214 255
+#	SetBorderColor 20 200 198 255
+#	SetBackgroundColor 0 0 0 224
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 0 Blue Diamond
 
-Show # %D8 $type->ut->magic $tier->j4a !exotics_btier
-	UnidentifiedItemTier >= 4
-	Rarity Magic
-	BaseType == "Amethyst Ring" "Breach Ring" "Prismatic Ring" "Solar Amulet"
-	AreaLevel >= 65
-	SetFontSize 42
-	SetTextColor 40 210 214 255
-	SetBorderColor 20 200 198 255
-	SetBackgroundColor 0 0 0 224
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 0 Blue Diamond
+#Show # %D8 $type->ut->magic $tier->j4a !exotics_btier
+#	UnidentifiedItemTier >= 4
+#	Rarity Magic
+#	BaseType == "Amethyst Ring" "Breach Ring" "Prismatic Ring" "Solar Amulet"
+#	AreaLevel >= 65
+#	SetFontSize 42
+#	SetTextColor 40 210 214 255
+#	SetBorderColor 20 200 198 255
+#	SetBackgroundColor 0 0 0 224
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 0 Blue Diamond
 
 #Show # %D7 $type->ut->magic $tier->j3a !exotics_ctier
 #	UnidentifiedItemTier >= 3
@@ -1641,29 +1563,29 @@ Show # %D8 $type->ut->magic $tier->j4a !exotics_btier
 #SetTextColor 81 168 221 255
 #SetBorderColor 0 0 0 0
 
-Show # %D7 $type->ut->magic $tier->j5b !exotics_ctier
-	UnidentifiedItemTier >= 5
-	Rarity Magic
-	BaseType == "Amber Amulet" "Azure Amulet" "Bloodstone Amulet" "Gold Amulet" "Gold Ring" "Jade Amulet" "Lapis Amulet" "Lunar Amulet" "Pearl Ring" "Plate Belt" "Ruby Ring" "Sapphire Ring" "Stellar Amulet" "Topaz Ring" "Unset Ring" "Utility Belt"
-	AreaLevel >= 65
-	SetFontSize 40
-	SetTextColor 36 165 174 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 1 Blue Diamond
-SetBackgroundColor 0 0 0
+#Show # %D7 $type->ut->magic $tier->j5b !exotics_ctier
+#	UnidentifiedItemTier >= 5
+#	Rarity Magic
+#	BaseType == "Amber Amulet" "Azure Amulet" "Bloodstone Amulet" "Gold Amulet" "Gold Ring" "Jade Amulet" "Lapis Amulet" "Lunar Amulet" "Pearl Ring" "Plate Belt" "Ruby Ring" "Sapphire Ring" "Stellar Amulet" "Topaz Ring" "Unset Ring" "Utility Belt"
+#	AreaLevel >= 65
+#	SetFontSize 40
+#	SetTextColor 36 165 174 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 1 Blue Diamond
+#SetBackgroundColor 0 0 0
 
-Show # %D7 $type->ut->magic $tier->j4b !exotics_ctier
-	UnidentifiedItemTier >= 4
-	Rarity Magic
-	BaseType == "Amber Amulet" "Azure Amulet" "Bloodstone Amulet" "Gold Amulet" "Gold Ring" "Jade Amulet" "Lapis Amulet" "Lunar Amulet" "Pearl Ring" "Plate Belt" "Ruby Ring" "Sapphire Ring" "Stellar Amulet" "Topaz Ring" "Unset Ring" "Utility Belt"
-	AreaLevel >= 65
-	SetFontSize 40
-	SetTextColor 36 165 174 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 1 Blue Diamond
-SetBackgroundColor 0 0 0
+#Show # %D7 $type->ut->magic $tier->j4b !exotics_ctier
+#	UnidentifiedItemTier >= 4
+#	Rarity Magic
+#	BaseType == "Amber Amulet" "Azure Amulet" "Bloodstone Amulet" "Gold Amulet" "Gold Ring" "Jade Amulet" "Lapis Amulet" "Lunar Amulet" "Pearl Ring" "Plate Belt" "Ruby Ring" "Sapphire Ring" "Stellar Amulet" "Topaz Ring" "Unset Ring" "Utility Belt"
+#	AreaLevel >= 65
+#	SetFontSize 40
+#	SetTextColor 36 165 174 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 1 Blue Diamond
+#SetBackgroundColor 0 0 0
 
 #Show # %D6 $type->ut->magic $tier->j3b !exotics_ctier
 #	UnidentifiedItemTier >= 3
@@ -1687,17 +1609,17 @@ SetBackgroundColor 0 0 0
 #SetTextColor 81 168 221 255
 #SetBorderColor 0 0 0 0
 
-Show # %D7 $type->ut->magic $tier->j5c !exotics_ctier
-	UnidentifiedItemTier >= 5
-	Rarity Magic
-	BaseType == "Crimson Amulet" "Double Belt" "Emerald Ring" "Fine Belt" "Heavy Belt" "Iron Ring" "Lazuli Ring" "Long Belt" "Rawhide Belt"
-	AreaLevel >= 65
-	SetFontSize 40
-	SetTextColor 36 165 174 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 1 Blue Diamond
-SetBackgroundColor 0 0 0
+#Show # %D7 $type->ut->magic $tier->j5c !exotics_ctier
+#	UnidentifiedItemTier >= 5
+#	Rarity Magic
+#	BaseType == "Crimson Amulet" "Double Belt" "Emerald Ring" "Fine Belt" "Heavy Belt" "Iron Ring" "Lazuli Ring" "Long Belt" "Rawhide Belt"
+#	AreaLevel >= 65
+#	SetFontSize 40
+#	SetTextColor 36 165 174 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 1 Blue Diamond
+#SetBackgroundColor 0 0 0
 
 #Show # %D6 $type->ut->magic $tier->j4c !exotics_ctier
 #	UnidentifiedItemTier >= 4
@@ -1731,17 +1653,17 @@ SetBackgroundColor 0 0 0
 #SetTextColor 81 168 221 255
 #SetBorderColor 0 0 0 0
 
-Show # %D5 $type->ut->magic $tier->anyremaining5gear !exotics_ctier
-	UnidentifiedItemTier >= 5
-	Rarity Magic
-	Class == "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
-	AreaLevel >= 65
-	SetFontSize 40
-	SetTextColor 36 165 174 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 1 Blue Diamond
-SetBackgroundColor 0 0 0
+#Show # %D5 $type->ut->magic $tier->anyremaining5gear !exotics_ctier
+#	UnidentifiedItemTier >= 5
+#	Rarity Magic
+#	Class == "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+#	AreaLevel >= 65
+#	SetFontSize 40
+#	SetTextColor 36 165 174 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 1 Blue Diamond
+#SetBackgroundColor 0 0 0
 
 #Show # %D4 $type->ut->magic $tier->anyremaining4gear !gear_highlightdrop2
 #	UnidentifiedItemTier >= 4
@@ -1753,17 +1675,17 @@ SetBackgroundColor 0 0 0
 #SetTextColor 81 168 221 255
 #SetBorderColor 0 0 0 0
 
-Show # %D6 $type->ut->magic $tier->anyremaining5j !exotics_ctier
-	UnidentifiedItemTier >= 5
-	Rarity Magic
-	Class == "Amulets" "Belts" "Rings"
-	AreaLevel >= 65
-	SetFontSize 40
-	SetTextColor 36 165 174 255
-	PlayAlertSound 3 300
-	PlayEffect Blue
-	MinimapIcon 1 Blue Diamond
-SetBackgroundColor 0 0 0
+#Show # %D6 $type->ut->magic $tier->anyremaining5j !exotics_ctier
+#	UnidentifiedItemTier >= 5
+#	Rarity Magic
+#	Class == "Amulets" "Belts" "Rings"
+#	AreaLevel >= 65
+#	SetFontSize 40
+#	SetTextColor 36 165 174 255
+#	PlayAlertSound 3 300
+#	PlayEffect Blue
+#	MinimapIcon 1 Blue Diamond
+#SetBackgroundColor 0 0 0
 
 #Show # %D5 $type->ut->magic $tier->anyremaining4j !gear_highlightdrop2
 #	UnidentifiedItemTier >= 4
@@ -1780,17 +1702,17 @@ SetBackgroundColor 0 0 0
 #===============================================================================================================
 # !! Waypoint c3.flasks.endgame : "Flasks (Endgame)" : "SalvageMisc"
 
-Show # %D5 $type->endgame->flasks $tier->toplevelqualityflasks
-	Mirrored False
-	Corrupted False
-	Quality > 10
-	ItemLevel >= 83
-	Rarity Normal Magic
-	BaseType == "Ultimate Life Flask" "Ultimate Mana Flask"
-	AreaLevel >= 65
-	SetFontSize 40
-	SetBackgroundColor 255 255 255
-SetTextColor 81 168 221 225
+#Show # %D5 $type->endgame->flasks $tier->toplevelqualityflasks
+#	Mirrored False
+#	Corrupted False
+#	Quality > 10
+#	ItemLevel >= 83
+#	Rarity Normal Magic
+#	BaseType == "Ultimate Life Flask" "Ultimate Mana Flask"
+#	AreaLevel >= 65
+#	SetFontSize 40
+#	SetBackgroundColor 255 255 255
+#SetTextColor 81 168 221 225
 
 #Show # %D5 $type->endgame->flasks $tier->toplevelflasks
 #	Mirrored False
@@ -1803,19 +1725,19 @@ SetTextColor 81 168 221 225
 #	SetBackgroundColor 255 255 255
 #SetTextColor 81 168 221 225
 
-Show # %D1 $type->endgame->flasks $tier->earlymappinglifemana !typebased_flaskcharms
-	Mirrored False
-	Corrupted False
-	Quality 0
-	ItemLevel >= 65
-	Rarity Normal Magic
-	BaseType == "Ultimate Life Flask" "Ultimate Mana Flask"
-	AreaLevel >= 65
-	AreaLevel <= 67
-	SetFontSize 40
-	SetBorderColor 198 245 255 255
-	SetBackgroundColor 0 0 0 224
-SetTextColor 198 245 255 255
+#Show # %D1 $type->endgame->flasks $tier->earlymappinglifemana !typebased_flaskcharms
+#	Mirrored False
+#	Corrupted False
+#	Quality 0
+#	ItemLevel >= 65
+#	Rarity Normal Magic
+#	BaseType == "Ultimate Life Flask" "Ultimate Mana Flask"
+#	AreaLevel >= 65
+#	AreaLevel <= 67
+#	SetFontSize 40
+#	SetBorderColor 198 245 255 255
+#	SetBackgroundColor 0 0 0 224
+#SetTextColor 198 245 255 255
 
 #===============================================================================================================
 # [[1000]] Endgame Charms
@@ -1837,18 +1759,18 @@ Show # %D9 $type->endgame->charms $tier->topqualitycharms !exotics_btier
 	PlayAlertSound 3 300
 	MinimapIcon 0 Blue Diamond
 
-Show # %D5 $type->endgame->charms $tier->hight1charms !typebased_flaskcharms1high
-	Mirrored False
-	Corrupted False
-	ItemLevel >= 83
-	Rarity Normal Magic
-	Class == "Charms"
-	BaseType == "Amethyst Charm" "Antidote Charm" "Dousing Charm" "Golden Charm" "Grounding Charm" "Stone Charm" "Thawing Charm"
-	AreaLevel >= 65
-	SetFontSize 38
-	SetBorderColor 0 166 85
-	SetBackgroundColor 0 0 0 200
-SetTextColor 0 137 108 255
+#Show # %D5 $type->endgame->charms $tier->hight1charms !typebased_flaskcharms1high
+#	Mirrored False
+#	Corrupted False
+#	ItemLevel >= 83
+#	Rarity Normal Magic
+#	Class == "Charms"
+#	BaseType == "Amethyst Charm" "Antidote Charm" "Dousing Charm" "Golden Charm" "Grounding Charm" "Stone Charm" "Thawing Charm"
+#	AreaLevel >= 65
+#	SetFontSize 38
+#	SetBorderColor 0 166 85
+#	SetBackgroundColor 0 0 0 200
+#SetTextColor 0 137 108 255
 
 #Show # %D4 $type->endgame->charms $tier->highothercharms !typebased_flaskcharms1high
 #	Mirrored False
@@ -1863,16 +1785,16 @@ SetTextColor 0 137 108 255
 #	SetBackgroundColor 0 0 0 200
 #SetTextColor 0 137 108 255
 
-Show # %D3 $type->endgame->charms $tier->qualitycharms !typebased_flaskcharms
-	Mirrored False
-	Corrupted False
-	Quality >= 15
-	Rarity Normal Magic
-	Class == "Charms"
-	AreaLevel >= 65
-	SetFontSize 38
-	SetBackgroundColor 0 0 0 200
-SetTextColor 0 137 108 255
+#Show # %D3 $type->endgame->charms $tier->qualitycharms !typebased_flaskcharms
+#	Mirrored False
+#	Corrupted False
+#	Quality > 0
+#	Rarity Normal Magic
+#	Class == "Charms"
+#	AreaLevel >= 65
+#	SetFontSize 38
+#	SetBackgroundColor 0 0 0 200
+#SetTextColor 0 137 108 255
 
 #Show # %D4 $type->endgame->charms $tier->earlymappingcharms !typebased_flaskcharms
 #	Mirrored False
@@ -1967,67 +1889,6 @@ Show # $type->endgame->normalcraft->decorator $tier->normaldecoratorjwlry !gear_
 #   [1102] Additional High Value Rules
 #------------------------------------
 # !! Waypoint c4.gear.crafting.all : "Crafting Bases - Handpicked Magic and Normal Bases" : "Crafting"
-
-Show # [CUSTOM] 女巫人魚｜iLvl 81+ 未腐化全白藍單手法杖 (任何法杖基底皆可做 +4 冰法觸發元素解放!)
-	Mirrored False
-	Corrupted False
-	ItemLevel >= 81
-	Rarity Normal Magic
-	Class == "Wands"
-	SetFontSize 42
-	SetTextColor 232 210 255 255
-	SetBorderColor 185 110 255 255
-	SetBackgroundColor 30 10 72 238
-	PlayAlertSound 2 220
-	PlayEffect Purple Temp
-	MinimapIcon 2 Purple Hexagon
-
-Show # [CUSTOM] 女巫人魚｜iLvl 81+ 未腐化頂級白藍時序權杖與精魂/魔力/智慧項鍊底 (日耀項鍊/蒼藍項鍊/海玉護身符/恆星項鍊)
-	Mirrored False
-	Corrupted False
-	ItemLevel >= 81
-	Rarity Normal Magic
-	BaseType == "Chronal Sceptre" "Solar Amulet" "Azure Amulet" "Lapis Amulet" "Stellar Amulet"
-	SetFontSize 42
-	SetTextColor 232 210 255 255
-	SetBorderColor 185 110 255 255
-	SetBackgroundColor 30 10 72 238
-	PlayAlertSound 2 220
-	PlayEffect Purple Temp
-	MinimapIcon 2 Purple Hexagon
-
-Show # [CUSTOM] 女巫人魚｜iLvl 82+ 未腐化純 ES 頭/胸/鞋頂級白藍做裝底 (惡毒長袍 / 奔流之衣 / 羽絨之衣 / 先祖與卡瑪薩頭冠 / 絲克瑪與沙誓便鞋)
-	Mirrored False
-	Corrupted False
-	ItemLevel >= 82
-	Rarity Normal Magic
-	Class == "Body Armours" "Helmets" "Boots"
-	BaseEnergyShield > 0
-	BaseEvasion 0
-	BaseArmour 0
-	BaseType == "Vile Robe" "Flowing Raiment" "Feathered Raiment" "Ancestral Tiara" "Kamasan Tiara" "Sekhema Sandals" "Sandsworn Sandals"
-	SetFontSize 42
-	SetTextColor 232 210 255 255
-	SetBorderColor 185 110 255 255
-	SetBackgroundColor 30 10 72 238
-	PlayAlertSound 2 220
-	PlayEffect Purple Temp
-	MinimapIcon 2 Purple Hexagon
-
-Show # [CUSTOM] 跨角收倉｜女獵人 iLvl 81+ 頂級白藍做裝底材 (海玻璃長矛/T1長矛/徵兆與魔道神殿雜響權杖)
-	Mirrored False
-	Corrupted False
-	ItemLevel >= 81
-	Rarity Normal Magic
-	BaseType == "Seaglass Spear" "Akoyan Spear" "Flying Spear" "Omen Sceptre" "Rattling Sceptre" "Stoic Sceptre" "Shrine Sceptre"
-	SetFontSize 42
-	SetTextColor 205 255 225 255
-	SetBorderColor 50 235 135 255
-	SetBackgroundColor 8 52 32 238
-	PlayAlertSound 2 220
-	PlayEffect Green Temp
-	MinimapIcon 2 Green Triangle
-
 
 #Show # %D3 $type->endgame->normalcraft->extra $tier->wands !itemproperty_toplevelbased1
 #	Mirrored False
@@ -2407,71 +2268,6 @@ Hide # $type->hidelayer $tier->normalmagicendgame
 # [[1400]] Endgame - Rare - Jewellery
 #===============================================================================================================
 # !! Waypoint c6.rare.jewellery.all : "Rare Endgame Items - Amulets, Rings" : "Rares"
-
-Show # [CUSTOM] 女巫人魚｜iLvl 81+ 頂階稀有單手法杖 (可骰 +4 冰冷/全法術與觸發元素解放!)
-	ItemLevel >= 81
-	Rarity Rare
-	Class == "Wands"
-	SetFontSize 43
-	SetTextColor 255 232 140 255
-	SetBorderColor 180 105 255 255
-	SetBackgroundColor 32 10 78 242
-	PlayAlertSound 2 250
-	PlayEffect Purple Temp
-	MinimapIcon 1 Purple Hexagon
-
-Show # [CUSTOM] 女巫人魚｜iLvl 79+ T15+ 稀有副手畢業底：時序權杖 (查高精魂/最大魔力/魔力回復率!)
-	ItemLevel >= 79
-	Rarity Rare
-	BaseType == "Chronal Sceptre"
-	SetFontSize 43
-	SetTextColor 255 232 140 255
-	SetBorderColor 180 105 255 255
-	SetBackgroundColor 32 10 78 242
-	PlayAlertSound 2 250
-	PlayEffect Purple Temp
-	MinimapIcon 1 Purple Hexagon
-
-Show # [CUSTOM] 女巫人魚｜iLvl 81+ 頂階稀有精魂/魔力項鍊與高魔/三抗戒指 (含青金石魔力戒/裂痕戒/火抗戒!)
-	ItemLevel >= 81
-	Rarity Rare
-	BaseType == "Solar Amulet" "Azure Amulet" "Lapis Amulet" "Stellar Amulet" "Lunar Amulet" "Breach Ring" "Lazuli Ring" "Prismatic Ring" "Amethyst Ring" "Ruby Ring" "Sapphire Ring" "Topaz Ring" "Unset Ring"
-	SetFontSize 43
-	SetTextColor 255 232 140 255
-	SetBorderColor 180 105 255 255
-	SetBackgroundColor 32 10 78 242
-	PlayAlertSound 2 250
-	PlayEffect Purple Temp
-	MinimapIcon 1 Purple Hexagon
-
-Show # [CUSTOM] 女巫人魚｜iLvl 82+ 純 ES 畢業頭/胸/鞋 (異能魔力 100% 轉基礎魔力! 已刪手套/腰帶)
-	ItemLevel >= 82
-	Rarity Rare
-	Class == "Body Armours" "Helmets" "Boots"
-	BaseEnergyShield > 0
-	BaseEvasion 0
-	BaseArmour 0
-	BaseType == "Vile Robe" "Flowing Raiment" "Feathered Raiment" "Ancestral Tiara" "Kamasan Tiara" "Sekhema Sandals" "Sandsworn Sandals"
-	SetFontSize 43
-	SetTextColor 255 232 140 255
-	SetBorderColor 180 105 255 255
-	SetBackgroundColor 32 10 78 242
-	PlayAlertSound 2 250
-	PlayEffect Purple Temp
-	MinimapIcon 1 Purple Hexagon
-
-Show # [CUSTOM] 跨角收倉｜女獵人 iLvl 81+ 頂階稀有長矛/海玻璃長矛/精魂權杖
-	ItemLevel >= 81
-	Rarity Rare
-	BaseType == "Akoyan Spear" "Flying Spear" "Seaglass Spear" "Pronged Spear" "Omen Sceptre" "Rattling Sceptre" "Stoic Sceptre" "Shrine Sceptre"
-	SetFontSize 43
-	SetTextColor 255 236 140 255
-	SetBorderColor 45 235 135 255
-	SetBackgroundColor 8 54 34 242
-	PlayAlertSound 2 250
-	PlayEffect Green Temp
-	MinimapIcon 1 Green Triangle
-
 
 #Show # %D7 $type->rr->jewelleryeg $tier->t1 !gear_jewellery1
 #	ItemLevel >= 82
@@ -3257,19 +3053,19 @@ Show # %H5 $type->jewels->generic $tier->anymagic !gear_jewelmagic
 #===============================================================================================================
 # !! Waypoint c7.relics.generic.all : "Relics (Trial of the Sekhema)" : "Fragments"
 
-Show # %D6 $type->relics->generic $tier->any !exotics_dtier
+Hide # %D6 $type->relics->generic $tier->any !exotics_dtier
 	Rarity Normal Magic
 	BaseType == "Amphora Relic" "Coffer Relic" "Incense Relic" "Seal Relic" "Tapestry Relic" "Urn Relic" "Vase Relic"
 	SetFontSize 40
 	SetTextColor 0 240 190 255
-	PlayAlertSound 3 300
-	PlayEffect Blue Temp
+	DisableDropSound True
 
-Show # $type->relics->generic $tier->relicminimal !utility_minimize
+Hide # $type->relics->generic $tier->relicminimal !utility_minimize
 	Rarity Normal Magic
 	BaseType == "Amphora Relic" "Coffer Relic" "Incense Relic" "Seal Relic" "Tapestry Relic" "Urn Relic" "Vase Relic"
 	SetFontSize 35
 	SetBackgroundColor 20 20 0 0
+	DisableDropSound True
 
 #===============================================================================================================
 # [[2200]] Gems and Uncut Gems
@@ -4624,13 +4420,14 @@ SetBorderColor 199 132 220
 SetBackgroundColor 75 49 75 117
 BaseType == "Artificer's Shard"
 
-Show # %H1 $type->currency $tier->supplieslow !currency_supply4
+Hide # %H1 $type->currency $tier->supplieslow !currency_supply4
 Class == "Incubators" "Stackable Currency"
 BaseType == "Alchemy Shard" "Regal Shard" "Transmutation Shard" "Orb of Transmutation" "Orb of Augmentation"
 SetFontSize 38
 SetTextColor 132 220 184
 SetBorderColor 132 220 216
 SetBackgroundColor 0 0 0 117
+	DisableDropSound True
 
 Hide # $type->currency $tier->exhide !utility_minimize
 	Class == "Incubators" "Stackable Currency"
@@ -5182,17 +4979,6 @@ Show # [CUSTOM] 女巫人魚｜核心綁定與競速傳奇基底 (布萊納巴�
 	PlayEffect Purple
 	MinimapIcon 0 Purple Star
 
-Show # [CUSTOM] 跨角收倉｜女獵人核心傳奇基底 (伊瑞的栽培/縛舌/碎浪/狼蛛/奇多可之流)
-	Rarity Unique
-	BaseType == "Strider Vest" "Forked Spear" "Seaglass Spear" "Rampart Tower Shield" "Jewelled Gloves"
-	SetFontSize 45
-	SetTextColor 225 255 235 255
-	SetBorderColor 55 250 145 255
-	SetBackgroundColor 8 76 46 255
-	PlayAlertSound 1 300
-	PlayEffect Green
-	MinimapIcon 0 Green Star
-
 
 Show # %H6 $type->uniques $tier->earlyleague !uniques_b
 	Rarity Unique
@@ -5255,29 +5041,25 @@ Show # %H5 $type->uniques $tier->t3boss !uniques_xbossdrop
 	PlayEffect Brown
 	MinimapIcon 2 Blue Star
 
-Show # %H5 $type->uniques $tier->t3 !uniques_b
+Hide # %H5 $type->uniques $tier->t3 !uniques_b
 	Rarity Unique
 	BaseType == "Altar Robe" "Amphora Relic" "Ancestral Mail" "Anchorite Garb" "Ancient Leggings" "Ancient Visor" "Antidote Charm" "Antler Focus" "Arcane Raiment" "Assassin Garb" "Azure Amulet" "Bloodletting Dagger" "Bolstered Mitts" "Breach Tablet" "Bronze Greaves" "Burnished Gauntlets" "Champion Cuirass" "Changeling Talisman" "Chronal Sceptre" "Coffer Relic" "Corsair Cap" "Corvus Mantle" "Crimson Amulet" "Crude Bow" "Delirium Tablet" "Desolate Crossbow" "Double Belt" "Doubled Gauntlets" "Dousing Charm" "Exquisite Vest" "Face Mask" "Feathered Sandals" "Forked Spear" "Fur Plate" "Gargantuan Life Flask" "Gauze Wraps" "Gilded Vestments" "Gold Circlet" "Gold Ring" "Goldcast Cuffs" "Goliath Greathelm" "Grounding Charm" "Havoc Raiment" "Heavy Bow" "Helix Spear" "Hunting Shoes" "Iron Greaves" "Jade Tiara" "Jewelled Gloves" "Lazuli Ring" "Leaden Greathammer" "Linen Belt" "Loaded Belt" "Long Belt" "Lunar Amulet" "Magus Tiara" "Martyr Crown" "Oak Greathammer" "Overseer Tablet" "Pauascale Gloves" "Pelage Targe" "Piercing Crossbow" "Plated Mace" "Prismatic Ring" "Pyrophyte Staff" "Rope Cuffs" "Ruby Charm" "Sacral Quiver" "Sacrificial Mantle" "Sapphire Charm" "Seaglass Spear" "Seal Relic" "Searing Wand" "Secured Leggings" "Shaded Mask" "Shortbow" "Siphoning Wand" "Solid Mask" "Sombre Gloves" "Spiked Club" "Spined Bracers" "Staunching Charm" "Stone Greaves" "Stone Tower Shield" "Tapestry Relic" "Topaz Charm" "Torment Club" "Torn Gloves" "Trimmed Greaves" "Utility Wraps" "Vaal Cuirass" "Vaal Tower Shield" "Velvet Cap" "Vermeil Circlet" "Voodoo Focus" "Wrapped Greathelm" "Wrapped Sandals"
 	SetFontSize 42
 	SetTextColor 188 96 37 255
 	SetBorderColor 188 96 37 255
 	SetBackgroundColor 53 13 13 255
-	PlayAlertSound 3 300
-	PlayEffect Brown
-	MinimapIcon 1 Brown Star
+	DisableDropSound True
 
 #------------------------------------
 #   [2906] Tier 4 uniques
 #------------------------------------
 
-Show # %H4 $type->uniques $tier->hideable !uniques_c
+Hide # %H4 $type->uniques $tier->hideable !uniques_c
 	Rarity Unique
 	BaseType == "Acrid Wand" "Aged Cuffs" "Ancient Mail" "Arced Blade" "Artillery Bow" "Ashen Staff" "Attuned Wand" "Barbed Spear" "Barricade Tower Shield" "Barrier Quarterstaff" "Bastard Sword" "Beaded Circlet" "Blazon Crest Shield" "Blunt Quiver" "Bold Sabatons" "Bone Raiment" "Bone Wand" "Braced Sabatons" "Braced Tower Shield" "Buckled Wraps" "Chain Mail" "Chieftain Cuirass" "Chiming Staff" "Clasped Sceptre" "Cleric Vestments" "Cloaked Mail" "Covered Sabatons" "Covert Hood" "Cowled Helm" "Crescent Quarterstaff" "Crescent Targe" "Crone Knife" "Crumbling Maul" "Crystal Focus" "Cultist Crown" "Cultist Greathammer" "Death Mask" "Destroyer Mitts" "Druidic Staff" "Dualstring Bow" "Dyad Crossbow" "Effigial Tower Shield" "Elementalist Robe" "Elite Greathelm" "Emblem Crest Shield" "Embossed Boots" "Emerald Ring" "Engraved Focus" "Execratus Hammer" "Familial Talisman" "Feathered Robe" "Feathered Tiara" "Felled Greatclub" "Fire Quiver" "Firm Bracers" "Forge Maul" "Frayed Shoes" "Frigid Wand" "Full Plate" "Galvanic Wand" "Gelid Staff" "Gladiator Armour" "Gold Amulet" "Gothic Quarterstaff" "Guarded Helm" "Hardwood Targe" "Hermit Garb" "Hewn Mask" "Hexer's Robe" "Hooded Mask" "Horned Crown" "Hunter Hood" "Hunting Spear" "Intricate Gloves" "Iron Buckler" "Iron Cuirass" "Iron Ring" "Ironhead Spear" "Jingling Crest Shield" "Kalguuran Cuffs" "Kalguuran Forgehammer" "Keth Raiment" "Lace Hood" "Laced Boots" "Laminate Buckler" "Layered Gauntlets" "Leather Buckler" "Leatherbound Hood" "Linen Wraps" "Lizardscale Boots" "Long Quarterstaff" "Lumbering Talisman" "Mail Sabatons" "Mail Vestments" "Makeshift Crossbow" "Marabout Garb" "Maraketh Cuirass" "Monument Greaves" "Nettle Talisman" "Omen Sceptre" "Ornate Buckler" "Painted Tower Shield" "Pathfinder Coat" "Pearl Ring" "Pilgrim Vestments" "Plate Gauntlets" "Plated Buckler" "Quilted Vest" "Raider Plate" "Rampart Tower Shield" "Rattling Sceptre" "Rawhide Belt" "Recurve Bow" "Reefsteel Greaves" "Rhoahide Coat" "Ridged Buckler" "Ringmail Gauntlets" "Roaring Staff" "Rogue Armour" "Rough Greaves" "Ruby Ring" "Rusted Cuirass" "Rusted Greathelm" "Scale Mail" "Scholar's Raiment" "Scout's Vest" "Sectioned Bracers" "Serpentscale Coat" "Shabby Hood" "Shielded Helm" "Shortsword" "Shrouded Vest" "Sickle Sword" "Sigil Crest Shield" "Silk Slippers" "Slim Mace" "Smithing Hammer" "Soldier Greathelm" "Spiked Buckler" "Splintered Tower Shield" "Stacked Sabatons" "Steel Plate" "Steelpoint Quarterstaff" "Stitched Gloves" "Stocky Mitts" "Straw Sandals" "Strider Vest" "Studded Greatclub" "Studded Vest" "Suede Bracers" "Tempered Mitts" "Temple Maul" "Tense Crossbow" "Threaded Shoes" "Tideseer Mantle" "Titan Mitts" "Tonal Focus" "Topaz Ring" "Toxic Quiver" "Twig Circlet" "Twig Focus" "Vagabond Armour" "Veiled Mask" "Velour Shoes" "Vicious Talisman" "Visored Helm" "Volant Quiver" "Volatile Wand" "Voltaic Staff" "Votive Raiment" "War Spear" "Warden Bow" "Warpick" "Warrior Greathelm" "Waxed Jacket" "Wayfarer Jacket" "Wicker Tiara" "Winged Spear" "Withered Wand" "Wooden Buckler" "Wooden Club" "Woven Focus" "Wrapped Quarterstaff" "Zealot Bow"
 	SetFontSize 40
 	SetTextColor 188 96 37 255
-	PlayAlertSound 3 300
-	PlayEffect Brown
-	MinimapIcon 2 Brown Star
+	DisableDropSound True
 
 Show # $type->uniques $tier->restex !utility_unknownitem
 	Rarity Unique

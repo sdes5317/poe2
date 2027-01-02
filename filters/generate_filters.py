@@ -456,7 +456,6 @@ def build_witch_phase(phase_id):
                 ["Rarity Unique", f"BaseType == {qlist(MERMAID_UNIQUE_BASES)}"],
                 style_witch("unique"),
             ),
-            *cross["uniques"],
         ]
         if phase_id == "P5_MERMAID"
         else [
@@ -1084,8 +1083,9 @@ def build_witch_phase(phase_id):
         ]
 
     elif phase_id == "P5_MERMAID":
-        # 第五期終局專版 Lv 85+：獄火師 0 鍵人魚自走龍捲風（第一性原理先刪除：法器/雙手長杖/手套/腰帶/施速珍珠戒/力量項鍊/ES充能衣）
-        # 保留並強化：觸發元素解放單手法杖 / 時序權杖 / 異能魔力轉魔純 ES 頭胸鞋(含奔流與羽絨之衣!) / 綠寶石(CDR)+藍玉珠寶 / 克特帕托核心 / 綁定傳奇
+        # 第五期終局專版 Lv 85+：獄火師 0 鍵人魚自走龍捲風「1 分鐘極速割草瘦身版」
+        # A區方案2：隱藏 T3/T4 普通傳奇、外職黃/白裝(含經濟白底)、女獵人跨角收倉、無階級自用黃/白/藍裝與 T2黃/T3藍(只留人魚 T3–T5 未鑑定稀有!)、普通聖物/藥劑/護符/低價護符機會石/<82裂痕戒
+        # B區#7A：隱藏蛻變/點金/富豪碎片＋蛻變石＋增幅石；其餘通貨/未切割寶石/符文/換界石/試煉票/金幣規則不動！
         sections["socketables"] = [
             block(
                 "女巫人魚｜頭盔畢業核心升級大獎：克特帕托的流動靈魂核心 (+8% 冷卻恢復率 +8% 持續時間!)",
@@ -1107,10 +1107,9 @@ def build_witch_phase(phase_id):
         ]
         sections["modtier_rares"] = [
             block(
-                "女巫人魚｜T2-T3 高階未鑑定單手法杖 (追 +4 冰冷/全法術＋%更多法傷＋高魔＋觸發元素解放!)",
+                "女巫人魚｜T3–T5 高階未鑑定單手法杖 (追 +4 冰冷/全法術＋%更多法傷＋高魔＋觸發元素解放!)",
                 [
-                    "UnidentifiedItemTier >= 2",
-                    "UnidentifiedItemTier <= 3",
+                    "UnidentifiedItemTier >= 3",
                     "Rarity Rare",
                     "AreaLevel >= 65",
                     'Class == "Wands"',
@@ -1118,10 +1117,9 @@ def build_witch_phase(phase_id):
                 style_witch("jackpot"),
             ),
             block(
-                "女巫人魚｜T2-T3 高階未鑑定副手畢業基底：時序權杖 (追 160+ 高精魂/魔力/魔力回復率!)",
+                "女巫人魚｜T3–T5 高階未鑑定副手畢業基底：時序權杖 (追 160+ 高精魂/魔力/魔力回復率!)",
                 [
-                    "UnidentifiedItemTier >= 2",
-                    "UnidentifiedItemTier <= 3",
+                    "UnidentifiedItemTier >= 3",
                     "Rarity Rare",
                     "AreaLevel >= 65",
                     f"BaseType == {qlist(MERMAID_OFFHANDS)}",
@@ -1129,10 +1127,9 @@ def build_witch_phase(phase_id):
                 style_witch("jackpot"),
             ),
             block(
-                "女巫人魚｜T2-T3 高階未鑑定純 ES 頭/胸/鞋 (已刪手套! 含 Vile Robe / 奔流之衣 50%回魔 / 羽絨之衣 魔力承傷)",
+                "女巫人魚｜T3–T5 高階未鑑定純 ES 頭/胸/鞋 (已刪手套! 含 Vile Robe / 奔流之衣 50%回魔 / 羽絨之衣 魔力承傷)",
                 [
-                    "UnidentifiedItemTier >= 2",
-                    "UnidentifiedItemTier <= 3",
+                    "UnidentifiedItemTier >= 3",
                     "Rarity Rare",
                     "AreaLevel >= 65",
                     'Class == "Body Armours" "Helmets" "Boots"',
@@ -1144,138 +1141,25 @@ def build_witch_phase(phase_id):
                 style_witch("jackpot"),
             ),
             block(
-                "女巫人魚｜T2-T3 高階未鑑定畢業飾品 (已刪腰帶/施速戒/力量項鍊! 追高精魂/高魔/智慧/滿三抗)",
+                "女巫人魚｜T3–T5 高階未鑑定畢業飾品 (已刪腰帶/施速戒/力量項鍊! 追高精魂/高魔/智慧/滿三抗)",
                 [
-                    "UnidentifiedItemTier >= 2",
-                    "UnidentifiedItemTier <= 3",
+                    "UnidentifiedItemTier >= 3",
                     "Rarity Rare",
                     "AreaLevel >= 65",
                     f"BaseType == {qlist(MERMAID_AMULETS + MERMAID_RINGS)}",
                 ],
                 style_witch("jackpot"),
             ),
-            # 方案 A：人魚終局高勝率 (階級 3) 未鑑定藍裝（天藍字深紫框，雙高詞直接上高階精髓/重組器！）
-            block(
-                "女巫人魚｜T3 高勝率未鑑定畢業藍裝：全單手法杖 (雙高詞直接上高階精髓/重組器!)",
-                [
-                    "UnidentifiedItemTier == 3",
-                    "Rarity Magic",
-                    "AreaLevel >= 65",
-                    'Class == "Wands"',
-                ],
-                style_witch("magic_t3"),
-            ),
-            block(
-                "女巫人魚｜T3 高勝率未鑑定畢業藍裝：時序權杖 / 核心精魂魔力項鍊與戒指",
-                [
-                    "UnidentifiedItemTier == 3",
-                    "Rarity Magic",
-                    "AreaLevel >= 65",
-                    f"BaseType == {qlist(MERMAID_OFFHANDS + MERMAID_AMULETS + MERMAID_RINGS)}",
-                ],
-                style_witch("magic_t3"),
-            ),
-            block(
-                "女巫人魚｜T3 高勝率未鑑定畢業藍裝：純 ES 頭/胸/鞋 (賭雙 T1 ES 轉魔或 35% 跑速鞋!)",
-                [
-                    "UnidentifiedItemTier == 3",
-                    "Rarity Magic",
-                    "AreaLevel >= 65",
-                    'Class == "Body Armours" "Helmets" "Boots"',
-                    "BaseEnergyShield > 0",
-                    "BaseEvasion 0",
-                    "BaseArmour 0",
-                    f"BaseType == {qlist(MERMAID_ES_ARMOURS)}",
-                ],
-                style_witch("magic_t3"),
-            ),
         ]
-        sections["endgame_rares"] = [
-            block(
-                "女巫人魚｜iLvl 81+ 頂階稀有單手法杖 (可骰 +4 冰冷/全法術與觸發元素解放!)",
-                [
-                    "ItemLevel >= 81",
-                    "Rarity Rare",
-                    'Class == "Wands"',
-                ],
-                style_witch("rare"),
-            ),
-            block(
-                "女巫人魚｜iLvl 79+ T15+ 稀有副手畢業底：時序權杖 (查高精魂/最大魔力/魔力回復率!)",
-                [
-                    "ItemLevel >= 79",
-                    "Rarity Rare",
-                    f"BaseType == {qlist(MERMAID_OFFHANDS)}",
-                ],
-                style_witch("rare"),
-            ),
-            block(
-                "女巫人魚｜iLvl 81+ 頂階稀有精魂/魔力項鍊與高魔/三抗戒指 (含青金石魔力戒/裂痕戒/火抗戒!)",
-                [
-                    "ItemLevel >= 81",
-                    "Rarity Rare",
-                    f"BaseType == {qlist(MERMAID_AMULETS + MERMAID_RINGS)}",
-                ],
-                style_witch("rare"),
-            ),
-            block(
-                "女巫人魚｜iLvl 82+ 純 ES 畢業頭/胸/鞋 (異能魔力 100% 轉基礎魔力! 已刪手套/腰帶)",
-                [
-                    "ItemLevel >= 82",
-                    "Rarity Rare",
-                    'Class == "Body Armours" "Helmets" "Boots"',
-                    "BaseEnergyShield > 0",
-                    "BaseEvasion 0",
-                    "BaseArmour 0",
-                    f"BaseType == {qlist(MERMAID_ES_ARMOURS)}",
-                ],
-                style_witch("rare"),
-            ),
-        ]
-        sections["endgame_bases"] = [
-            block(
-                "女巫人魚｜iLvl 81+ 未腐化全白藍單手法杖 (任何法杖基底皆可做 +4 冰法觸發元素解放!)",
-                [
-                    "Mirrored False",
-                    "Corrupted False",
-                    "ItemLevel >= 81",
-                    "Rarity Normal Magic",
-                    'Class == "Wands"',
-                ],
-                style_witch("base_key"),
-            ),
-            block(
-                "女巫人魚｜iLvl 81+ 未腐化頂級白藍時序權杖與精魂/魔力/智慧項鍊底 (日耀項鍊/蒼藍項鍊/海玉護身符/恆星項鍊)",
-                [
-                    "Mirrored False",
-                    "Corrupted False",
-                    "ItemLevel >= 81",
-                    "Rarity Normal Magic",
-                    f"BaseType == {qlist(MERMAID_OFFHANDS + MERMAID_CRAFT_AMULETS)}",
-                ],
-                style_witch("base_key"),
-            ),
-            block(
-                "女巫人魚｜iLvl 82+ 未腐化純 ES 頭/胸/鞋頂級白藍做裝底 (惡毒長袍 / 奔流之衣 / 羽絨之衣 / 先祖與卡瑪薩頭冠 / 絲克瑪與沙誓便鞋)",
-                [
-                    "Mirrored False",
-                    "Corrupted False",
-                    "ItemLevel >= 82",
-                    "Rarity Normal Magic",
-                    'Class == "Body Armours" "Helmets" "Boots"',
-                    "BaseEnergyShield > 0",
-                    "BaseEvasion 0",
-                    "BaseArmour 0",
-                    f"BaseType == {qlist(MERMAID_ES_ARMOURS)}",
-                ],
-                style_witch("base_key"),
-            ),
-        ]
+        # 速刷極簡：無階級普通黃裝與白藍做裝底材全刪，僅撿上方 T3–T5 保底高詞人魚黃裝！
+        sections["endgame_rares"] = []
+        sections["endgame_bases"] = []
 
-    # Append cross-character Huntress endgame keepers after Witch's own rules
-    sections["modtier_rares"].extend(cross["modtier_rares"])
-    sections["endgame_rares"].extend(cross["endgame_rares"])
-    sections["endgame_bases"].extend(cross["endgame_bases"])
+    # Append cross-character Huntress endgame keepers after Witch's own rules (skipped in P5_MERMAID pure speed-farm)
+    if phase_id != "P5_MERMAID":
+        sections["modtier_rares"].extend(cross["modtier_rares"])
+        sections["endgame_rares"].extend(cross["endgame_rares"])
+        sections["endgame_bases"].extend(cross["endgame_bases"])
     return sections
 
 
@@ -1756,7 +1640,7 @@ FILTER_SPECS = [
     ("女巫_P3_Lv46-64_進異界前體檢.filter", "女巫｜第三期 Lv 46–64（第 4–6 章進異界體檢：135% 三抗＋高階純 ES＋撕裂長杖）", "witch", "P3"),
     ("女巫_P4_Lv65-84_異界買裝成型.filter", "女巫｜第四期 Lv 65–84（全稀有純ES/法杖/法器/長杖＋全技能精魂輔助寶石＋全通貨保留・藏知識卷軸與外職雜訊）", "witch", "P4"),
     ("女巫_P5_Lv85+_終局與轉深淵妖巫.filter", "女巫｜第五期 Lv 85+（異界 T14+ 極致降噪：只留 iLvl 81+/82+ 頂底＆深淵妖巫預留倉＋全寶石與全通貨保留）", "witch", "P5"),
-    ("女巫_P5_Lv85+_人魚自走龍捲風終局.filter", "女巫｜第五期 Lv 85+ 獄火師人魚自走龍捲風終局（刪法器/長杖/手套/腰帶/施速戒；強化時序權杖/奔流與羽絨之衣/綠寶石CDR珠寶/克特帕托核心/綁定傳奇＋全寶石與全通貨保留）", "witch", "P5_MERMAID"),
+    ("女巫_P5_Lv85+_人魚自走龍捲風終局.filter", "女巫｜第五期 Lv 85+ 獄火師人魚自走龍捲風終局極速割草版（僅留人魚T3–T5未鑑定稀有＋核心傳奇/珠寶/克特帕托/超洞超品質大獎；藏T3/T4垃圾傳奇、外職黃白裝、跨角收倉、無階級裝、普通聖物藥劑護符/<82裂痕戒與蛻變點金富豪碎片/蛻變增幅石；全未切割寶石/符文/換界石/試煉票/金幣保留）", "witch", "P5_MERMAID"),
     ("女獵人_P1_Lv01-21_閃電長矛開荒.filter", "女獵人｜第一期 Lv 1–21（第 1–2 章前段：高點傷長矛＋輕盾過渡＋點傷手戒＋跑速鞋）", "huntress", "P1"),
     ("女獵人_P2_Lv22-45_馴獸與換權杖.filter", "女獵人｜第二期 Lv 22–45（第 3 章抓神威銀拳：刪輕盾換精魂權杖＋轉閃避護盾＋召喚頭）", "huntress", "P2"),
     ("女獵人_P3_Lv46-64_進異界前體檢.filter", "女獵人｜第三期 Lv 46–64（第 4–6 章進異界體檢：135% 三抗＋雙權杖＋高階閃避護盾）", "huntress", "P3"),
@@ -1771,6 +1655,28 @@ def comment_out_tagged_blocks(text, header_substrings):
         pat = re.compile(rf"(^Show[^\n]*{re.escape(sub)}[^\n]*\n(?:[^\n]+\n)+?)(?=\n)", re.MULTILINE)
         assert pat.search(text), f"Expected NeverSink block tag not found: {sub}"
         text = pat.sub(lambda m: "\n".join("#" + l for l in m.group(1).splitlines()) + "\n", text, count=1)
+    return text
+
+
+def convert_tagged_blocks_to_hide(text, header_substrings):
+    """Convert specific Show blocks directly into silent Hide blocks (needed when a catch-all restex Show follows below)."""
+    for sub in header_substrings:
+        pat = re.compile(rf"(^Show[^\n]*{re.escape(sub)}[^\n]*\n(?:[^\n]+\n)+?)(?=\n)", re.MULTILINE)
+        assert pat.search(text), f"Expected NeverSink block tag not found for Hide conversion: {sub}"
+
+        def _to_hide(m):
+            out = []
+            for idx, ln in enumerate(m.group(1).splitlines()):
+                if idx == 0:
+                    out.append("Hide" + ln[4:])
+                elif re.match(r"^\s*(PlayAlertSound|PlayAlertSoundPositional|PlayEffect|MinimapIcon|DisableDropSound)\b", ln):
+                    continue
+                else:
+                    out.append(ln)
+            out.append("\tDisableDropSound True")
+            return "\n".join(out) + "\n"
+
+        text = pat.sub(_to_hide, text, count=1)
     return text
 
 
@@ -1938,13 +1844,61 @@ def apply_witch_endgame_strictness(txt, phase_id):
         assert generic_2sock in txt, "Expected [1107] generic 2-socket salvage block not found"
         txt = txt.replace(generic_2sock, "", 1)
 
+    if is_mermaid:
+        # A區方案2：
+        # - #2B：隱藏全部外職經濟白底 ([[0700]]) 與外職 T4–T5 未鑑定黃／藍裝 ([[0800]]；人魚自用 T3–T5 已由上方 [CUSTOM] 接手!)
+        # - #5：隱藏 <82 普通白藍裂痕戒、低價白銀/黃金護符機會石底、普通白藍藥劑與護符（僅留 18%+Q iLvl82+ 頂級護符與 iLvl82+ 裂痕戒）
+        suppress_tags.extend([
+            "$type->exoticbases $tier->commonexoticbases !gear_jewelmagiclow",
+            "$type->chancing $tier->chanceany",
+            "$type->endgame->normalcraft->economy $tier->group1t1",
+            "$type->endgame->normalcraft->economy $tier->group1t2",
+            "$type->endgame->normalcraft->economy $tier->group2t1",
+            "$type->endgame->normalcraft->economy $tier->group2t2",
+            "$type->endgame->normalcraft->economy $tier->group3t2",
+            "$type->ut->rare $tier->gear5a", "$type->ut->rare $tier->gear4a",
+            "$type->ut->rare $tier->gear5b", "$type->ut->rare $tier->gear4b",
+            "$type->ut->rare $tier->gear5c", "$type->ut->rare $tier->gear4c",
+            "$type->ut->rare $tier->j5a", "$type->ut->rare $tier->j4a",
+            "$type->ut->rare $tier->j5b", "$type->ut->rare $tier->j4b",
+            "$type->ut->rare $tier->j5c", "$type->ut->rare $tier->j4c",
+            "$type->ut->rare $tier->anyremaining5gear", "$type->ut->rare $tier->anyremaining4gear",
+            "$type->ut->rare $tier->anyremaining5j", "$type->ut->rare $tier->anyremaining4j",
+            "$type->ut->magic $tier->gear5a", "$type->ut->magic $tier->gear4a",
+            "$type->ut->magic $tier->gear5b", "$type->ut->magic $tier->gear5c",
+            "$type->ut->magic $tier->j5a", "$type->ut->magic $tier->j4a",
+            "$type->ut->magic $tier->j5b", "$type->ut->magic $tier->j4b",
+            "$type->ut->magic $tier->j5c",
+            "$type->ut->magic $tier->anyremaining5gear", "$type->ut->magic $tier->anyremaining5j",
+            "$type->endgame->flasks $tier->toplevelqualityflasks",
+            "$type->endgame->flasks $tier->earlymappinglifemana",
+            "$type->endgame->charms $tier->hight1charms",
+            "$type->endgame->charms $tier->qualitycharms",
+        ])
+
     txt = comment_out_tagged_blocks(txt, suppress_tags)
 
-    # Tighten qualitycharms threshold from Quality > 0 to >= 10 (P4) / >= 15 (P5)
-    old_qcharm = "Show # %D3 $type->endgame->charms $tier->qualitycharms !typebased_flaskcharms\n\tMirrored False\n\tCorrupted False\n\tQuality > 0"
-    new_qcharm = old_qcharm.replace("Quality > 0", "Quality >= 15" if is_p5 else "Quality >= 10")
-    assert txt.count(old_qcharm) == 1, "Expected qualitycharms block not found"
-    txt = txt.replace(old_qcharm, new_qcharm, 1)
+    if is_mermaid:
+        # Directly convert blocks that have catch-all Show rules below them into silent Hide blocks:
+        # - #1B：T3 普通傳奇 ($tier->t3) 與 T4 垃圾傳奇 ($tier->hideable)（人魚核心傳奇／T1／T2／王裝／傳奇戒已於上方保留!）
+        # - #5：普通白藍絲克瑪聖物 ($type->relics->generic；不影響傳奇聖物!)
+        # - #7A：蛻變/點金/富豪碎片＋蛻變石＋增幅石 ($tier->supplieslow)
+        txt = convert_tagged_blocks_to_hide(
+            txt,
+            [
+                "$type->relics->generic $tier->any",
+                "$type->relics->generic $tier->relicminimal",
+                "$type->currency $tier->supplieslow",
+                "$type->uniques $tier->t3 !uniques_b",
+                "$type->uniques $tier->hideable !uniques_c",
+            ],
+        )
+    else:
+        # Tighten qualitycharms threshold from Quality > 0 to >= 10 (P4) / >= 15 (P5)
+        old_qcharm = "Show # %D3 $type->endgame->charms $tier->qualitycharms !typebased_flaskcharms\n\tMirrored False\n\tCorrupted False\n\tQuality > 0"
+        new_qcharm = old_qcharm.replace("Quality > 0", "Quality >= 15" if is_p5 else "Quality >= 10")
+        assert txt.count(old_qcharm) == 1, "Expected qualitycharms block not found"
+        txt = txt.replace(old_qcharm, new_qcharm, 1)
 
     # 2. Inject explicit [CUSTOM] Hide blocks for Scroll of Wisdom, tiny Gold labels, low-tier basic Runes,
     #    off-color Magic Jewels, outdated Waystones, and non-4th-Ascendancy low-iLvl Trial Keys
@@ -2295,10 +2249,30 @@ def run_self_check(generated_map, valid_classes, valid_basetypes):
         ("Banded Wombgift", {"Class": "Wombgifts", "BaseType": "Banded Wombgift", "AreaLevel": 78, "ItemLevel": 78}),
     ]
 
+    mermaid_exempt_high_value = {
+        # A區方案2 & B區#7A intentionally hidden in P5_MERMAID speed-farm filter:
+        "Atziri's Disdain (Unique Gold Circlet)",
+        "Tangletongue (Unique Forked Spear)",
+        "Yriel's Fostering (Unique Strider Vest)",
+        "Lycosidae (Unique Rampart Tower Shield)",
+        "Unidentified Tier 5 Rare Mace",
+        "Unidentified Tier 4 Rare Bow",
+        "Economy iLvl 82 Normal Gemini Bow",
+        "Regal Shard",
+        "Alchemy Shard",
+        "Transmutation Shard",
+        "Orb of Transmutation",
+        "Orb of Augmentation",
+    }
+
     for fname, blks in parsed.items():
+        is_mermaid_f = fname == "女巫_P5_Lv85+_人魚自走龍捲風終局.filter"
         for label, item in high_value_drops:
             action, comment, _ = simulate_drop(blks, item)
-            assert action == "Show", f"[{fname}] CRITICAL FAILURE: High-value '{label}' was HIDDEN by '{comment}'!"
+            if is_mermaid_f and label in mermaid_exempt_high_value:
+                assert action == "Hide", f"[{fname}] Mermaid speed-farm item '{label}' should be Hidden, got Show ('{comment}')!"
+            else:
+                assert action == "Show", f"[{fname}] CRITICAL FAILURE: High-value '{label}' was HIDDEN by '{comment}'!"
         # Verify S-tier / T1 Unique / Tier 5 Rare / Chancing are NOT hijacked by custom rules
         for apex_label, apex_item in [
             ("Divine Orb", high_value_drops[1][1]),
@@ -2309,6 +2283,8 @@ def run_self_check(generated_map, valid_classes, valid_basetypes):
             ("Exceptional 2-Socket Akoyan Spear", high_value_drops[16][1]),
             ("Unid Tier 5 Rare", high_value_drops[18][1]),
         ]:
+            if is_mermaid_f and apex_label == "Unid Tier 5 Rare":
+                continue
             _, comment, st_apex = simulate_drop(blks, apex_item)
             assert "[CUSTOM]" not in comment and ("PlayAlertSound" in st_apex or "PlayAlertSoundPositional" in st_apex), (
                 f"[{fname}] Apex item '{apex_label}' lost high-value alert ('{comment}', style={st_apex})!"
@@ -2421,9 +2397,14 @@ def run_self_check(generated_map, valid_classes, valid_basetypes):
     assert "跨角收倉" in cmt_hx_r and "Purple" in st_hx_r.get("MinimapIcon", ""), f"Huntress cross-char Rending Staff failed: {cmt_hx_r}"
 
     # 3. Witch Lv 76+ (P4), Lv 85+ (P5) & Mermaid Endgame Decluttering + Full Pure-Currency Invariants
+    mermaid_hidden_currencies = {
+        "Scroll of Wisdom", "Alchemy Shard", "Regal Shard", "Transmutation Shard",
+        "Orb of Transmutation", "Orb of Augmentation",
+    }
     for wf in ("女巫_P4_Lv65-84_異界買裝成型.filter", "女巫_P5_Lv85+_終局與轉深淵妖巫.filter", "女巫_P5_Lv85+_人魚自走龍捲風終局.filter"):
         wblks = parsed[wf]
-        # Exhaustive check: EVERY Stackable Currency / Omen / Wombgifts BaseType in the filter must be Shown EXCEPT Scroll of Wisdom!
+        is_mermaid_f = wf == "女巫_P5_Lv85+_人魚自走龍捲風終局.filter"
+        # Exhaustive check: EVERY Stackable Currency / Omen / Wombgifts BaseType in the filter must be Shown EXCEPT intentional hides!
         for cls_name in ("Stackable Currency", "Omen", "Wombgifts"):
             seen_bts = {
                 bt
@@ -2435,8 +2416,9 @@ def run_self_check(generated_map, valid_classes, valid_basetypes):
             }
             for bt in seen_bts:
                 act_c, cmt_c, _ = simulate_drop(wblks, {"Class": cls_name, "BaseType": bt, "AreaLevel": 78, "ItemLevel": 78, "StackSize": 1})
-                if bt == "Scroll of Wisdom":
-                    assert act_c == "Hide", f"[{wf}] Scroll of Wisdom must be Hidden, got {act_c} ({cmt_c})"
+                expected_hide = (bt in mermaid_hidden_currencies) if is_mermaid_f else (bt == "Scroll of Wisdom")
+                if expected_hide:
+                    assert act_c == "Hide", f"[{wf}] '{bt}' must be Hidden, got {act_c} ({cmt_c})"
                 else:
                     assert act_c == "Show", f"[{wf}] Pure currency '{bt}' ({cls_name}) must be Shown, got Hide ({cmt_c})!"
 
@@ -2488,6 +2470,8 @@ def run_self_check(generated_map, valid_classes, valid_basetypes):
             ("iLvl 81 Rare Lunar Amulet", {"Class": "Amulets", "BaseType": "Lunar Amulet", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 81}),
         ]
         for lbl, drop in must_show_keepers:
+            if is_mermaid_f and lbl in ("iLvl 81 Rare Bone Wand", "iLvl 81 Rare Lunar Amulet"):
+                continue  # #4B: untiered rares intentionally hidden in Mermaid speed-farm filter
             act_k, cmt_k, _ = simulate_drop(wblks, drop)
             assert act_k == "Show", f"[{wf}] Keeper '{lbl}' was mistakenly Hidden by '{cmt_k}'!"
 
@@ -2538,7 +2522,7 @@ def run_self_check(generated_map, valid_classes, valid_basetypes):
     assert simulate_drop(parsed["女巫_P5_Lv85+_終局與轉深淵妖巫.filter"], {"Class": "Body Armours", "BaseType": "Enlightened Robe", "Rarity": "Rare", "BaseEnergyShield": 150, "AreaLevel": 76, "ItemLevel": 76})[0] == "Hide"
     assert simulate_drop(parsed["女巫_P5_Lv85+_終局與轉深淵妖巫.filter"], {"Class": "Waystones", "BaseType": "Waystone (Tier 10)", "Rarity": "Normal", "WaystoneTier": 10, "AreaLevel": 70, "ItemLevel": 70})[0] == "Hide"
 
-    # 4. Mermaid Auto-bomber (人魚自走龍捲風) Endgame Filter Specific Assertions
+    # 4. Mermaid Auto-bomber (人魚自走龍捲風) Endgame Speed-Farm Filter Assertions (A區方案2 + B區#7A)
     mb = parsed["女巫_P5_Lv85+_人魚自走龍捲風終局.filter"]
 
     # Mermaid MUST Show & highlight in Witch Purple:
@@ -2549,21 +2533,20 @@ def run_self_check(generated_map, valid_classes, valid_basetypes):
         ("Unique Shrouded Vest (絲綢之沙)", {"Class": "Body Armours", "BaseType": "Shrouded Vest", "Rarity": "Unique", "AreaLevel": 78, "ItemLevel": 78}),
         ("Unique Frayed Shoes (夜行者)", {"Class": "Boots", "BaseType": "Frayed Shoes", "Rarity": "Unique", "AreaLevel": 78, "ItemLevel": 78}),
         ("Quipolatl's Soul Core of Flow (克特帕托流動核心)", {"Class": "Augment", "BaseType": "Quipolatl's Soul Core of Flow", "AreaLevel": 80, "ItemLevel": 80}),
-        ("Rare Chronal Sceptre iLvl 79 (時序權杖)", {"Class": "Sceptres", "BaseType": "Chronal Sceptre", "Rarity": "Rare", "AreaLevel": 79, "ItemLevel": 79}),
-        ("Normal Chronal Sceptre iLvl 81 uncorrupted", {"Class": "Sceptres", "BaseType": "Chronal Sceptre", "Rarity": "Normal", "Corrupted": False, "AreaLevel": 80, "ItemLevel": 81}),
-        ("Magic Chronal Sceptre Tier 3", {"Class": "Sceptres", "BaseType": "Chronal Sceptre", "Rarity": "Magic", "UnidentifiedItemTier": 3, "AreaLevel": 78, "ItemLevel": 78}),
-        ("Rare Flowing Raiment iLvl 82 (奔流之衣 50%回魔)", {"Class": "Body Armours", "BaseType": "Flowing Raiment", "Rarity": "Rare", "BaseEnergyShield": 153, "AreaLevel": 80, "ItemLevel": 82}),
-        ("Rare Feathered Raiment iLvl 82 (羽絨之衣 魔力承傷)", {"Class": "Body Armours", "BaseType": "Feathered Raiment", "Rarity": "Rare", "BaseEnergyShield": 153, "AreaLevel": 80, "ItemLevel": 82}),
-        ("Normal Flowing Raiment iLvl 82 uncorrupted", {"Class": "Body Armours", "BaseType": "Flowing Raiment", "Rarity": "Normal", "BaseEnergyShield": 153, "Corrupted": False, "AreaLevel": 80, "ItemLevel": 82}),
-        ("Rare Kamasan Tiara iLvl 82", {"Class": "Helmets", "BaseType": "Kamasan Tiara", "Rarity": "Rare", "BaseEnergyShield": 103, "AreaLevel": 80, "ItemLevel": 82}),
-        ("Rare Sandsworn Sandals iLvl 82", {"Class": "Boots", "BaseType": "Sandsworn Sandals", "Rarity": "Rare", "BaseEnergyShield": 78, "AreaLevel": 80, "ItemLevel": 82}),
-        ("Rare Lazuli Ring iLvl 81 (青金石魔力戒)", {"Class": "Rings", "BaseType": "Lazuli Ring", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 81}),
-        ("Rare Ruby Ring iLvl 81 (補滿75%火抗)", {"Class": "Rings", "BaseType": "Ruby Ring", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 81}),
+        ("Rare Bone Wand Unid Tier 3", {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Rare", "UnidentifiedItemTier": 3, "AreaLevel": 80, "ItemLevel": 81}),
+        ("Rare Bone Wand Unid Tier 5 (T5人魚仍保留!)", {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Rare", "UnidentifiedItemTier": 5, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Rare Chronal Sceptre Unid Tier 3 (時序權杖)", {"Class": "Sceptres", "BaseType": "Chronal Sceptre", "Rarity": "Rare", "UnidentifiedItemTier": 3, "AreaLevel": 79, "ItemLevel": 79}),
+        ("Rare Chronal Sceptre Unid Tier 4 (時序權杖)", {"Class": "Sceptres", "BaseType": "Chronal Sceptre", "Rarity": "Rare", "UnidentifiedItemTier": 4, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Rare Flowing Raiment Unid Tier 3 (奔流之衣 50%回魔)", {"Class": "Body Armours", "BaseType": "Flowing Raiment", "Rarity": "Rare", "BaseEnergyShield": 153, "UnidentifiedItemTier": 3, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Rare Feathered Raiment Unid Tier 4 (羽絨之衣 魔力承傷)", {"Class": "Body Armours", "BaseType": "Feathered Raiment", "Rarity": "Rare", "BaseEnergyShield": 153, "UnidentifiedItemTier": 4, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Rare Kamasan Tiara Unid Tier 3", {"Class": "Helmets", "BaseType": "Kamasan Tiara", "Rarity": "Rare", "BaseEnergyShield": 103, "UnidentifiedItemTier": 3, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Rare Sandsworn Sandals Unid Tier 3", {"Class": "Boots", "BaseType": "Sandsworn Sandals", "Rarity": "Rare", "BaseEnergyShield": 78, "UnidentifiedItemTier": 3, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Rare Lazuli Ring Unid Tier 3 (青金石魔力戒)", {"Class": "Rings", "BaseType": "Lazuli Ring", "Rarity": "Rare", "UnidentifiedItemTier": 3, "AreaLevel": 80, "ItemLevel": 81}),
+        ("Rare Ruby Ring Unid Tier 5 (補滿75%火抗)", {"Class": "Rings", "BaseType": "Ruby Ring", "Rarity": "Rare", "UnidentifiedItemTier": 5, "AreaLevel": 80, "ItemLevel": 81}),
+        ("Rare Solar Amulet Unid Tier 4 (日耀項鍊)", {"Class": "Amulets", "BaseType": "Solar Amulet", "Rarity": "Rare", "UnidentifiedItemTier": 4, "AreaLevel": 80, "ItemLevel": 81}),
         ("Rare Emerald Jewel (CDR 綠寶石)", {"Class": "Jewels", "BaseType": "Emerald", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 80}),
         ("Magic Emerald Jewel iLvl 78 (賭 3-5% CDR!)", {"Class": "Jewels", "BaseType": "Emerald", "Rarity": "Magic", "AreaLevel": 78, "ItemLevel": 78}),
         ("Magic Sapphire Jewel iLvl 78", {"Class": "Jewels", "BaseType": "Sapphire", "Rarity": "Magic", "AreaLevel": 78, "ItemLevel": 78}),
-        ("Magic Bone Wand Tier 3", {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Magic", "UnidentifiedItemTier": 3, "AreaLevel": 78, "ItemLevel": 78}),
-        ("Normal Bone Wand iLvl 81 uncorrupted", {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Normal", "Corrupted": False, "AreaLevel": 80, "ItemLevel": 81}),
     ]
     for lbl, drop in mermaid_must_show_custom:
         act_m, cmt_m, st_m = simulate_drop(mb, drop)
@@ -2578,37 +2561,68 @@ def run_self_check(generated_map, valid_classes, valid_basetypes):
         ("Time-Lost Emerald (時迭綠寶石)", {"Class": "Jewels", "BaseType": "Time-Lost Emerald", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 80}),
         ("Perfect Iron Rune (完美鍛鐵符文)", {"Class": "Augment", "BaseType": "Perfect Iron Rune", "AreaLevel": 80, "ItemLevel": 80}),
         ("Hedgewitch Assandra's Rune of Wisdom", {"Class": "Augment", "BaseType": "Hedgewitch Assandra's Rune of Wisdom", "AreaLevel": 80, "ItemLevel": 80}),
+        ("iLvl 82 Normal Breach Ring (#5 保留82+裂痕戒)", {"Class": "Rings", "BaseType": "Breach Ring", "Rarity": "Normal", "AreaLevel": 80, "ItemLevel": 82}),
+        ("18%Q iLvl 82 Top Quality Charm (#5 保留18%Q 82+頂級護符)", {"Class": "Charms", "BaseType": "Golden Charm", "Rarity": "Normal", "Quality": 18, "AreaLevel": 80, "ItemLevel": 82}),
     ]:
         act_a, cmt_a, st_a = simulate_drop(mb, apex_drop)
         assert act_a == "Show" and "[CUSTOM]" not in cmt_a and ("PlayAlertSound" in st_a or "PlayAlertSoundPositional" in st_a), (
             f"[Mermaid P5] Apex '{apex_lbl}' lost native high-value alert: {act_a} ({cmt_a}, {st_a})"
         )
 
-    # Mermaid First-Principles DELETIONS (ED/Abyssal Lich clutter that MUST be Hidden!):
+    # Mermaid Speed-Farm DELETIONS (A區方案2 + B區#7A MUST be Hidden with zero sound/icon leak!):
     mermaid_must_hide = [
-        ("Rare Tasalian Focus iLvl 81 (刪法器)", {"Class": "Foci", "BaseType": "Tasalian Focus", "Rarity": "Rare", "BaseEnergyShield": 120, "AreaLevel": 80, "ItemLevel": 81}),
-        ("Rare Rending Staff iLvl 81 (刪長杖)", {"Class": "Staves", "BaseType": "Rending Staff", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 81}),
-        ("Rare Chiming Staff iLvl 81 (刪長杖)", {"Class": "Staves", "BaseType": "Chiming Staff", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 81}),
-        ("Rare Adherent Cuffs iLvl 82 (手套綁藍焰護腕!)", {"Class": "Gloves", "BaseType": "Adherent Cuffs", "Rarity": "Rare", "BaseEnergyShield": 90, "AreaLevel": 80, "ItemLevel": 82}),
-        ("Unid Tier 3 Rare Adherent Cuffs (手套綁藍焰護腕!)", {"Class": "Gloves", "BaseType": "Adherent Cuffs", "Rarity": "Rare", "BaseEnergyShield": 90, "UnidentifiedItemTier": 3, "AreaLevel": 80, "ItemLevel": 82}),
-        ("Rare Utility Belt iLvl 81 (腰帶綁布萊納巴斯!)", {"Class": "Belts", "BaseType": "Utility Belt", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 81}),
-        ("Rare Heavy Belt iLvl 81 (腰帶綁布萊納巴斯!)", {"Class": "Belts", "BaseType": "Heavy Belt", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 81}),
-        ("Rare Pearl Ring iLvl 81 (0鍵不吃施速!)", {"Class": "Rings", "BaseType": "Pearl Ring", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 81}),
-        ("Rare Amber Amulet iLvl 81 (刪植物力量項鍊)", {"Class": "Amulets", "BaseType": "Amber Amulet", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 81}),
-        ("Rare Bloodstone Amulet iLvl 81 (刪植物力量項鍊)", {"Class": "Amulets", "BaseType": "Bloodstone Amulet", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 81}),
-        ("Rare Sacramental Robe iLvl 82 (ES充能基底對EB無效)", {"Class": "Body Armours", "BaseType": "Sacramental Robe", "Rarity": "Rare", "BaseEnergyShield": 153, "AreaLevel": 80, "ItemLevel": 82}),
+        # 原有人魚排除項
+        ("Rare Tasalian Focus Unid Tier 4 (刪法器)", {"Class": "Foci", "BaseType": "Tasalian Focus", "Rarity": "Rare", "BaseEnergyShield": 120, "UnidentifiedItemTier": 4, "AreaLevel": 80, "ItemLevel": 81}),
+        ("Rare Rending Staff Unid Tier 5 (刪長杖)", {"Class": "Staves", "BaseType": "Rending Staff", "Rarity": "Rare", "UnidentifiedItemTier": 5, "AreaLevel": 80, "ItemLevel": 81}),
+        ("Rare Adherent Cuffs Unid Tier 4 (手套綁藍焰護腕!)", {"Class": "Gloves", "BaseType": "Adherent Cuffs", "Rarity": "Rare", "BaseEnergyShield": 90, "UnidentifiedItemTier": 4, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Rare Utility Belt Unid Tier 5 (腰帶綁布萊納巴斯!)", {"Class": "Belts", "BaseType": "Utility Belt", "Rarity": "Rare", "UnidentifiedItemTier": 5, "AreaLevel": 80, "ItemLevel": 81}),
+        ("Rare Pearl Ring Unid Tier 4 (0鍵不吃施速!)", {"Class": "Rings", "BaseType": "Pearl Ring", "Rarity": "Rare", "UnidentifiedItemTier": 4, "AreaLevel": 80, "ItemLevel": 81}),
+        ("Rare Amber Amulet Unid Tier 4 (刪植物力量項鍊)", {"Class": "Amulets", "BaseType": "Amber Amulet", "Rarity": "Rare", "UnidentifiedItemTier": 4, "AreaLevel": 80, "ItemLevel": 81}),
+        ("Rare Sacramental Robe Unid Tier 4 (ES充能基底對EB無效)", {"Class": "Body Armours", "BaseType": "Sacramental Robe", "Rarity": "Rare", "BaseEnergyShield": 153, "UnidentifiedItemTier": 4, "AreaLevel": 80, "ItemLevel": 82}),
         ("Magic Emerald Jewel iLvl 76 (未滿78不留)", {"Class": "Jewels", "BaseType": "Emerald", "Rarity": "Magic", "AreaLevel": 76, "ItemLevel": 76}),
         ("Magic Ruby Jewel iLvl 80 (刪非目標魔法珠寶)", {"Class": "Jewels", "BaseType": "Ruby", "Rarity": "Magic", "AreaLevel": 80, "ItemLevel": 80}),
+        # #1B: T3 & T4 普通傳奇隱藏
+        ("T4 Hideable Unique Bone Wand", {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Unique", "AreaLevel": 80, "ItemLevel": 80}),
+        ("T3 Ordinary Unique Altar Robe", {"Class": "Body Armours", "BaseType": "Altar Robe", "Rarity": "Unique", "AreaLevel": 80, "ItemLevel": 80}),
+        ("T3 Ordinary Unique Forked Spear (#1B/#3A)", {"Class": "Spears", "BaseType": "Forked Spear", "Rarity": "Unique", "AreaLevel": 80, "ItemLevel": 80}),
+        # #2B: 外職 T4/T5 黃藍與經濟白底隱藏
+        ("Off-class T5 Rare Marauding Mace", {"Class": "One Hand Maces", "BaseType": "Marauding Mace", "Rarity": "Rare", "UnidentifiedItemTier": 5, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Off-class T5 Magic Gemini Bow", {"Class": "Bows", "BaseType": "Gemini Bow", "Rarity": "Magic", "UnidentifiedItemTier": 5, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Economy Normal iLvl 82 Gemini Bow", {"Class": "Bows", "BaseType": "Gemini Bow", "Rarity": "Normal", "AreaLevel": 80, "ItemLevel": 82}),
+        ("Economy Normal iLvl 81 Tawhoan Tower Shield", {"Class": "Tower Shields", "BaseType": "Tawhoan Tower Shield", "Rarity": "Normal", "AreaLevel": 80, "ItemLevel": 81}),
+        # #3A: 女獵人跨角收倉整組刪除
+        ("Huntress Cross-char Rare Seaglass Spear iLvl 82", {"Class": "Spears", "BaseType": "Seaglass Spear", "Rarity": "Rare", "UnidentifiedItemTier": 3, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Huntress Cross-char Normal Seaglass Spear iLvl 81", {"Class": "Spears", "BaseType": "Seaglass Spear", "Rarity": "Normal", "AreaLevel": 80, "ItemLevel": 81}),
+        # #4B: 人魚無階級黃裝/白藍底/T2黃/T3藍全刪
+        ("Untiered Rare Bone Wand iLvl 81", {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 81}),
+        ("Untiered Rare Chronal Sceptre iLvl 79", {"Class": "Sceptres", "BaseType": "Chronal Sceptre", "Rarity": "Rare", "AreaLevel": 79, "ItemLevel": 79}),
+        ("Untiered Rare Flowing Raiment iLvl 82", {"Class": "Body Armours", "BaseType": "Flowing Raiment", "Rarity": "Rare", "BaseEnergyShield": 153, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Normal Bone Wand iLvl 81", {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Normal", "AreaLevel": 80, "ItemLevel": 81}),
+        ("Normal Flowing Raiment iLvl 82", {"Class": "Body Armours", "BaseType": "Flowing Raiment", "Rarity": "Normal", "BaseEnergyShield": 153, "AreaLevel": 80, "ItemLevel": 82}),
+        ("Unid Tier 2 Rare Bone Wand", {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Rare", "UnidentifiedItemTier": 2, "AreaLevel": 80, "ItemLevel": 81}),
+        ("Unid Tier 3 Magic Bone Wand", {"Class": "Wands", "BaseType": "Bone Wand", "Rarity": "Magic", "UnidentifiedItemTier": 3, "AreaLevel": 80, "ItemLevel": 81}),
+        ("Unid Tier 3 Magic Chronal Sceptre", {"Class": "Sceptres", "BaseType": "Chronal Sceptre", "Rarity": "Magic", "UnidentifiedItemTier": 3, "AreaLevel": 80, "ItemLevel": 81}),
+        # #5: 普通聖物/藥劑/護符/低價護符機會石/<82裂痕戒
+        ("Magic Amphora Relic", {"BaseType": "Amphora Relic", "Rarity": "Magic", "AreaLevel": 80, "ItemLevel": 80}),
+        ("Normal Vase Relic", {"BaseType": "Vase Relic", "Rarity": "Normal", "AreaLevel": 80, "ItemLevel": 80}),
+        ("iLvl 83 15%Q Ultimate Life Flask", {"Class": "Life Flasks", "BaseType": "Ultimate Life Flask", "Rarity": "Magic", "Quality": 15, "AreaLevel": 80, "ItemLevel": 83}),
+        ("iLvl 83 Normal Golden Charm (0%Q)", {"Class": "Charms", "BaseType": "Golden Charm", "Rarity": "Normal", "Quality": 0, "AreaLevel": 80, "ItemLevel": 83}),
+        ("16%Q Stone Charm", {"Class": "Charms", "BaseType": "Stone Charm", "Rarity": "Magic", "Quality": 16, "AreaLevel": 80, "ItemLevel": 80}),
+        ("Normal Silver Charm chancing", {"Class": "Charms", "BaseType": "Silver Charm", "Rarity": "Normal", "AreaLevel": 80, "ItemLevel": 80}),
+        ("iLvl 80 Normal Breach Ring (<82)", {"Class": "Rings", "BaseType": "Breach Ring", "Rarity": "Normal", "AreaLevel": 80, "ItemLevel": 80}),
+        # #7A: 低價基礎通貨與碎片
+        ("Transmutation Shard", {"Class": "Stackable Currency", "BaseType": "Transmutation Shard", "AreaLevel": 80, "ItemLevel": 80}),
+        ("Alchemy Shard", {"Class": "Stackable Currency", "BaseType": "Alchemy Shard", "AreaLevel": 80, "ItemLevel": 80}),
+        ("Regal Shard", {"Class": "Stackable Currency", "BaseType": "Regal Shard", "AreaLevel": 80, "ItemLevel": 80}),
+        ("Orb of Transmutation", {"Class": "Stackable Currency", "BaseType": "Orb of Transmutation", "AreaLevel": 80, "ItemLevel": 80}),
+        ("Orb of Augmentation", {"Class": "Stackable Currency", "BaseType": "Orb of Augmentation", "AreaLevel": 80, "ItemLevel": 80}),
     ]
     for lbl, drop in mermaid_must_hide:
-        act_d, cmt_d, _ = simulate_drop(mb, drop)
+        act_d, cmt_d, st_d = simulate_drop(mb, drop)
         assert act_d == "Hide", f"[Mermaid P5] Deleted item '{lbl}' should be Hidden, got Show ('{cmt_d}')!"
+        assert "PlayAlertSound" not in st_d and "MinimapIcon" not in st_d, f"[Mermaid P5] Hidden '{lbl}' leaked sound/icon: {st_d}"
 
-    # Mermaid cross-character Huntress keepers still glow Huntress Green!
-    act_mx, cmt_mx, st_mx = simulate_drop(mb, {"Class": "Spears", "BaseType": "Seaglass Spear", "Rarity": "Rare", "AreaLevel": 80, "ItemLevel": 82, "UnidentifiedItemTier": 1})
-    assert act_mx == "Show" and "跨角收倉" in cmt_mx and "Green" in st_mx.get("MinimapIcon", ""), f"[Mermaid P5] Cross-char Huntress keeper failed: {cmt_mx}"
-
-    print(f"SELF-CHECK PASSED: {len(parsed)} filters parsed, 0 syntax/BaseType errors, {len(high_value_drops)}x{len(parsed)} high-value + Witch P4/P5/Mermaid strictness & full pure-currency invariants verified!")
+    print(f"SELF-CHECK PASSED: {len(parsed)} filters parsed, 0 syntax/BaseType errors, {len(high_value_drops)}x{len(parsed)} high-value + Witch P4/P5/Mermaid strictness & currency invariants verified!")
 
 
 def main():
